@@ -24,7 +24,7 @@ export default function Footer() {
             <i className="fas fa-heart" /> Sponsor
           </a>
           <a href="ai-policy/" style={{ color: 'var(--accent)', fontWeight: 500 }}>
-            <i className="fas fa-shield-alt" /> AI Policy (TM-AIP v1.0)
+            <i className="fas fa-shield-alt" /> AI Policy (TM-AIP v1.1)
           </a>
         </div>
       </div>

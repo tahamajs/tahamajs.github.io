@@ -49,7 +49,7 @@ export default function Navigation({
             </a>
           ))}
 
-          <a href="ai-policy/" onClick={() => setMobileNav(false)} title="AI Usage & Transparency Policy (TM-AIP v1.0)">
+          <a href="ai-policy/" onClick={() => setMobileNav(false)} title="AI Usage & Transparency Policy (TM-AIP v1.1)">
             AI Policy
           </a>
         </div>

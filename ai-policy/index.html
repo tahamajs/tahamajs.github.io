@@ -3,30 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TM-AIP v1.0 — Mohammad Taha Majlesi's AI Usage, Transparency & Academic Integrity Policy across university coursework, open-source software, and research.">
-  <meta property="og:title" content="AI Usage Policy (TM-AIP v1.0) | Taha Majlesi">
-  <meta property="og:description" content="Tiered AI disclosure standard (AIP-0 to AIP-4) aligned with AIAS, GAIDeT, IEEE, ACM, and NeurIPS guidelines.">
+  <meta name="description" content="TM-AIP v1.1 — Mohammad Taha Majlesi's AI Usage, Transparency &amp; Oral Defensibility Policy for university coursework, research, and open-source software.">
+  <meta property="og:title" content="AI Usage Policy (TM-AIP v1.1) | Mohammad Taha Majlesi">
+  <meta property="og:description" content="Tiered AI disclosure standard (AIP-0 to AIP-4) with explicit human-authored core separation and oral defensibility.">
   <meta property="og:url" content="https://tahamajlesi.me/ai-policy/">
-  <meta property="og:image" content="https://tahamajlesi.me/assets/1786635321419.png">
+  <meta property="og:image" content="https://tahamajlesi.me/assets/avatar.jpg">
+  <link rel="icon" href="../assets/avatar.jpg" type="image/jpeg">
   <link rel="canonical" href="https://tahamajlesi.me/ai-policy/">
-  <title>AI Usage Policy (TM-AIP v1.0) | Taha Majlesi</title>
+  <title>AI Usage Policy (TM-AIP v1.1) | Mohammad Taha Majlesi</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=136">
+  <link rel="stylesheet" href="../style.css?v=137">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
-
-  <script>
-    (function () {
-      try {
-        var a = localStorage.getItem('tahamajs-accent') || 'cyan';
-        var t = localStorage.getItem('tahamajs-theme') || 'dark';
-        document.documentElement.dataset.theme = t;
-        document.documentElement.dataset.accent = a;
-      } catch (e) {}
-    })();
-  </script>
 
   <style>
     .policy-main { max-width: 980px; margin: 0 auto; padding: 6.5rem 1.5rem 4.5rem; }
@@ -37,107 +27,134 @@
       padding: .26rem .65rem; border-radius: 6px;
       background: rgba(255,255,255,0.03); border: 1px solid var(--border); color: var(--muted);
     }
-    .policy-title { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(2rem, 4.5vw, 2.9rem); color: #f4f4f5; margin-bottom: .75rem; letter-spacing: -0.025em; }
-    .policy-sub { color: var(--muted); max-width: 780px; font-size: 1rem; line-height: 1.7; }
+    .policy-title {
+      font-family: 'Newsreader', Georgia, serif; font-weight: 400;
+      font-size: clamp(2rem, 4.5vw, 2.9rem); color: #f4f4f5;
+      margin-bottom: .75rem; letter-spacing: -0.025em;
+    }
+    .policy-sub { color: var(--muted); max-width: 780px; font-size: .96rem; line-height: 1.7; }
     .policy-fa { font-family: 'Vazirmatn', 'Inter', sans-serif; direction: rtl; text-align: right; }
 
+    .policy-sec-head { margin-bottom: 1.25rem; }
+    .policy-sec-head h2 {
+      font-family: 'Newsreader', Georgia, serif; font-weight: 400;
+      color: #f4f4f5; font-size: 1.65rem; margin-bottom: .35rem;
+    }
+    .policy-sec-head p { color: var(--muted); font-size: .88rem; }
+
     .principles-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem; margin: 2rem 0 3.5rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem; margin: 1.5rem 0 3.2rem;
     }
     .principle-card {
       background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r);
       padding: 1.2rem;
     }
-    .principle-card h3 { color: #fff; font-size: .95rem; margin-bottom: .45rem; display: flex; align-items: center; gap: .5rem; }
-    .principle-card p { color: var(--muted); font-size: .84rem; line-height: 1.6; }
+    .principle-card h3 { color: #f4f4f5; font-size: .93rem; margin-bottom: .45rem; display: flex; align-items: center; gap: .5rem; }
+    .principle-card p { color: var(--muted); font-size: .83rem; line-height: 1.62; }
 
-    .tier-stack { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3.5rem; }
+    .boundaries-box {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 1.6rem; margin-bottom: 3.2rem;
+    }
+    .boundaries-list { list-style: none; display: flex; flex-direction: column; gap: .85rem; margin-top: 1rem; }
+    .boundaries-list li { color: rgba(244,244,245,0.85); font-size: .88rem; line-height: 1.65; }
+    .boundaries-list li strong { color: #fff; }
+    .signals-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: .75rem; margin-top: .85rem;
+    }
+    .signal-card {
+      background: rgba(255,255,255,0.025); border: 1px solid var(--border);
+      border-radius: 8px; padding: .9rem 1rem;
+    }
+    .signal-card-title { font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: #f4f4f5; margin-bottom: .3rem; }
+    .signal-card p { font-size: .81rem; color: var(--muted); line-height: 1.55; }
+
+    .tier-stack { display: flex; flex-direction: column; gap: 1.35rem; margin-bottom: 3.2rem; }
     .tier-card {
-      background: var(--bg2); border: 1px solid var(--border); border-left: 4px solid var(--tier-color, var(--accent));
-      border-radius: var(--r); padding: 1.6rem; scroll-margin-top: 96px; transition: border-color .25s, box-shadow .25s;
+      background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--tier-color, var(--accent));
+      border-radius: var(--r); padding: 1.5rem; scroll-margin-top: 84px; transition: border-color .2s;
     }
     .tier-card:target {
       border-color: var(--tier-color, var(--accent));
-      box-shadow: 0 0 0 1px var(--tier-color, var(--accent)), 0 18px 42px rgba(0,0,0,0.45);
       background: rgba(255,255,255,0.025);
     }
-    .tier-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .9rem; }
-    .tier-id-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
+    .tier-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .85rem; }
+    .tier-id-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
     .tier-code {
-      font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: .85rem;
-      padding: .28rem .65rem; border-radius: 6px;
-      color: #080b12; background: var(--tier-color, var(--accent));
+      font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: .8rem;
+      padding: .24rem .6rem; border-radius: 5px;
+      color: #09090b; background: var(--tier-color, var(--accent));
     }
-    .tier-title { font-size: 1.2rem; color: #fff; }
+    .tier-title { font-size: 1.12rem; color: #f4f4f5; }
     .tier-aias {
-      font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: var(--muted);
-      border: 1px solid var(--border); padding: .24rem .6rem; border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--muted);
+      border: 1px solid var(--border); padding: .2rem .55rem; border-radius: 5px;
     }
-    .tier-summary { color: rgba(255,255,255,0.86); font-size: .92rem; margin-bottom: .6rem; }
-    .tier-summary-fa { color: var(--muted); font-size: .86rem; margin-bottom: 1.1rem; }
+    .tier-summary { color: rgba(244,244,245,0.85); font-size: .9rem; margin-bottom: .5rem; }
+    .tier-summary-fa { color: var(--muted); font-size: .84rem; margin-bottom: 1rem; }
 
     .matrix-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: .65rem; margin-bottom: 1rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: .6rem; margin-bottom: .9rem;
     }
     .matrix-cell {
-      background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 6px; padding: .65rem .8rem;
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+      border-radius: 6px; padding: .6rem .75rem;
     }
-    .matrix-label { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--muted); text-transform: uppercase; margin-bottom: .25rem; }
-    .matrix-val { font-size: .82rem; color: #fff; }
+    .matrix-label { font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: var(--muted); text-transform: uppercase; margin-bottom: .2rem; }
+    .matrix-val { font-size: .8rem; color: #f4f4f5; }
 
     .tier-foot {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem;
-      border-top: 1px solid rgba(255,255,255,0.06); padding-top: .9rem; margin-top: .5rem;
+      border-top: 1px solid var(--border); padding-top: .85rem; margin-top: .4rem;
     }
-    .tier-verify { font-size: .8rem; color: var(--muted); }
+    .tier-verify { font-size: .78rem; color: var(--muted); }
     .copy-mini-btn {
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text);
-      font-family: 'JetBrains Mono', monospace; font-size: .74rem; padding: .35rem .75rem;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text);
+      font-family: 'JetBrains Mono', monospace; font-size: .72rem; padding: .32rem .7rem;
       border-radius: 6px; transition: all .2s;
     }
-    .copy-mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .copy-mini-btn:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
 
     .generator-box {
       background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r);
-      padding: 1.7rem; margin-bottom: 3rem;
+      padding: 1.6rem; margin-bottom: 2.5rem;
     }
-    .gen-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
-    .gen-field label { display: block; font-size: .78rem; color: var(--muted); margin-bottom: .35rem; font-family: 'JetBrains Mono', monospace; }
-    .gen-field select, .gen-field input, .gen-field textarea {
-      width: 100%; background: var(--bg); border: 1px solid var(--border); color: #fff;
-      border-radius: 6px; padding: .55rem .75rem; font-size: .86rem; font-family: inherit;
+    .gen-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .95rem; margin: 1.1rem 0; }
+    .gen-field label { display: block; font-size: .75rem; color: var(--muted); margin-bottom: .35rem; font-family: 'JetBrains Mono', monospace; }
+    .gen-field select, .gen-field input {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: #f4f4f5;
+      border-radius: 6px; padding: .52rem .72rem; font-size: .84rem; font-family: inherit;
     }
-    .gen-outputs { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.2rem; }
+    .gen-outputs { display: grid; grid-template-columns: 1fr; gap: .95rem; margin-top: 1.1rem; }
     .gen-code-block {
-      background: #05070c; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: .9rem 1rem;
+      background: #070709; border: 1px solid var(--border); border-radius: 8px; padding: .85rem 1rem;
     }
-    .gen-code-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--accent); }
+    .gen-code-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; font-family: 'JetBrains Mono', monospace; font-size: .73rem; color: var(--muted); }
     .gen-code-pre {
-      font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: rgba(255,255,255,0.88);
+      font-family: 'JetBrains Mono', monospace; font-size: .76rem; color: rgba(244,244,245,0.9);
       white-space: pre-wrap; word-break: break-word; line-height: 1.55;
     }
 
-    .jump-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
+    .jump-bar { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.3rem; }
     .jump-chip {
-      font-family: 'JetBrains Mono', monospace; font-size: .78rem; padding: .36rem .75rem;
-      border-radius: 6px; border: 1px solid var(--border); color: var(--text); background: var(--bg2);
+      font-family: 'JetBrains Mono', monospace; font-size: .75rem; padding: .32rem .7rem;
+      border-radius: 6px; border: 1px solid var(--border); color: var(--muted); background: var(--bg2);
     }
-    .jump-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .jump-chip:hover { border-color: rgba(255,255,255,0.28); color: #fff; }
   </style>
 </head>
 <body>
   <nav class="glass-nav" style="top:0;">
     <div class="nav-container">
-      <a href="../" class="logo">
-        Taha Majlesi
-      </a>
+      <a href="../" class="logo">Taha Majlesi</a>
       <div class="nav-links">
         <a href="../">Home</a>
         <a href="#principles">Principles</a>
         <a href="#tiers">Tiers</a>
+        <a href="#validation">Validation</a>
         <a href="#generator">Generator</a>
         <a href="#templates">Templates</a>
         <a href="./policy.json" target="_blank">JSON</a>
@@ -148,18 +165,18 @@
   <main class="policy-main">
     <header class="policy-hero">
       <div class="policy-pill-row">
-        <span class="policy-meta-pill">Standard: TM-AIP v1.0</span>
+        <span class="policy-meta-pill">Standard: TM-AIP v1.1</span>
         <span class="policy-meta-pill">Effective: 2026-12-14</span>
         <span class="policy-meta-pill">Aligned: AIAS · GAIDeT · IEEE · ACM · NeurIPS</span>
       </div>
       <h1 class="policy-title">AI Usage, Transparency &amp; Accountability Policy</h1>
       <p class="policy-sub">
-        A versioned disclosure standard for university coursework, academic research, and open-source engineering by
-        <strong>Mohammad Taha Majlesi</strong>. Every assignment, paper, or repository referencing an
-        <code>AIP-*</code> code declares the exact scope of generative AI involvement and human verification.
+        A versioned academic and engineering disclosure standard by <strong>Mohammad Taha Majlesi</strong>.
+        Every assignment, report, or repository referencing an <code>AIP-*</code> tier separates the
+        <strong>human-authored core</strong> from any <strong>AI-assisted periphery</strong> and commits to full oral defensibility.
       </p>
-      <p class="policy-sub policy-fa" style="margin-top:.8rem;">
-        استاندارد شفافیت و مسئولیت‌پذیری استفاده از هوش مصنوعی (نسخه ۱.۰) برای تمرین‌های دانشگاهی، پژوهش‌ها و مخازن متن‌باز؛ منطبق با چارچوب‌های جهانی <strong>AIAS</strong>، <strong>GAIDeT</strong> و آیین‌نامه‌های دانشگاهی.
+      <p class="policy-sub policy-fa" style="margin-top:.75rem;">
+        استاندارد شفافیت و مسئولیت‌پذیری استفاده از هوش مصنوعی (نسخه ۱.۱) برای تمرین‌های دانشگاهی، پژوهش‌ها و مخازن متن‌باز؛ با تفکیک دقیق بخش‌های کاملاً انسانی، مرزهای شفاف استفاده و آمادگی کامل برای دفاع شفاهی.
       </p>
 
       <div class="jump-bar">
@@ -172,34 +189,42 @@
     </header>
 
     <section id="principles">
-      <h2 style="color:#fff; font-size:1.35rem; margin-bottom:.4rem;">Core Non-Negotiable Principles</h2>
-      <p style="color:var(--muted); font-size:.88rem;">Rules that apply across every tier unless stricter institutional rules apply.</p>
+      <div class="policy-sec-head">
+        <h2>Core Non-Negotiable Principles</h2>
+        <p>Binding standards across every tier unless stricter institutional or course rules apply.</p>
+      </div>
       <div class="principles-grid">
         <div class="principle-card">
-          <h3><i class="fas fa-university" style="color:var(--accent)"></i> Course Rule Precedence</h3>
+          <h3><i class="fas fa-university" style="color:var(--cyan)"></i> Course Rule Precedence</h3>
           <p>Course syllabi, university honor codes, and venue rules always take priority. Declaring an AIP level documents adherence within allowed limits.</p>
         </div>
         <div class="principle-card">
-          <h3><i class="fas fa-ban" style="color:#f43f5e"></i> Zero AI Authorship</h3>
+          <h3><i class="fas fa-ban" style="color:var(--rose)"></i> Zero AI Authorship</h3>
           <p>Generative AI systems cannot be credited as authors or co-authors. Intellectual accountability belongs solely to human contributors.</p>
         </div>
         <div class="principle-card">
-          <h3><i class="fas fa-check-double" style="color:#10b981"></i> 100% Human Verification</h3>
+          <h3><i class="fas fa-check-double" style="color:var(--emerald)"></i> 100% Human Verification</h3>
           <p>Mathematical derivations, algorithms, code diffs, and citations must be understood, tested, and verified by the human author before submission.</p>
         </div>
         <div class="principle-card">
-          <h3><i class="fas fa-lock" style="color:#f59e0b"></i> Confidentiality Hygiene</h3>
+          <h3><i class="fas fa-comments" style="color:var(--purple)"></i> Informed Use &amp; Oral Defensibility</h3>
+          <p>Understanding is mandatory, not optional. No AI-assisted text, proof, or code may enter a final submission unless the author can independently explain its logic, state its assumptions, modify it without AI assistance, and defend it in an oral check (viva). Any component the author cannot explain is removed or rewritten from scratch.</p>
+        </div>
+        <div class="principle-card">
+          <h3><i class="fas fa-lock" style="color:#fbbf24"></i> Confidentiality Hygiene</h3>
           <p>Private credentials, restricted datasets, prohibited exam prompts, and confidential peer-review manuscripts are never sent to external AI APIs.</p>
         </div>
       </div>
     </section>
 
     <section id="tiers">
-      <h2 style="color:#fff; font-size:1.35rem; margin-bottom:1.2rem;">Disclosure Tiers (AIP-0 to AIP-4)</h2>
+      <div class="policy-sec-head">
+        <h2>Disclosure Tiers (AIP-0 to AIP-4)</h2>
+        <p>Non-hierarchical classification specifying exact AI boundaries and verification obligations.</p>
+      </div>
 
       <div class="tier-stack">
-        <!-- AIP-0 -->
-        <article id="aip-0" class="tier-card" style="--tier-color:#10b981;">
+        <article id="aip-0" class="tier-card" style="--tier-color:#86efac;">
           <div class="tier-head">
             <div class="tier-id-wrap">
               <span class="tier-code">AIP-0</span>
@@ -221,8 +246,7 @@
           </div>
         </article>
 
-        <!-- AIP-1 -->
-        <article id="aip-1" class="tier-card" style="--tier-color:#60a5fa;">
+        <article id="aip-1" class="tier-card" style="--tier-color:#93c5fd;">
           <div class="tier-head">
             <div class="tier-id-wrap">
               <span class="tier-code">AIP-1</span>
@@ -244,8 +268,7 @@
           </div>
         </article>
 
-        <!-- AIP-2 -->
-        <article id="aip-2" class="tier-card" style="--tier-color:#00f0ff;">
+        <article id="aip-2" class="tier-card" style="--tier-color:#7dd3fc;">
           <div class="tier-head">
             <div class="tier-id-wrap">
               <span class="tier-code">AIP-2</span>
@@ -253,8 +276,8 @@
             </div>
             <span class="tier-aias">AIAS Level 3 — AI Collaboration</span>
           </div>
-          <p class="tier-summary">AI assisted with boilerplate code, debugging, unit-test scaffolding (e.g., <code>pytest</code>), numerical verification checks, or XePersian/LaTeX typesetting. Problem formulation, algorithmic design, proofs, and final validation are fully owned by the author.</p>
-          <p class="tier-summary-fa policy-fa">همکاری AI در کدهای پایه، دیباگ، نوشتن تست‌های واحد و اسکریپت‌های راستی‌آزمایی عددی یا تایپ‌ست LaTeX؛ طراحی الگوریتم، اثبات‌ها و تأیید نهایی با نویسنده است.</p>
+          <p class="tier-summary">AI assisted with boilerplate code, debugging, unit-test scaffolding (e.g., <code>pytest</code>), numerical verification checks, or XePersian/LaTeX typesetting. Problem formulation, algorithmic design, proofs, and oral defense remain fully owned by the author.</p>
+          <p class="tier-summary-fa policy-fa">همکاری AI در کدهای پایه، دیباگ، نوشتن تست‌های واحد و اسکریپت‌های راستی‌آزمایی عددی یا تایپ‌ست LaTeX؛ صورت‌بندی مسئله، اثبات‌ها و طراحی الگوریتم اصلی با نویسنده است.</p>
           <div class="matrix-grid">
             <div class="matrix-cell"><div class="matrix-label">Ideation</div><div class="matrix-val">Edge-case &amp; literature review</div></div>
             <div class="matrix-cell"><div class="matrix-label">Code &amp; Tests</div><div class="matrix-val">Boilerplate, debug &amp; pytest checks</div></div>
@@ -267,8 +290,7 @@
           </div>
         </article>
 
-        <!-- AIP-3 -->
-        <article id="aip-3" class="tier-card" style="--tier-color:#8a2be2;">
+        <article id="aip-3" class="tier-card" style="--tier-color:#c4b5fd;">
           <div class="tier-head">
             <div class="tier-id-wrap">
               <span class="tier-code">AIP-3</span>
@@ -276,7 +298,7 @@
             </div>
             <span class="tier-aias">AIAS Level 4 — Full AI (Human-Directed)</span>
           </div>
-          <p class="tier-summary">Substantial code modules, refactoring, benchmarks, or documentation were co-authored with AI coding agents under strict human architecture, diff inspection, and automated test validation.</p>
+          <p class="tier-summary">Substantial code modules, refactoring, benchmarks, or documentation were co-authored with AI coding agents under strict human architecture, diff inspection, automated test validation, and oral defensibility.</p>
           <p class="tier-summary-fa policy-fa">توسعه ماژول‌ها، ریفکتور، بنچمارک و مستندات با همکاری AI Agent تحت معماری، بازبینی خط‌به‌خط و اجرای تست‌های خودکار توسط نویسنده.</p>
           <div class="matrix-grid">
             <div class="matrix-cell"><div class="matrix-label">Ideation</div><div class="matrix-val">Architecture &amp; trade-off analysis</div></div>
@@ -290,8 +312,7 @@
           </div>
         </article>
 
-        <!-- AIP-4 -->
-        <article id="aip-4" class="tier-card" style="--tier-color:#f59e0b;">
+        <article id="aip-4" class="tier-card" style="--tier-color:#fcd34d;">
           <div class="tier-head">
             <div class="tier-id-wrap">
               <span class="tier-code">AIP-4</span>
@@ -315,11 +336,46 @@
       </div>
     </section>
 
+    <section id="validation" class="boundaries-box">
+      <div class="policy-sec-head" style="margin-bottom:.8rem;">
+        <h2>Validation &amp; Boundaries</h2>
+        <p>Clear rules on what requires disclosure and how instructors or reviewers verify compliance.</p>
+      </div>
+      <ul class="boundaries-list">
+        <li>
+          <strong>Disclosure &ne; Permission:</strong> Declaring an AIP tier documents transparency; it never overrides a course or venue ban on AI.
+        </li>
+        <li>
+          <strong>What Must Be Disclosed:</strong> Generative models and coding assistants (e.g., ChatGPT, Claude, Gemini, Copilot, agentic tools). Standard linters, formatters, type-checkers, and basic spell-checkers do not require disclosure.
+        </li>
+        <li>
+          <strong>Conservative Default:</strong> When a task sits between two tiers, always declare the higher tier. Over-declaring is safe; under-declaring is an integrity violation.
+        </li>
+        <li>
+          <strong>How Compliance Is Validated:</strong> The author self-attests via the disclosure snippet; instructors or reviewers validate compliance through three lightweight signals:
+        </li>
+      </ul>
+      <div class="signals-grid">
+        <div class="signal-card">
+          <div class="signal-card-title">1. Scope Split</div>
+          <p>Explicit separation of human-authored core work vs. AI-assisted periphery.</p>
+        </div>
+        <div class="signal-card">
+          <div class="signal-card-title">2. Artifact Trail</div>
+          <p>Reproducible code/tests, independent derivations, and natural Git commit history.</p>
+        </div>
+        <div class="signal-card">
+          <div class="signal-card-title">3. Oral Spot-Check</div>
+          <p>The definitive test of informed use is the author&rsquo;s ability to explain and modify any submitted part on the spot.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="generator" class="generator-box">
-      <h2 style="color:#fff; font-size:1.3rem;"><i class="fas fa-terminal" style="color:var(--accent)"></i> Disclosure Snippet Generator</h2>
-      <p style="color:var(--muted); font-size:.86rem; margin-top:.3rem;">
-        Generate ready-to-paste disclosures for GitHub READMEs, XePersian/LaTeX homeworks, and Git commit trailers.
-      </p>
+      <div class="policy-sec-head" style="margin-bottom:.5rem;">
+        <h2>Disclosure Snippet Generator</h2>
+        <p>Generate structured disclosures separating the human-authored core from AI assistance for READMEs, XePersian/LaTeX homeworks, and Git commits.</p>
+      </div>
 
       <div class="gen-controls">
         <div class="gen-field">
@@ -334,18 +390,26 @@
         </div>
         <div class="gen-field">
           <label for="gen-tools">Tools Used</label>
-          <input id="gen-tools" type="text" value="Gemini / Claude">
+          <input id="gen-tools" type="text" value="Gemini, Claude">
         </div>
         <div class="gen-field">
-          <label for="gen-scope">Exact Scope (English or Persian)</label>
-          <input id="gen-scope" type="text" value="تایپ‌ست LaTeX و نوشتن تست‌های عددی pytest؛ ایده‌ها، اثبات‌ها و کدهای اصلی توسط دانشجو طراحی و تأیید شده‌اند.">
+          <label for="gen-core">Human-Authored Core</label>
+          <input id="gen-core" type="text" value="Problem formulation, mathematical derivations, and core algorithm design.">
+        </div>
+        <div class="gen-field">
+          <label for="gen-scope">AI-Assisted Scope</label>
+          <input id="gen-scope" type="text" value="Boilerplate code, debugging, unit test scaffolding, and LaTeX formatting">
+        </div>
+        <div class="gen-field">
+          <label for="gen-verify">Verification &amp; Defensibility</label>
+          <input id="gen-verify" type="text" value="Line-by-line review and independent numerical recalculation">
         </div>
       </div>
 
       <div class="gen-outputs">
         <div class="gen-code-block">
           <div class="gen-code-head">
-            <span>GitHub README Badge + Block</span>
+            <span>GitHub README Badge + Disclosure</span>
             <button class="copy-mini-btn" id="copy-md-btn"><i class="fas fa-copy"></i> Copy</button>
           </div>
           <pre class="gen-code-pre" id="out-md"></pre>
@@ -370,34 +434,25 @@
     </section>
 
     <section id="templates" class="generator-box">
-      <h2 style="color:#fff; font-size:1.3rem;"><i class="fas fa-file-code" style="color:var(--accent)"></i> Drop-In Preamble &amp; Repository Templates</h2>
-      <p style="color:var(--muted); font-size:.86rem; margin-top:.3rem;">
-        Add the macro once to your LaTeX preamble (compatible with <code>xepersian</code>, <code>mdframed</code>, and <code>hyperref</code>) or place <code>AI_POLICY.md</code> in a repository root.
-      </p>
+      <div class="policy-sec-head" style="margin-bottom:.5rem;">
+        <h2>Drop-In LaTeX Preamble Macro</h2>
+        <p>Add <code>\aidisclosure</code> once to your LaTeX preamble (requires <code>mdframed</code>, <code>xcolor</code>, <code>hyperref</code>, and <code>xepersian</code> for Persian documents).</p>
+      </div>
       <div class="gen-outputs">
         <div class="gen-code-block">
           <div class="gen-code-head">
-            <span>XePersian Preamble Macro (\aidisclosure)</span>
+            <span>XePersian Preamble Macro (\aidisclosure[5])</span>
             <button class="copy-mini-btn" id="copy-preamble-btn"><i class="fas fa-copy"></i> Copy</button>
           </div>
-          <pre class="gen-code-pre" id="out-preamble">\newcommand{\aidisclosure}[4]{%
-  \vspace{0.8em}
-  \begin{mdframed}[
-    backgroundcolor=boxbg,
-    linecolor=themeblue,
-    linewidth=0.8pt,
-    roundcorner=4pt,
-    innertopmargin=7pt,
-    innerbottommargin=7pt,
-    innerleftmargin=10pt,
-    innerrightmargin=10pt
-  ]
+          <pre class="gen-code-pre" id="out-preamble">\newcommand{\aidisclosure}[5]{%
+  \begin{mdframed}[backgroundcolor=gray!6,linewidth=0.5pt,roundcorner=3pt]
   \footnotesize
-  \textbf{\textcolor{themeblue}{بیانیه شفافیت استفاده از هوش مصنوعی (\lr{AI Usage Disclosure})}} \\
-  \textbf{سطح و نسخه پالیسی:} \href{#2}{\lr{\texttt{#1}}} \quad \mbox{\lr{|}} \quad
-  \textbf{ابزارها:} #3 \\
-  \textbf{محدوده کاربرد و مسئولیت:} #4
-  \end{mdframed}
+  \textbf{اعلام شفافیت استفاده از هوش مصنوعی (\lr{AIP-#1})} \mbox{\lr{---}} مطابق با
+  \href{https://tahamajlesi.me/ai-policy/\#aip-#1}{\lr{TM-AIP v1.1}}\\
+  \textbf{بخش‌های کاملاً انسانی:} #2\\
+  \textbf{بخش‌های دارای کمک \lr{AI}:} #3 \quad (\textbf{ابزارها:} #4)\\
+  \textbf{تأیید و مسئولیت:} #5؛ نویسنده بر تمام جزئیات مسلط و آمادهٔ توضیح شفاهی است.
+  \end{mdframed}%
 }</pre>
         </div>
       </div>
@@ -407,7 +462,7 @@
   <footer class="site-footer">
     <div class="site-footer-inner">
       <p class="site-footer-copy">
-        &copy; 2026 Mohammad Taha Majlesi · TM-AIP v1.0 AI Transparency Standard
+        &copy; 2026 Mohammad Taha Majlesi · TM-AIP v1.1
       </p>
       <div class="site-footer-links">
         <a href="../"><i class="fas fa-home"></i> Home</a>
@@ -423,16 +478,18 @@
   <script>
     (function () {
       const TIERS = {
-        'AIP-0': { label: 'AIP-0_Human--Only', color: '10b981', name: 'Human-Only' },
-        'AIP-1': { label: 'AIP-1_Editorial', color: '60a5fa', name: 'Planning & Editorial' },
-        'AIP-2': { label: 'AIP-2_Co--Pilot', color: '00f0ff', name: 'Co-Pilot & Verification' },
-        'AIP-3': { label: 'AIP-3_Co--Engineered', color: '8a2be2', name: 'Agentic Co-Engineering' },
-        'AIP-4': { label: 'AIP-4_Synthetic', color: 'f59e0b', name: 'Synthetic / AI-Artifact' }
+        'AIP-0': { num: '0', color: 'brightgreen' },
+        'AIP-1': { num: '1', color: 'informational' },
+        'AIP-2': { num: '2', color: 'blue' },
+        'AIP-3': { num: '3', color: 'blueviolet' },
+        'AIP-4': { num: '4', color: 'orange' }
       };
 
       const levelEl = document.getElementById('gen-level');
       const toolsEl = document.getElementById('gen-tools');
+      const coreEl = document.getElementById('gen-core');
       const scopeEl = document.getElementById('gen-scope');
+      const verifyEl = document.getElementById('gen-verify');
       const outMd = document.getElementById('out-md');
       const outTex = document.getElementById('out-tex');
       const outGit = document.getElementById('out-git');
@@ -442,25 +499,30 @@
         const t = TIERS[code];
         const anchor = code.toLowerCase();
         const url = `https://tahamajlesi.me/ai-policy/#${anchor}`;
-        const texUrl = `https://tahamajlesi.me/ai-policy/\\#${anchor}`;
         const tools = toolsEl.value.trim() || 'None';
-        const scope = scopeEl.value.trim() || 'Standard verification.';
+        const core = coreEl.value.trim() || 'All core derivations, design, and implementation.';
+        const scope = scopeEl.value.trim() || 'None.';
+        const verify = verifyEl.value.trim() || 'Independently verified line-by-line and via tests';
 
         outMd.textContent =
-`[![AI Policy: ${code}](https://img.shields.io/badge/AI_Policy-${t.label}-${t.color}?style=flat-square)](${url})
+`[![AI Policy](https://img.shields.io/badge/AI_Policy-AIP--${t.num}-${t.color}?style=flat-square)](${url})
 
-> **AI Usage Disclosure (TM-AIP v1.0 — ${code}):** Tools: \`${tools}\`. Scope: ${scope}`;
+> **AI Disclosure (${code} | [TM-AIP v1.1](https://tahamajlesi.me/ai-policy/))**
+> - **Human-Authored Core:** ${core}
+> - **AI-Assisted Scope:** ${scope} (Tools: ${tools}).
+> - **Verification & Defensibility:** ${verify}; author is ready for oral defense of all parts.`;
 
         outTex.textContent =
-`\\aidisclosure
-  {TM-AIP v1.0 / ${code} (${t.name})}
-  {${texUrl}}
+`\\aidisclosure{${t.num}}
+  {${core}}
+  {${scope}}
   {\\lr{${tools}}}
-  {${scope}}`;
+  {${verify}}`;
 
         outGit.textContent =
-`AI-Policy: TM-AIP v1.0 ${code} (${url})
-Assisted-by: ${tools}`;
+`AI-Policy: ${code} (${url})
+AI-Assisted: ${scope} (${tools})
+Human-Verified: ${verify}`;
       }
 
       function bindCopy(btn, getter) {
@@ -472,7 +534,7 @@ Assisted-by: ${tools}`;
         });
       }
 
-      [levelEl, toolsEl, scopeEl].forEach(el => el.addEventListener('input', render));
+      [levelEl, toolsEl, coreEl, scopeEl, verifyEl].forEach(el => el.addEventListener('input', render));
       bindCopy(document.getElementById('copy-md-btn'), () => outMd.textContent);
       bindCopy(document.getElementById('copy-tex-btn'), () => outTex.textContent);
       bindCopy(document.getElementById('copy-git-btn'), () => outGit.textContent);

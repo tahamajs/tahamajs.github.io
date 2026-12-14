@@ -49,7 +49,7 @@ export const CMD_ITEMS = [
   { text:'Contact & Collaboration',             icon:'fas fa-paper-plane',     id:'contact' },
   { text:'Open Interactive CLI Shell (⌘J)',     icon:'fas fa-terminal',        id:'cli' },
   { text:'Recruit / Hire Taha',                 icon:'fas fa-briefcase',       id:'hire' },
-  { text:'AI Usage Policy (TM-AIP v1.0)',       icon:'fas fa-shield-alt',      id:'aiPolicy' },
+  { text:'AI Usage Policy (TM-AIP v1.1)',       icon:'fas fa-shield-alt',      id:'aiPolicy' },
   { text:'Download Resume PDF',                 icon:'fas fa-file-pdf',        id:'resume' },
   { text:'Open GitHub (@tahamajs)',             icon:'fab fa-github',          id:'github' },
   { text:'View HuggingFace (162 assets)',       icon:'fas fa-robot',           id:'hf' },

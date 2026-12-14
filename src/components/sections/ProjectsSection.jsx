@@ -84,7 +84,7 @@ export default function ProjectsSection({
           <>
             Curated selection across {counts.all || 45} showcased repositories and 162 Hugging Face assets spanning CUDA systems, Flow Matching, and Persian LLMs.{' '}
             <a href="ai-policy/" style={{ color: '#f4f4f5', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
-              AI Usage Policy (TM-AIP v1.0)
+              AI Usage Policy (TM-AIP v1.1)
             </a>
           </>
         }
