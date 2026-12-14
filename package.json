@@ -4,8 +4,8 @@
   "description": "Mohammad Taha Majlesi — AI Systems Engineer & Researcher Portfolio",
   "private": true,
   "scripts": {
-    "build": "esbuild src/index.jsx --bundle --outfile=app.js --loader:.js=jsx --alias:react=./src/react-shim.js --alias:react-dom=./src/react-dom-shim.js --alias:react-dom/client=./src/react-dom-client-shim.js",
-    "build:prod": "esbuild src/index.jsx --bundle --minify --outfile=app.js --loader:.js=jsx --alias:react=./src/react-shim.js --alias:react-dom=./src/react-dom-shim.js --alias:react-dom/client=./src/react-dom-client-shim.js",
+    "build": "esbuild src/index.jsx --bundle --minify --outfile=app.js --loader:.js=jsx --alias:react=./src/react-shim.js --alias:react-dom=./src/react-dom-shim.js --alias:react-dom/client=./src/react-dom-client-shim.js",
+    "build:dev": "esbuild src/index.jsx --bundle --outfile=app.js --loader:.js=jsx --alias:react=./src/react-shim.js --alias:react-dom=./src/react-dom-shim.js --alias:react-dom/client=./src/react-dom-client-shim.js",
     "validate": "python3 -c \"import json, os; data=json.load(open('data.json')); assert len(data.get('repos',[]))>0; assert os.path.exists('index.html'); print('Validation OK')\""
   },
   "devDependencies": {

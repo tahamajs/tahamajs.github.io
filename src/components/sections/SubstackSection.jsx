@@ -139,9 +139,9 @@ export default function SubstackSection({ articles, subSearch, setSubSearch, onO
             ))}
           </div>
 
-          {/* Search & Add New Article Bar */}
-          <div style={{ display: 'flex', gap: '1rem', maxWidth: 800, margin: '0 auto 2.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-            <div className="search-wrap" style={{ flex: 1, margin: 0 }}>
+          {/* Search Bar */}
+          <div style={{ maxWidth: 680, margin: '0 auto 2.5rem' }}>
+            <div className="search-wrap" style={{ margin: 0 }}>
               <i className="fas fa-search search-icon" />
               <input
                 type="text"
@@ -150,9 +150,6 @@ export default function SubstackSection({ articles, subSearch, setSubSearch, onO
                 onChange={e => setSubSearch(e.target.value)}
               />
             </div>
-            <button className="btn-primary" onClick={onOpenArticleModal} style={{ whiteSpace: 'nowrap', padding: '.75rem 1.4rem' }}>
-              <i className="fas fa-plus" /> Add New Essay
-            </button>
           </div>
 
           {/* Articles Grid */}
@@ -170,14 +167,14 @@ export default function SubstackSection({ articles, subSearch, setSubSearch, onO
                 <p style={{ fontSize: '.88rem', color: '#cbd5e1', lineHeight: '1.6', flex: 1 }}>{a.desc}</p>
                 
                 <div className="article-actions" style={{ display: 'flex', gap: '.6rem', marginTop: '1rem', flexWrap: 'wrap' }}>
-                  <a href={a.url} target="_blank" rel="noreferrer" className="btn-secondary" style={{ padding: '.4rem .8rem', fontSize: '.78rem' }} onClick={() => beep?.()}>
+                  <a href={a.url || a.link} target="_blank" rel="noreferrer" className="btn-secondary" style={{ padding: '.4rem .8rem', fontSize: '.78rem' }}>
                     Read Article <i className="fas fa-external-link-alt" />
                   </a>
                   <button
                     className="btn-primary"
                     style={{ padding: '.4rem .8rem', fontSize: '.78rem' }}
-                    onClick={() => { onSelectPaper?.(a); beep?.(880); }}>
-                    🔬 Math Reader &amp; BibTeX
+                    onClick={() => onSelectPaper?.(a)}>
+                    Math Reader &amp; BibTeX
                   </button>
                 </div>
               </div>

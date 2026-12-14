@@ -4,13 +4,13 @@ import Modal from '../ui/Modal.jsx';
 const SHORTCUTS = [
   { key: '⌘ K', desc: 'Open Global Command Palette' },
   { key: '⌘ J', desc: 'Open Interactive Terminal CLI Shell' },
-  { key: '?', desc: 'Show / Hide Keyboard Shortcuts Cheat Sheet' },
-  { key: '1', desc: 'Switch to Overview & Bio Page' },
-  { key: '2', desc: 'Switch to Interactive AI Lab Page' },
-  { key: '3', desc: 'Switch to Projects & HF Models Page' },
-  { key: '4', desc: 'Switch to Papers & Substack Page' },
-  { key: '5', desc: 'Switch to Contact & Recruit Page' },
-  { key: 'M', desc: 'Toggle Ambient Sound & Weather Audio' },
+  { key: '?', desc: 'Show / Hide Keyboard Shortcuts' },
+  { key: '1', desc: 'Switch to Overview' },
+  { key: '2', desc: 'Switch to Projects & HF Models' },
+  { key: '3', desc: 'Switch to Papers & Substack' },
+  { key: '4', desc: 'Switch to AI Lab & Benchmarks' },
+  { key: '5', desc: 'Switch to Photos' },
+  { key: '6', desc: 'Switch to Contact' },
   { key: 'Esc', desc: 'Close active modal window' },
 ];
 

@@ -288,14 +288,8 @@ export default function CodeSandboxSection({ activeTab, setActiveTab, runOutput,
         />
         <div style={{ display: 'flex', gap: '.6rem', flexWrap: 'wrap', marginTop: '1rem' }}>
           <button
-            className="btn-primary"
-            onClick={() => { onOpenAlgoGame?.(); beep?.(880); }}
-            style={{ whiteSpace: 'nowrap' }}>
-            <i className="fas fa-gamepad" /> Play 6-Level Algorithm Quest Game 🎮
-          </button>
-          <button
             className="btn-secondary"
-            onClick={() => { setFullScreen(!fullScreen); beep?.(); }}
+            onClick={() => { setFullScreen(!fullScreen); }}
             style={{ whiteSpace: 'nowrap' }}>
             <i className={`fas ${fullScreen ? 'fa-compress' : 'fa-expand'}`} /> {fullScreen ? 'Exit Fullscreen' : 'Fullscreen Lab'}
           </button>

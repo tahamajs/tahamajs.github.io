@@ -159,6 +159,7 @@ export default function PhotosSection({ beep }) {
                 alt={p.title}
                 className="photo-img"
                 loading="lazy"
+                decoding="async"
                 onError={e => {
                   if (p.fallback && !e.target.dataset.triedFallback) {
                     e.target.dataset.triedFallback = 'true';
