@@ -18,7 +18,7 @@ const FEATURED_SYSTEMS = [
   {
     name: 'NeuralOps — Attention Surgery & Compression Engine',
     tag: 'Systems & Compression',
-    desc: 'Correctness-gated platform (PyPI neuralops v2.4.0) for in-place replacement of quadratic softmax attention with linear, Mamba, and Cosformer variants plus hardware-aware benchmarking.',
+    desc: 'Correctness-gated platform (neuralops on PyPI / GitHub v2.4.0) for in-place replacement of quadratic softmax attention with linear, Mamba, and Cosformer variants plus hardware-aware benchmarking.',
     lang: 'Python / PyTorch',
     links: [
       { label: 'GitHub', href: 'https://github.com/tahamajs/NeuralOps', icon: 'fab fa-github' },

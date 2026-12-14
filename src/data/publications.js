@@ -6,7 +6,7 @@ export const PUBLICATIONS = [
     badge: 'Technical Report & Software',
     title: 'NeuralOps: Correctness-Gated Attention Surgery & SVD Linear Attention',
     authors: 'Mohammad Taha Majlesi',
-    venue: 'Hoosha AI Technical Report & PyPI Package (neuralops v2.4.0)',
+    venue: 'Hoosha AI Technical Report & NeuralOps Package (PyPI / GitHub)',
     abstract: 'Open-source toolkit and rank-adaptive SVD framework for converting standard quadratic softmax attention into factorized linear and state-space variants with strict verification gates.',
     link: 'https://hooshaai.substack.com/p/scaling-transformers-how-linear-attention',
     code: 'https://github.com/tahamajs/NeuralOps',

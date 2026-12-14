@@ -46,7 +46,7 @@ export default function TerminalModal({ open, onClose, beep }) {
         newHist.push({ type: 'res', text: 'Mohammad Taha Majlesi — CE @ University of Tehran · Co-Founder @ Hoosha AI.' });
         break;
       case 'projects':
-        newHist.push({ type: 'res', text: 'Selected Systems: NeuralOps (PyPI neuralops v2.4.0), SVD Linear Attention, Task Arithmetic Shortcut Patcher, BlockDiffuse.' });
+        newHist.push({ type: 'res', text: 'Selected Systems: NeuralOps (neuralops on PyPI), SVD & Multimodal Surgery, Task Arithmetic Shortcut Patcher, BlockDiffuse.' });
         break;
       case 'policy':
       case 'ai-policy':
