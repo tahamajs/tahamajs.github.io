@@ -29,8 +29,8 @@ export default function BenchmarkSection() {
     <section id="benchmarks" className="section fade-up">
       <SectionHead
         tag="Systems Benchmarks"
-        title="Kaleido Engine vs. Standard Frameworks ⚡"
-        sub="Empirical benchmark performance comparing Taha's from-scratch 4D-parallel CUDA engine against PyTorch FSDP &amp; DeepSpeed ZeRO-3 on A100 GPU clusters."
+        title="Kaleido Engine vs. Standard Frameworks"
+        sub="Benchmark comparison of custom 4D-parallel CUDA kernels against PyTorch FSDP &amp; DeepSpeed ZeRO-3 on A100 clusters."
       />
 
       <div className="benchmarks-container">

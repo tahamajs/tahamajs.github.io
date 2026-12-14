@@ -9,7 +9,6 @@ const TALKS = [
     date: 'Jan 2026',
     desc: 'Deep dive into straight optimal transport probability paths, simulation-free ODE velocity regression, and 5-step sampling.',
     slides: 'https://hooshaai.substack.com',
-    video: 'https://youtube.com'
   },
   {
     title: 'Group Relative Policy Optimization (GRPO) for Reasoning LLMs',
@@ -17,8 +16,7 @@ const TALKS = [
     location: 'Sharif University of Technology',
     date: 'Nov 2025',
     desc: 'Eliminating the Critic network in PPO. Mathematical formulation of group-normalized advantages and KL regularization.',
-    slides: 'https://hooshaai.substack.com',
-    video: null
+    slides: 'https://hooshaai.substack.com/p/the-grpo-variant-explosion-from-imitating',
   },
   {
     title: 'Writing Custom CUDA Kernels for High-Throughput LLM Inference',
@@ -26,18 +24,17 @@ const TALKS = [
     location: 'University of Tehran',
     date: 'Sep 2025',
     desc: 'Warp-level register shuffles, shared memory bank conflict elimination, and FP16/BF16 memory alignment.',
-    slides: 'https://github.com/tahamajs/cuda-learning-lab',
-    video: null
+    slides: 'https://github.com/tahamajs/Systems_2_in_AI__Course_Assignments',
   }
 ];
 
-export default function TalksSection({ beep }) {
+export default function TalksSection() {
   return (
     <section id="talks" className="section fade-up">
       <SectionHead
         tag="Academic Outreach"
-        title="Invited Keynotes &amp; Seminars 🎤"
-        sub="Technical presentations, guest lectures, and keynote addresses on generative AI and GPU computing."
+        title="Invited Keynotes &amp; Seminars"
+        sub="Technical presentations, guest lectures, and seminars on generative AI and GPU computing."
       />
       <div className="talks-grid">
         {TALKS.map((t, i) => (
@@ -47,14 +44,9 @@ export default function TalksSection({ beep }) {
             <div className="talk-event"><i className="fas fa-microphone" /> {t.event} · {t.location}</div>
             <p className="talk-desc">{t.desc}</p>
             <div className="talk-links">
-              <a href={t.slides} target="_blank" className="pub-btn" onClick={() => beep?.()}>
-                <i className="fas fa-file-powerpoint" /> View Slides
+              <a href={t.slides} target="_blank" rel="noreferrer" className="pub-btn">
+                <i className="fas fa-external-link-alt" /> View Reference &amp; Notes
               </a>
-              {t.video && (
-                <a href={t.video} target="_blank" className="pub-btn" onClick={() => beep?.()}>
-                  <i className="fas fa-video" /> Watch Recording
-                </a>
-              )}
             </div>
           </div>
         ))}

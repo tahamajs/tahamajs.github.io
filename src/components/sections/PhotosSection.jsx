@@ -128,7 +128,7 @@ export default function PhotosSection({ beep }) {
     <section id="photos" className="section fade-up">
       <SectionHead
         tag="Moments &amp; Visual Journal"
-        title="Field Notes &amp; Photo Gallery 📸"
+        title="Field Notes &amp; Photo Gallery"
         sub="A visual glimpse into AI systems engineering, academic lectures, GPU labs, and research journeys."
       />
 
@@ -140,7 +140,7 @@ export default function PhotosSection({ beep }) {
             className={`photo-filter-btn ${activeCat === cat ? 'active' : ''}`}
             onClick={() => { setActiveCat(cat); setSelectedIndex(null); beep?.(750); }}
           >
-            {cat === 'All' ? '⚡ ' : ''}{cat}
+            {cat}
           </button>
         ))}
       </div>

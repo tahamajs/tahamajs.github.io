@@ -65,8 +65,8 @@ export default function SubstackSection({ articles, subSearch, setSubSearch, onO
     <section id="substack" className="section fade-up" style={{ background: 'rgba(0,240,255,0.01)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
       <SectionHead
         tag="Research Diary &amp; Substack Essays"
-        title="Technical Deep Dives &amp; Research Series 📓"
-        sub="Inspired by top AI technical research diaries — structured multi-part research series, word counts, and mathematical derivations read by 17,100+ AI researchers globally."
+        title="Technical Deep Dives &amp; Research Series"
+        sub="Structured multi-part research series, mathematical derivations, and systems field notes."
       />
 
       {/* Main View Mode Selector (Series vs All Posts) */}
@@ -174,7 +174,7 @@ export default function SubstackSection({ articles, subSearch, setSubSearch, onO
                     className="btn-primary"
                     style={{ padding: '.4rem .8rem', fontSize: '.78rem' }}
                     onClick={() => onSelectPaper?.(a)}>
-                    Math Reader &amp; BibTeX
+                    Summary &amp; BibTeX
                   </button>
                 </div>
               </div>

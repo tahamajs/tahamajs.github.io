@@ -283,8 +283,8 @@ export default function CodeSandboxSection({ activeTab, setActiveTab, runOutput,
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <SectionHead
           tag="Interactive AI Laboratory"
-          title="Explore Frontier Algorithms 🧪"
-          sub="Adjust hyper-parameters, run ODE trajectories, and simulate CUDA warp reductions in real-time."
+          title="Explore Frontier Algorithms"
+          sub="Adjust hyper-parameters, run ODE trajectories, and simulate CUDA warp reductions interactively."
         />
         <div style={{ display: 'flex', gap: '.6rem', flexWrap: 'wrap', marginTop: '1rem' }}>
           <button

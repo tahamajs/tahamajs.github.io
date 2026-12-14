@@ -10,7 +10,7 @@ const COURSES = [
     term: 'Spring 2026',
     desc: 'Leading lab sessions on LLVM IR code generation, register allocation algorithms, and lexer/parser construction in C++/Rust.',
     topics: ['LLVM IR', 'Register Allocation', 'Lexing & Parsing', 'LALR(1) Grammars'],
-    slides: 'https://github.com/tahamajs/compiler-construction-lab'
+    slides: 'https://github.com/tahamajs/Programming_Languages_and_Compiler_Theory_course'
   },
   {
     code: 'CE-204',
@@ -18,28 +18,28 @@ const COURSES = [
     title: 'Computer Architecture & Assembly Language',
     inst: 'University of Tehran',
     term: 'Fall 2025',
-    desc: 'Designing RISC-V processor simulators, cache memory hierarchy labs, and hardware pipelining experiments.',
-    topics: ['RISC-V ISA', 'Cache Memory', '5-Stage Pipeline', 'Hazard Resolution'],
-    slides: 'https://github.com/tahamajs/riscv-architecture-simulator'
+    desc: 'Designing pipelined processor simulators, cache memory hierarchy labs, and hardware hazard-resolution experiments.',
+    topics: ['ARM / RISC-V ISA', 'Cache Memory', '5-Stage Pipeline', 'Hazard Resolution'],
+    slides: 'https://github.com/tahamajs/Computer_Architecture_LAB'
   },
   {
     code: 'AI-502',
-    role: 'Workshop Instructor',
-    title: 'Distributed LLM Training & Fused CUDA Kernels',
-    inst: 'Hoosha AI Academy',
+    role: 'Teaching Assistant',
+    title: 'Systems for AI & Distributed Training',
+    inst: 'University of Tehran',
     term: 'Winter 2025',
-    desc: 'Hands-on intensive workshop on PyTorch FSDP, DeepSpeed ZeRO-3, and custom CUDA warp shuffle kernel programming.',
-    topics: ['Fused CUDA', 'PyTorch FSDP', 'ZeRO-3', 'FlashAttention-2'],
-    slides: 'https://github.com/tahamajs/distributed-llm-workshop'
+    desc: 'Labs and systems engineering assignments on distributed training, memory optimization, and GPU kernel profiling.',
+    topics: ['CUDA', 'PyTorch FSDP', 'ZeRO-3', 'Systems Profiling'],
+    slides: 'https://github.com/tahamajs/Systems_2_in_AI__Course_Assignments'
   }
 ];
 
-export default function TeachingSection({ beep }) {
+export default function TeachingSection() {
   return (
     <section id="teaching" className="section fade-up">
       <SectionHead
         tag="Academic Pedagogy"
-        title="Teaching &amp; Mentorship 👨‍🏫"
+        title="Teaching &amp; Mentorship"
         sub="Course instruction, lab design, and curriculum development at Sharif University and University of Tehran."
       />
       <div className="teaching-grid">
@@ -58,7 +58,7 @@ export default function TeachingSection({ beep }) {
               ))}
             </div>
             <div className="teaching-actions">
-              <a href={c.slides} target="_blank" className="pub-btn" onClick={() => beep?.()}>
+              <a href={c.slides} target="_blank" rel="noreferrer" className="pub-btn">
                 <i className="fas fa-folder-open" /> View Course Materials &amp; Labs
               </a>
             </div>

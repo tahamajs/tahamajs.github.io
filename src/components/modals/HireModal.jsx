@@ -34,8 +34,8 @@ export default function HireModal({ open, onClose, showToast, beep }) {
 
   return (
     <Modal open={open} onClose={onClose}>
-      <div className="section-tag">💼 Direct Contact &amp; Recruitment</div>
-      <h2 style={{ color:'#fff', marginBottom:'.5rem' }}>Contact / Hire Taha Majlesi 🚀</h2>
+      <div className="section-tag">Direct Contact &amp; Recruitment</div>
+      <h2 style={{ color:'#fff', marginBottom:'.5rem' }}>Contact / Collaborate with Taha Majlesi</h2>
       <p style={{ color:'var(--muted)', fontSize:'.88rem', marginBottom:'1.2rem' }}>
         Taha is open to <b style={{color:'var(--accent)'}}>Senior AI Engineer</b>,{' '}
         <b style={{color:'var(--cyan)'}}>Research Scientist</b>, and{' '}
