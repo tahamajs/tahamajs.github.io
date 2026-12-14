@@ -48,6 +48,7 @@ export default function Navigation({
               {v.label}
             </a>
           ))}
+          <a href="ai-policy/">AI Policy</a>
         </div>
 
         <div className="nav-tools">

@@ -342,12 +342,10 @@ Human-Verified: ${selectedSlugs.join('+') || 'diff'}`;
   }
 
   function flashCopied(btn) {
-    const original = Array.from(btn.childNodes);
-    const checkIcon = document.createElement('i');
-    checkIcon.className = 'fas fa-check';
-    btn.replaceChildren(checkIcon, document.createTextNode(' Copied'));
+    const original = btn.textContent;
+    btn.textContent = 'Copied';
     setTimeout(() => {
-      btn.replaceChildren(...original);
+      btn.textContent = original;
     }, 1600);
   }
 
