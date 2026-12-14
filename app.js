@@ -1395,6 +1395,13 @@ phi_val, ei_val = compute_phi(W_cognition)`,
   }
 
   // src/components/sections/ProjectsSection.jsx
+  var POLICY_COLORS = {
+    "AIP-0": "#10b981",
+    "AIP-1": "#60a5fa",
+    "AIP-2": "#00f0ff",
+    "AIP-3": "#8a2be2",
+    "AIP-4": "#f59e0b"
+  };
   function ProjectsSection({ repos, search, setSearch, filter, setFilter, hfAssets, hfFilter, setHfFilter, counts, articles, subSearch, setSubSearch, beep }) {
     return /* @__PURE__ */ React.createElement("section", { id: "projects", className: "section fade-up" }, /* @__PURE__ */ React.createElement(
       SectionHead,
@@ -1429,7 +1436,13 @@ phi_val, ei_val = compute_phi(W_cognition)`,
         role: "link",
         tabIndex: 0,
         className: "bento-pill",
-        style: { color: "#10b981", borderColor: "rgba(16,185,129,0.45)", position: "relative", zIndex: 2, cursor: "pointer" },
+        style: {
+          color: POLICY_COLORS[r.aiPolicy] || "#10b981",
+          borderColor: `${POLICY_COLORS[r.aiPolicy] || "#10b981"}66`,
+          position: "relative",
+          zIndex: 2,
+          cursor: "pointer"
+        },
         title: `View ${r.aiPolicy} disclosure standard`,
         onClick: (e) => {
           e.preventDefault();
@@ -2365,6 +2378,7 @@ Available commands:
   skills      - List core technical capabilities & stack
   papers      - List published technical reports & papers
   repos       - Show featured GitHub repositories
+  policy      - View AI Usage & Transparency Policy (TM-AIP v1.0)
   sponsor     - Open GitHub Sponsors page
   contact     - Display contact information
   clear       - Clear terminal history
@@ -2400,6 +2414,10 @@ Available commands:
           break;
         case "projects":
           newHist.push({ type: "res", text: "Top Projects: Kaleido Engine (CUDA 12), SVD Linear Attention, Persian LLM Benchmarks (162 HF Assets)." });
+          break;
+        case "policy":
+        case "ai-policy":
+          newHist.push({ type: "res", text: "TM-AIP v1.0 (AIP-0..AIP-4) \u2014 Aligned with AIAS, GAIDeT, IEEE/ACM/NeurIPS -> https://tahamajlesi.me/ai-policy/" });
           break;
         case "papers":
           newHist.push({ type: "res", text: "Publications: Conditional Flow Matching for Generative AI, GRPO on Constrained Compute (GSM8K 80.7%), SVD Attention (6\xD7 VRAM Reduction)." });

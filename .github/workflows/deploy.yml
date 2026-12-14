@@ -33,10 +33,14 @@ jobs:
           import json
           with open('data.json', 'r') as f:
               data = json.load(f)
-          print(f'Validated data.json: {len(data.get(\"repos\", []))} repos, {len(data.get(\"articles\", []))} articles, {len(data.get(\"hf\", []))} HF assets.')
+          with open('ai-policy/policy.json', 'r') as f:
+              policy = json.load(f)
+          assert len(policy.get('levels', [])) == 5
+          print(f'Validated data.json: {len(data.get(\"repos\", []))} repos, {len(data.get(\"articles\", []))} articles, {len(data.get(\"hf\", []))} HF assets; policy {policy.get(\"standard\")} v{policy.get(\"version\")}.')
           "
           test -f index.html
-          echo "index.html validation passed!"
+          test -f ai-policy/index.html
+          echo "index.html and ai-policy/index.html validation passed!"
 
       - name: Setup Node
         uses: actions/setup-node@v4

@@ -310,7 +310,8 @@
       "tag": "Research & AI",
       "icon": "fa-brain",
       "isCourse": false,
-      "uni": ""
+      "uni": "",
+      "aiPolicy": "AIP-3"
     },
     {
       "name": "FineTuning-4B-LLM-GSM8k-GRPO-SFT",

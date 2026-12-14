@@ -2,6 +2,14 @@
 import { useMemo } from 'react';
 import SectionHead from '../ui/SectionHead.jsx';
 
+const POLICY_COLORS = {
+  'AIP-0': '#10b981',
+  'AIP-1': '#60a5fa',
+  'AIP-2': '#00f0ff',
+  'AIP-3': '#8a2be2',
+  'AIP-4': '#f59e0b',
+};
+
 export default function ProjectsSection({ repos, search, setSearch, filter, setFilter, hfAssets, hfFilter, setHfFilter, counts, articles, subSearch, setSubSearch, beep }) {
   return (
     <section id="projects" className="section fade-up">
@@ -54,7 +62,13 @@ export default function ProjectsSection({ repos, search, setSearch, filter, setF
                   role="link"
                   tabIndex={0}
                   className="bento-pill"
-                  style={{ color: '#10b981', borderColor: 'rgba(16,185,129,0.45)', position: 'relative', zIndex: 2, cursor: 'pointer' }}
+                  style={{
+                    color: POLICY_COLORS[r.aiPolicy] || '#10b981',
+                    borderColor: `${POLICY_COLORS[r.aiPolicy] || '#10b981'}66`,
+                    position: 'relative',
+                    zIndex: 2,
+                    cursor: 'pointer',
+                  }}
                   title={`View ${r.aiPolicy} disclosure standard`}
                   onClick={(e) => {
                     e.preventDefault();

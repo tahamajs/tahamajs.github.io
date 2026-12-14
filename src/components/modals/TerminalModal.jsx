@@ -9,6 +9,7 @@ Available commands:
   skills      - List core technical capabilities & stack
   papers      - List published technical reports & papers
   repos       - Show featured GitHub repositories
+  policy      - View AI Usage & Transparency Policy (TM-AIP v1.0)
   sponsor     - Open GitHub Sponsors page
   contact     - Display contact information
   clear       - Clear terminal history
@@ -50,6 +51,10 @@ export default function TerminalModal({ open, onClose, beep }) {
         break;
       case 'projects':
         newHist.push({ type: 'res', text: 'Top Projects: Kaleido Engine (CUDA 12), SVD Linear Attention, Persian LLM Benchmarks (162 HF Assets).' });
+        break;
+      case 'policy':
+      case 'ai-policy':
+        newHist.push({ type: 'res', text: 'TM-AIP v1.0 (AIP-0..AIP-4) — Aligned with AIAS, GAIDeT, IEEE/ACM/NeurIPS -> https://tahamajlesi.me/ai-policy/' });
         break;
       case 'papers':
         newHist.push({ type: 'res', text: 'Publications: Conditional Flow Matching for Generative AI, GRPO on Constrained Compute (GSM8K 80.7%), SVD Attention (6× VRAM Reduction).' });
