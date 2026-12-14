@@ -30,6 +30,7 @@ const EMAIL = 'tahamajlesi@ut.ac.ir';
 const VALID_VIEWS = ['overview', 'projects', 'papers', 'lab', 'photos', 'contact'];
 
 function resolveInitialView() {
+  if (typeof window === 'undefined') return 'overview';
   const hash = (window.location.hash || '').replace('#', '').toLowerCase();
   if (VALID_VIEWS.includes(hash)) return hash;
   if (hash === 'about' || hash === 'teaching' || hash === 'experience') return 'overview';
@@ -38,8 +39,8 @@ function resolveInitialView() {
   return 'overview';
 }
 
-export default function App() {
-  const [data, setData] = useState({ repos: [], articles: [], hf: [] });
+export default function App({ initialData }) {
+  const [data, setData] = useState(() => initialData || { repos: [], articles: [], hf: [] });
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('all');
   const [hfFilter, setHfFilter] = useState('all');

@@ -36,13 +36,14 @@ const FEATURED_SYSTEMS = [
     }),
   },
   {
-    name: 'SVD Linear Attention — Rank-Adaptive Compression',
-    tag: 'Efficiency / SVD',
-    desc: 'Activation-aware and adaptive-rank SVD factorization of QKV and linear attention projections across BERT, RoBERTa, DistilBERT, and GPT-2 checkpoints.',
-    lang: 'Python / Transformers',
+    name: 'SVD & Multimodal Attention Surgery (Hooshaai)',
+    tag: 'Efficiency / VLM',
+    desc: 'Validated SVD & PADRe attention surgery checkpoints trained on RTX 3090 (24GB): LLaVA-Qwen-0.5B Full/PADRe on ScienceQA (66.88% / 65.62% vs 63.75% teacher) and adaptive-rank RoBERTa on SST-2 (79.47%).',
+    lang: 'Python / NeuralOps',
     links: [
-      { label: 'GitHub', href: 'https://github.com/tahamajs/SVD_linear_Attention', icon: 'fab fa-github' },
-      { label: 'HF Checkpoint', href: 'https://huggingface.co/Hooshaai/svd-linear-attention-roberta-adaptive-ranks', icon: 'fas fa-robot' },
+      { label: 'GitHub (NeuralOps)', href: 'https://github.com/tahamajs/NeuralOps', icon: 'fab fa-github' },
+      { label: 'LLaVA Full (66.88%)', href: 'https://huggingface.co/Hooshaai/llava-qwen-0.5b-full-attention-scienceqa', icon: 'fas fa-robot' },
+      { label: 'RoBERTa SVD', href: 'https://huggingface.co/Hooshaai/svd-linear-attention-roberta-adaptive-ranks', icon: 'fas fa-robot' },
     ],
     aiPolicy: 'AIP-3',
     verifyUrl: buildVerifyUrl({

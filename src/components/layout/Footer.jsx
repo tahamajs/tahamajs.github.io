@@ -14,6 +14,13 @@ export default function Footer() {
               TM-AIP v1.1
             </a>
           </p>
+          <p style={{ color: '#71717a', fontSize: '.72rem', marginTop: '.35rem', maxWidth: '520px', lineHeight: 1.45 }}>
+            Hoosha AI is an independent open-source ML research collective (
+            <a href="https://github.com/Hooshaai" target="_blank" rel="noreferrer" style={{ color: 'var(--muted)' }}>github.com/Hooshaai</a>
+            {', '}
+            <a href="https://huggingface.co/Hooshaai" target="_blank" rel="noreferrer" style={{ color: 'var(--muted)' }}>huggingface.co/Hooshaai</a>
+            ), unaffiliated with the commercial hoosha.ai consumer app.
+          </p>
         </div>
         <div className="site-footer-links">
           <a href="https://github.com/tahamajs" target="_blank" rel="noreferrer">

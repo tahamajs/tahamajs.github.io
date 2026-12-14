@@ -301,11 +301,11 @@
     },
     {
       "name": "SVD_linear_Attention",
-      "title": "SVD Linear Attention Transformer",
-      "url": "https://github.com/tahamajs/SVD_linear_Attention",
+      "title": "SVD Linear Attention (Consolidated into NeuralOps)",
+      "url": "https://github.com/tahamajs/NeuralOps",
       "lang": "Python",
       "stars": 5,
-      "desc": "Sub-quadratic linear attention via SVD-based low-rank decomposition. Achieves 94% full-attention quality at 6× less memory on 4k-token sequences. PyTorch implementation with CUDA kernels.",
+      "desc": "SVD-based low-rank attention factorization checkpoints evaluated on GLUE SST-2, WikiText-2, and ScienceQA; source code consolidated into tahamajs/NeuralOps.",
       "cat": "ai",
       "tag": "Research & AI",
       "icon": "fa-brain",
@@ -319,7 +319,7 @@
       "url": "https://github.com/tahamajs/FineTuning-4B-LLM-GSM8k-GRPO-SFT",
       "lang": "Jupyter Notebook",
       "stars": 1,
-      "desc": "Full GRPO fine-tuning pipeline for a 4B parameter LLM on GSM8K math reasoning: custom reward model, clipped surrogate objective, KL penalty, achieving 80.7% pass@1 (+18% over SFT baseline).",
+      "desc": "Two-stage SFT and GRPO fine-tuning pipeline on Qwen3-4B for GSM8K mathematical reasoning with custom XML format and exact-answer reward shaping using Unsloth and TRL.",
       "cat": "ai",
       "tag": "Research & AI",
       "icon": "fa-brain",
@@ -861,14 +861,6 @@
       "downloads": 78,
       "url": "https://huggingface.co/datasets/tahamajs/vqa-persian-mscoco",
       "code": "from datasets import load_dataset\nds = load_dataset(\"tahamajs/vqa-persian-mscoco\")"
-    },
-    {
-      "id": "tahamajs/kaleido-synthetic-cuda-traces",
-      "type": "dataset",
-      "likes": 2,
-      "downloads": 19,
-      "url": "https://huggingface.co/datasets/tahamajs/kaleido-synthetic-cuda-traces",
-      "code": "from datasets import load_dataset\nds = load_dataset(\"tahamajs/kaleido-synthetic-cuda-traces\")"
     }
   ]
 }
