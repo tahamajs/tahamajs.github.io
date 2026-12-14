@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tahamajlesi.me/ai-policy/schema-v1.2.json",
+  "title": "TM-AIP v1.2 Manifest Schema",
+  "description": "Machine-readable AI Usage, Transparency & Accountability manifest for TM-AIP v1.2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy_version",
+    "tier",
+    "human_authored_core",
+    "verification",
+    "oral_defense_ready",
+    "confidential_data_shared"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "policy_version": {
+      "const": "TM-AIP-1.2"
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["AIP-0", "AIP-1", "AIP-2", "AIP-3"]
+    },
+    "context": {
+      "type": "string",
+      "enum": ["personal", "coursework", "publication"],
+      "default": "personal"
+    },
+    "venue_permits_ai": {
+      "type": "boolean"
+    },
+    "permission_source": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 300
+    },
+    "human_authored_core": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      }
+    },
+    "ai_assisted_periphery": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "access": {
+            "type": "string",
+            "enum": ["chat", "inline", "agent", "api"]
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    },
+    "defense_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      }
+    },
+    "oral_defense_ready": {
+      "const": true
+    },
+    "confidential_data_shared": {
+      "const": false
+    },
+    "synthetic_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generator_models",
+        "verified_by_solver",
+        "limitations",
+        "circularity_disclosed"
+      ],
+      "properties": {
+        "generator_models": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "prompting_strategy": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "verified_by_solver": {
+          "type": "boolean"
+        },
+        "solver_name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 600
+        },
+        "circularity_disclosed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "amended": {
+      "type": "boolean"
+    },
+    "amendment_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "amendment_note": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 500
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "tier": { "const": "AIP-0" } },
+        "required": ["tier"]
+      },
+      "then": {
+        "properties": {
+          "tools": { "maxItems": 0 },
+          "ai_assisted_periphery": { "maxItems": 0 }
+        },
+        "not": {
+          "required": ["synthetic_artifacts"]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "tier": { "enum": ["AIP-1", "AIP-2", "AIP-3"] } },
+        "required": ["tier"]
+      },
+      "then": {
+        "required": ["tools", "ai_assisted_periphery"],
+        "properties": {
+          "tools": { "minItems": 1 },
+          "ai_assisted_periphery": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tier": { "enum": ["AIP-1", "AIP-2", "AIP-3"] },
+          "context": { "enum": ["coursework", "publication"] }
+        },
+        "required": ["tier", "context"]
+      },
+      "then": {
+        "required": ["venue_permits_ai", "permission_source"],
+        "properties": {
+          "venue_permits_ai": { "const": true }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "tier": { "const": "AIP-3" } },
+        "required": ["tier"]
+      },
+      "then": {
+        "required": ["defense_scope"],
+        "properties": {
+          "defense_scope": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "amended": { "const": true } },
+        "required": ["amended"]
+      },
+      "then": {
+        "required": ["amendment_date", "amendment_note"]
+      }
+    }
+  ]
+}

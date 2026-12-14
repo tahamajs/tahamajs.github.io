@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TM-AIP v1.2 Technical Specification — Two-axis AI disclosure (AIP-0 to AIP-3 + +S), decision tree, defense_scope, JSON Schema 2020-12, CI validator, and generator.">
+  <link rel="icon" href="../assets/avatar.jpg?v=140" type="image/jpeg">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://img.shields.io data:; object-src 'none'; base-uri 'self';">
+  <title>TM-AIP v1.2 Technical Specification — For Developers</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --ink: #e4e4e7;
+      --ink-strong: #fafafa;
+      --muted: #a1a1aa;
+      --subtle: #71717a;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--ink-strong); text-decoration: underline; text-decoration-color: rgba(255,255,255,0.28); text-underline-offset: 3px; transition: text-decoration-color .15s; }
+    a:hover { text-decoration-color: var(--ink-strong); }
+
+    code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.84em;
+      color: var(--ink-strong);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.1em 0.34em;
+      border-radius: 3px;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 740px; margin: 0 auto; padding: 0.85rem 1.4rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      font-size: 0.84rem;
+    }
+    .topbar-brand { color: var(--ink-strong); text-decoration: none; font-weight: 500; }
+    .topbar-nav { display: flex; flex-wrap: wrap; gap: 1.05rem; }
+    .topbar-nav a { color: var(--muted); text-decoration: none; }
+    .topbar-nav a:hover { color: var(--ink-strong); }
+
+    main { max-width: 740px; margin: 0 auto; padding: 3.4rem 1.4rem 5rem; }
+
+    .doc-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--subtle);
+      margin-bottom: 0.85rem;
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(1.9rem, 4vw, 2.45rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink-strong);
+      margin-bottom: 0.9rem;
+    }
+    .lead { color: var(--muted); font-size: 0.96rem; line-height: 1.75; margin-bottom: 1.25rem; }
+    .toc {
+      display: flex; flex-wrap: wrap; gap: 0.4rem 1.05rem;
+      padding: 0.85rem 0; margin: 1.2rem 0 2.5rem;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      font-size: 0.81rem;
+    }
+    .toc a { color: var(--muted); text-decoration: none; }
+    .toc a:hover { color: var(--ink-strong); text-decoration: underline; }
+
+    section { margin-bottom: 3.1rem; scroll-margin-top: 72px; }
+    h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 400;
+      font-size: 1.46rem;
+      color: var(--ink-strong);
+      letter-spacing: -0.015em;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.42rem;
+      border-bottom: 1px solid var(--line);
+    }
+    h3 {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-strong);
+      margin: 1.35rem 0 0.45rem;
+    }
+    p { margin-bottom: 0.85rem; color: var(--ink); }
+    p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+
+    ul, ol { margin: 0.5rem 0 1rem 1.25rem; }
+    li { margin-bottom: 0.45rem; color: var(--ink); }
+    li strong { color: var(--ink-strong); font-weight: 500; }
+
+    .note-box {
+      padding: 0.8rem 0.95rem; margin: 0.9rem 0;
+      border-left: 2px solid var(--line-strong);
+      background: var(--surface); border-radius: 0 4px 4px 0;
+      font-size: 0.89rem; color: var(--muted);
+    }
+    .note-box strong { color: var(--ink-strong); font-weight: 500; }
+
+    .table-wrap { overflow-x: auto; margin: 0.95rem 0 1.2rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      text-align: left; padding: 0.65rem 0.7rem;
+      border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.55;
+    }
+    th {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem;
+      font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--line-strong);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    details {
+      border-top: 1px solid var(--line);
+      padding: 0.78rem 0;
+    }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary {
+      cursor: pointer; list-style: none; font-size: 0.91rem; font-weight: 500;
+      color: var(--ink-strong); display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-family: 'JetBrains Mono', monospace; color: var(--subtle); }
+    details[open] summary::after { content: '−'; }
+    details > p, details > div { margin-top: 0.65rem; color: var(--muted); font-size: 0.89rem; }
+
+    .verify-banner {
+      border: 1px solid var(--line-strong); background: var(--surface);
+      border-radius: 6px; padding: 1.1rem 1.2rem; margin-bottom: 2.1rem;
+      scroll-margin-top: 72px;
+    }
+    .verify-banner[hidden] { display: none; }
+    .verify-banner-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.7rem; }
+    .verify-badge-live {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+      padding: 0.16rem 0.5rem; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--ink-strong);
+    }
+    .verify-rows p { font-size: 0.87rem; margin-bottom: 0.35rem; color: var(--ink); }
+    .verify-rows strong { color: var(--ink-strong); font-weight: 500; }
+    .verify-note {
+      margin-top: 0.7rem; padding-top: 0.55rem; border-top: 1px solid var(--line);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--subtle);
+    }
+
+    .copy-mini-btn {
+      background: transparent; border: 1px solid var(--line-strong); color: var(--muted);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+      padding: 0.28rem 0.6rem; border-radius: 4px; cursor: pointer; transition: all .15s;
+    }
+    .copy-mini-btn:hover { border-color: var(--ink); color: var(--ink-strong); }
+
+    .gen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+    .gen-field label {
+      display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+      color: var(--muted); margin-bottom: 0.3rem;
+    }
+    .gen-field select, .gen-field input[type="text"], .validator-textarea {
+      width: 100%; background: var(--surface); border: 1px solid var(--line-strong);
+      color: var(--ink-strong); border-radius: 4px; padding: 0.48rem 0.65rem;
+      font-size: 0.84rem; font-family: inherit;
+    }
+    .gen-field input:disabled, .gen-field select:disabled { opacity: 0.42; cursor: not-allowed; }
+    .gen-checks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; margin-top: 0.25rem; }
+    .gen-chk-label {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-size: 0.83rem; color: var(--ink); cursor: pointer;
+    }
+    .gen-chk-label input[type="checkbox"] { accent-color: #d4d4d8; cursor: pointer; }
+    .sub-panel {
+      border: 1px solid var(--line); border-radius: 5px; padding: 0.85rem 0.95rem;
+      margin: 0.85rem 0; background: var(--surface);
+    }
+    .sub-panel[hidden] { display: none; }
+
+    .verify-url-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding: 0.6rem 0.75rem; margin: 0.9rem 0;
+      border: 1px solid var(--line); border-radius: 4px; background: var(--surface);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; color: var(--muted);
+    }
+
+    .code-block {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 5px;
+      padding: 0.8rem 0.95rem; margin: 0.85rem 0;
+    }
+    .code-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      margin-bottom: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--subtle);
+    }
+    .code-pre {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--ink);
+      white-space: pre-wrap; word-break: break-word; line-height: 1.55; margin: 0;
+    }
+
+    .validator-textarea { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; min-height: 140px; resize: vertical; }
+    .validator-result {
+      margin-top: 0.6rem; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+      padding: 0.5rem 0.7rem; border-radius: 4px; display: none;
+    }
+    .validator-result.pass { display: block; border: 1px solid rgba(134,239,172,0.35); color: #86efac; }
+    .validator-result.fail { display: block; border: 1px solid rgba(253,164,175,0.35); color: #fda4af; }
+
+    footer {
+      max-width: 740px; margin: 0 auto; padding: 1.5rem 1.4rem 3rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem; color: var(--subtle); line-height: 1.65;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.55rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--ink-strong); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="topbar-brand">&larr; Simple Policy</a>
+      <nav class="topbar-nav" aria-label="Technical specification">
+        <a href="#axes">Axes</a>
+        <a href="#decision">Decision Tree</a>
+        <a href="#defense">Defense Scope</a>
+        <a href="#verification">Verification</a>
+        <a href="#generator">Generator</a>
+        <a href="./schema-v1.2.json" target="_blank" rel="noopener noreferrer">Schema v1.2</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="verified-declaration-card" class="verify-banner" hidden aria-live="polite"></section>
+
+    <div class="doc-meta">TM-AIP v1.2 Technical Specification &middot; Published 2026-12-14 &middot; Effective 2027-01-14</div>
+    <h1>Developer &amp; Technical Specification</h1>
+    <p class="lead">
+      Complete normative specification for <strong>TM-AIP v1.2</strong>, including the two-axis disclosure model
+      (<code>AIP-0</code>&ndash;<code>AIP-3</code> plus <code>+S</code>), qualitative decision tree, realistic
+      <code>defense_scope</code>, commit-pinned verification, <code>schema-v1.2.json</code>, CI tooling, and interactive generator.
+      For the 10-second summary for instructors and readers, see the <a href="./">main policy page</a>.
+    </p>
+
+    <nav class="toc" aria-label="Specification sections">
+      <a href="#axes">1. Two-Axis Model</a>
+      <a href="#decision">2. Decision Tree</a>
+      <a href="#defense">3. Defense Scope</a>
+      <a href="#verification">4. Verification Tiers</a>
+      <a href="#tools">5. Tool Taxonomy &amp; Lite Mode</a>
+      <a href="#mapping">6. External Mapping</a>
+      <a href="#governance">7. Governance &amp; FAQ</a>
+      <a href="#generator">8. Generator &amp; Validator</a>
+      <a href="#templates">9. CI, LaTeX &amp; Cite</a>
+    </nav>
+
+    <section id="axes">
+      <h2>1. Two-Axis Model (<code>AIP-0</code>&ndash;<code>AIP-3</code> + <code>+S</code>)</h2>
+      <p>
+        In v1.0&ndash;v1.1, synthetic data generation was listed as <code>AIP-4</code> on the same scale as coding assistance.
+        Because producing synthetic artifacts is orthogonal to how much AI helped write the codebase, v1.2 separates the two:
+      </p>
+      <ul>
+        <li><strong>Axis A — Author Assistance (<code>AIP-0</code> to <code>AIP-3</code>):</strong> Measures how AI assisted the human author in ideation, writing, code, and proofs.</li>
+        <li><strong>Axis B — Synthetic Artifacts (<code>+S</code> modifier):</strong> An optional <code>synthetic_artifacts</code> block attached to <code>AIP-1</code>&ndash;<code>AIP-3</code> (written e.g. <code>AIP-2+S</code>) whenever primary datasets, annotations, or research artifacts are generated or enriched by AI models.</li>
+      </ul>
+      <div class="note-box">
+        <strong>Authorship vs. Draft Generation:</strong> AI is never credited as an <em>author</em> or responsible party. Under <code>AIP-3</code>, an AI agent may generate substantial draft code, which must be disclosed, reviewed, tested, and owned solely by human authors.
+      </div>
+    </section>
+
+    <section id="decision">
+      <h2>2. Qualitative Decision Tree</h2>
+      <p class="muted">
+        Instead of a blanket &ldquo;always round up&rdquo; rule (which pushes every project to <code>AIP-3</code>) or unmeasurable line-percentage quotas, classify by walking these four questions in order:
+      </p>
+      <ol>
+        <li><strong>Was generative AI used at any stage?</strong> If no &rarr; <code>AIP-0</code>.</li>
+        <li><strong>Was AI limited to ideation, concept Q&amp;A, machine translation of your own text, or grammar/LaTeX polish&mdash;with zero AI-written code, proofs, or data?</strong> If yes &rarr; <code>AIP-1</code>.</li>
+        <li><strong>Did AI assist only on peripheral work (boilerplate, debugging, unit tests, plotting scripts, formatting) while you authored the core logic, proofs, and architecture?</strong> If yes &rarr; <code>AIP-2</code>.</li>
+        <li><strong>Did AI agents draft substantial core modules or multi-file implementations under your review?</strong> &rarr; <code>AIP-3</code>.</li>
+      </ol>
+      <p class="muted">
+        <strong>Tie-Breaker:</strong> Apply the conservative rule (pick the higher tier) only when the boundary between core and periphery is genuinely ambiguous. If primary datasets or annotations were generated by AI, append <code>+S</code>.
+      </p>
+    </section>
+
+    <section id="defense">
+      <h2>3. Realistic Oral Defensibility (<code>defense_scope</code>)</h2>
+      <p>
+        Expecting a single author to trace every line of AI-drafted boilerplate in a large <code>AIP-3</code> repository without notes is unrealistic. TM-AIP v1.2 distinguishes two scopes:
+      </p>
+      <ul>
+        <li><strong>Human-Authored Core:</strong> Full unassisted defense&mdash;explain design motivation, walk through logic/proofs by hand on concrete inputs, and modify constraints live without AI.</li>
+        <li><strong>AI-Assisted Periphery:</strong> Demonstrate line-by-line review, passing automated tests, and clear understanding of module interfaces, failure modes, and architecture&mdash;without memorizing every boilerplate line.</li>
+      </ul>
+      <p class="muted">
+        In <code>ai-policy.json</code>, <code>AIP-3</code> manifests must include a non-empty <code>defense_scope</code> array naming the exact core modules and interfaces covered by full oral defense.
+      </p>
+    </section>
+
+    <section id="verification">
+      <h2>4. Verification Levels (Beyond Unsigned Base64)</h2>
+      <p class="muted">A client-side <code>#verify=...</code> URL is convenient for quick inspection, but anyone can craft one. TM-AIP v1.2 labels verification strength explicitly:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Level</th>
+              <th>Mechanism</th>
+              <th>When to use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Self-Attested (Unsigned)</strong></td>
+              <td>Inline disclosure block or <code>#verify=</code> URL hash.</td>
+              <td>Coursework, reports, informal notes (Lite Mode).</td>
+            </tr>
+            <tr>
+              <td><strong>2. Commit-Pinned + SHA-256</strong></td>
+              <td>Link directly to <code>ai-policy.json</code> at an immutable Git commit SHA and publish its <code>sha256</code> digest in README / release notes (printed by <code>check_aip.py</code>).</td>
+              <td>Research repos, benchmarks, model cards, datasets.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Signed / CI-Attested (Optional)</strong></td>
+              <td>Commit signing via GPG or Sigstore (<code>gitsign</code>) plus GitHub <code>actions/attest-build-provenance</code>.</td>
+              <td>Optional for major open-source releases or high-stakes artifacts.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tools">
+      <h2>5. Functional Tool Taxonomy &amp; Lite Mode</h2>
+      <p>
+        <strong>Functional Rule:</strong> Any tool that generates non-deterministic content not strictly derivable from its input requires disclosure. Deterministic transformations are exempt.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Case</th>
+              <th>Requirement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Compilers, linters (<code>ruff</code>), formatters (<code>black</code>), type-checkers (<code>mypy</code>), dictionary spell-checkers, SymPy, Z3, OR-Tools, CVXPY</td>
+              <td><strong>Exempt</strong> (deterministic).</td>
+            </tr>
+            <tr>
+              <td>Web search with AI overview / summary</td>
+              <td><strong>Disclose</strong> (<code>AIP-1</code>) if the AI summary text or synthesis enters your work; exempt if used purely to find primary sources you read directly.</td>
+            </tr>
+            <tr>
+              <td>Machine translation of your own written text</td>
+              <td><strong>AIP-1</strong> (editorial / linguistic fidelity).</td>
+            </tr>
+            <tr>
+              <td>Translation or rewriting that alters technical structure or adds arguments</td>
+              <td><strong>AIP-2+</strong> (substantive assistance).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Lite Mode (Low Administrative Overhead)</h3>
+      <ul>
+        <li><strong><code>AIP-0</code> and <code>AIP-1</code>:</strong> A single plain-text disclosure block or sentence is sufficient; <code>ai-policy.json</code> and CI workflows are optional.</li>
+        <li><strong>Git Commit Trailers:</strong> Add <code>AI-Policy</code> trailers only on commits where AI actually assisted&mdash;not on every commit.</li>
+        <li><strong>LaTeX Macro:</strong> Includes an optional short variant that omits the &ldquo;attests full mastery&rdquo; boilerplate when a concise footer is preferred.</li>
+      </ul>
+    </section>
+
+    <section id="mapping">
+      <h2>6. External Framework Mapping</h2>
+      <div class="note-box">
+        <strong>Non-Endorsement &amp; Venue Disclaimer:</strong> TM-AIP v1.2 is <strong>mapped to (not endorsed by)</strong> the frameworks below for reader convenience. It never replaces an official university, conference, or journal disclosure form.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Framework / Venue</th>
+              <th>Relationship</th>
+              <th>Last Reviewed</th>
+              <th>Official Policy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>AIAS</strong> (AI Assessment Scale)</td>
+              <td>Mapped (Levels 1&ndash;4 &rarr; AIP-0&ndash;3; Level 5 &rarr; +S)</td>
+              <td>2026-12-14</td>
+              <td><a href="https://aiassessmentscale.com/" target="_blank" rel="noopener noreferrer">aiassessmentscale.com</a></td>
+            </tr>
+            <tr>
+              <td><strong>GAIDeT</strong> (Delegation Taxonomy)</td>
+              <td>Mapped (task-level human vs. AI split)</td>
+              <td>2026-12-14</td>
+              <td><a href="https://www.tandfonline.com/doi/full/10.1080/08989621.2025.2544331" target="_blank" rel="noopener noreferrer">Taylor &amp; Francis (2025)</a></td>
+            </tr>
+            <tr>
+              <td><strong>IEEE</strong> PSPB Guidelines</td>
+              <td>Mapped (not endorsed by IEEE)</td>
+              <td>2026-12-14</td>
+              <td><a href="https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/" target="_blank" rel="noopener noreferrer">IEEE Author Center</a></td>
+            </tr>
+            <tr>
+              <td><strong>ACM</strong> Policy on Authorship</td>
+              <td>Mapped (not endorsed by ACM)</td>
+              <td>2026-12-14</td>
+              <td><a href="https://www.acm.org/publications/policies/new-acm-policy-on-authorship" target="_blank" rel="noopener noreferrer">acm.org</a></td>
+            </tr>
+            <tr>
+              <td><strong>NeurIPS</strong> LLM Policy</td>
+              <td>Mapped (not endorsed by NeurIPS)</td>
+              <td>2026-12-14</td>
+              <td><a href="https://neurips.cc/Conferences/2025/LLM" target="_blank" rel="noopener noreferrer">neurips.cc</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="governance">
+      <h2>7. Governance, Amendments &amp; FAQ</h2>
+      <ul>
+        <li><strong>Feedback Window &amp; Effective Date:</strong> TM-AIP v1.2 is published on <strong>2026-12-14</strong> with a 30-day feedback window and takes effect on <strong>2027-01-14</strong>. Suggestions and issues can be opened on <a href="https://github.com/tahamajs" target="_blank" rel="noopener noreferrer">GitHub (@tahamajs)</a>.</li>
+        <li><strong>Backfill Schedule:</strong> Active public repositories and model cards will be audited and updated to v1.2 by <strong>2027-06-30</strong>. Legacy v1.1 manifests remain valid against <a href="./schema-v1.1.json" target="_blank" rel="noopener noreferrer">schema-v1.1.json</a>.</li>
+        <li><strong>Amendments:</strong> If a disclosure is later found incomplete or misclassified, update <code>ai-policy.json</code> with <code>"amended": true</code>, <code>"amendment_date": "YYYY-MM-DD"</code>, and a brief <code>"amendment_note"</code> explaining the correction in Git history.</li>
+      </ul>
+
+      <details>
+        <summary>Why is <code>permission_source</code> optional for personal open-source projects?</summary>
+        <p>Coursework and journal/conference submissions have an external syllabus or venue policy, so <code>schema-v1.2.json</code> requires <code>venue_permits_ai: true</code> and <code>permission_source</code> whenever <code>context</code> is <code>"coursework"</code> or <code>"publication"</code>. Personal repositories default to <code>context: "personal"</code> and do not need placeholder venue fields.</p>
+      </details>
+      <details>
+        <summary>Why is <code>version</code> optional inside <code>tools</code>?</summary>
+        <p>Web chat interfaces and IDE inline assistants frequently roll model updates silently. Only <code>name</code> is required; include <code>version</code> and <code>access</code> (<code>chat</code>, <code>inline</code>, <code>agent</code>, <code>api</code>) whenever known.</p>
+      </details>
+      <details>
+        <summary>Can a project be <code>AIP-0+S</code>?</summary>
+        <p>No. <code>AIP-0</code> means strictly zero generative AI involvement in producing the artifact, so <code>schema-v1.2.json</code> disallows <code>synthetic_artifacts</code> on <code>AIP-0</code>. If you analyze an external pre-existing synthetic dataset without using AI yourself, declare <code>AIP-0</code> and cite the dataset&rsquo;s origin in prose.</p>
+      </details>
+      <details>
+        <summary>What if I used an LLM only to understand a concept, then wrote 100% of the code myself?</summary>
+        <p>Declare <code>AIP-1</code> (Lite Mode: a one-line note is enough) and list your entire implementation as human-authored.</p>
+      </details>
+      <details>
+        <summary>How does TM-AIP apply to multi-author repositories?</summary>
+        <p>The repository declares the highest tier used by any contributor, credits all human co-authors, and each contributor is orally accountable for their attributed modules in <code>defense_scope</code>.</p>
+      </details>
+    </section>
+
+    <section id="generator">
+      <h2>8. Declaration Generator &amp; Schema v1.2 Validator</h2>
+      <p class="muted">Generates UTF-8-safe <code>#verify=...</code> URLs, Markdown, escaped LaTeX, Git trailers, and <code>schema-v1.2.json</code> manifests.</p>
+
+      <div class="gen-grid">
+        <div class="gen-field">
+          <label for="gen-project">Project / Assignment (optional)</label>
+          <input id="gen-project" type="text" placeholder="e.g., NeuralOps or ML HW3">
+        </div>
+        <div class="gen-field">
+          <label for="gen-level">Axis A: Policy Tier</label>
+          <select id="gen-level">
+            <option value="AIP-0">AIP-0 — No AI (Lite Mode)</option>
+            <option value="AIP-1">AIP-1 — Editorial &amp; Planning (Lite Mode)</option>
+            <option value="AIP-2" selected>AIP-2 — Co-Pilot</option>
+            <option value="AIP-3">AIP-3 — Agentic Co-Engineering</option>
+          </select>
+        </div>
+        <div class="gen-field">
+          <label for="gen-context">Context</label>
+          <select id="gen-context">
+            <option value="personal" selected>personal (open-source / blog)</option>
+            <option value="coursework">coursework (requires syllabus permission)</option>
+            <option value="publication">publication (requires venue permission)</option>
+          </select>
+        </div>
+        <div class="gen-field" id="perm-field" hidden>
+          <label for="gen-permission">Permission Source (syllabus / venue URL)</label>
+          <input id="gen-permission" type="text" value="Course syllabus Section 4 (AI permitted with disclosure)">
+        </div>
+        <div class="gen-field">
+          <label for="gen-tools">Tools (comma-separated, optional @version)</label>
+          <input id="gen-tools" type="text" value="Claude, Gemini">
+        </div>
+        <div class="gen-field">
+          <label for="gen-access">Primary Tool Access</label>
+          <select id="gen-access">
+            <option value="chat" selected>chat</option>
+            <option value="inline">inline</option>
+            <option value="agent">agent</option>
+            <option value="api">api</option>
+          </select>
+        </div>
+        <div class="gen-field" style="grid-column: 1 / -1;">
+          <label for="gen-core">Human-Authored Core</label>
+          <input id="gen-core" type="text" value="Problem formulation, mathematical proofs, core algorithm design">
+        </div>
+        <div class="gen-field" style="grid-column: 1 / -1;">
+          <label for="gen-scope">AI-Assisted Periphery</label>
+          <input id="gen-scope" type="text" value="Boilerplate CLI, unit test scaffolding, LaTeX formatting">
+        </div>
+        <div class="gen-field" id="defense-field" style="grid-column: 1 / -1;" hidden>
+          <label for="gen-defense">Defense Scope (required for AIP-3 — core modules you can defend live)</label>
+          <input id="gen-defense" type="text" value="Core surgery algorithms, evaluation protocol, public CLI interfaces">
+        </div>
+      </div>
+
+      <div class="gen-field" style="margin-bottom:0.7rem;">
+        <label>Axis B: Synthetic Artifacts (<code>+S</code>)</label>
+        <label class="gen-chk-label">
+          <input type="checkbox" id="gen-synth">
+          Include <code>+S</code> modifier (primary dataset or artifact generated/enriched by AI)
+        </label>
+      </div>
+
+      <div id="synth-panel" class="sub-panel" hidden>
+        <div class="gen-grid" style="margin:0;">
+          <div class="gen-field">
+            <label for="gen-synth-models">Generator Model IDs</label>
+            <input id="gen-synth-models" type="text" value="gemini-2.5-flash">
+          </div>
+          <div class="gen-field">
+            <label for="gen-synth-limits">Limitations (min 20 chars)</label>
+            <input id="gen-synth-limits" type="text" value="Exploratory synthetic corpus; not human-annotated ground truth.">
+          </div>
+        </div>
+        <div class="gen-checks" style="margin-top:0.6rem;">
+          <label class="gen-chk-label"><input type="checkbox" id="gen-synth-solver"> Verified by exact solver (e.g., Z3 / OR-Tools)</label>
+          <label class="gen-chk-label"><input type="checkbox" id="gen-synth-circ" checked> Circularity disclosed</label>
+        </div>
+      </div>
+
+      <div class="gen-field" style="margin-bottom:0.7rem;">
+        <label>Verification Method</label>
+        <div class="gen-checks">
+          <label class="gen-chk-label"><input type="checkbox" name="gen-verify-chk" value="line-by-line-diff" data-label="Line-by-line diff" checked> Line-by-line diff</label>
+          <label class="gen-chk-label"><input type="checkbox" name="gen-verify-chk" value="independent-recomputation" data-label="Independent math recomputation" checked> Independent math recomputation</label>
+          <label class="gen-chk-label"><input type="checkbox" name="gen-verify-chk" value="pytest" data-label="Unit tests (pytest)" checked> Unit tests (pytest)</label>
+          <label class="gen-chk-label"><input type="checkbox" name="gen-verify-chk" value="primary-source-citations" data-label="Primary-source citation check" checked> Primary-source citation check</label>
+        </div>
+      </div>
+
+      <div class="gen-checks" style="margin-bottom:0.75rem;">
+        <label class="gen-chk-label">
+          <input type="checkbox" id="gen-oral" checked>
+          Oral defense ready (human-authored core)
+        </label>
+        <label class="gen-chk-label">
+          <input type="checkbox" id="gen-tex-short">
+          Short LaTeX phrasing (omit &ldquo;full mastery&rdquo; sentence)
+        </label>
+      </div>
+      <p id="oral-warn" style="display:none;color:#fda4af;font-size:0.8rem;margin-bottom:0.65rem;">
+        Warning: Unexplainable core components must be removed or rewritten before submission.
+      </p>
+
+      <div class="verify-url-bar">
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:520px;">
+          Self-Attested URL: <a id="verify-preview-link" href="#generator"></a>
+        </span>
+        <button type="button" class="copy-mini-btn" id="copy-url-btn">Copy URL</button>
+      </div>
+
+      <div class="code-block">
+        <div class="code-head">
+          <span>Markdown (README / Model Card)</span>
+          <button type="button" class="copy-mini-btn" id="copy-md-btn">Copy</button>
+        </div>
+        <pre class="code-pre" id="out-md"></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-head">
+          <span>LaTeX (\aidisclosure)</span>
+          <button type="button" class="copy-mini-btn" id="copy-tex-btn">Copy</button>
+        </div>
+        <pre class="code-pre" id="out-tex"></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-head">
+          <span>Git Commit Trailer (AI-assisted commits only)</span>
+          <button type="button" class="copy-mini-btn" id="copy-git-btn">Copy</button>
+        </div>
+        <pre class="code-pre" id="out-git"></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-head">
+          <span>ai-policy.json (schema-v1.2.json)</span>
+          <button type="button" class="copy-mini-btn" id="copy-json-btn">Copy</button>
+        </div>
+        <pre class="code-pre" id="out-json"></pre>
+      </div>
+
+      <details style="margin-top:1.1rem;">
+        <summary>Validate an existing <code>ai-policy.json</code> against v1.2 rules</summary>
+        <div>
+          <textarea id="validator-input" class="validator-textarea" placeholder="Paste any TM-AIP v1.2 ai-policy.json content here..."></textarea>
+          <div style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+            <button type="button" class="copy-mini-btn" id="run-validator-btn">Validate</button>
+            <button type="button" class="copy-mini-btn" id="load-generated-btn">Load Generated JSON</button>
+          </div>
+          <div id="validator-result" class="validator-result" role="status" aria-live="polite"></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="templates">
+      <h2>9. Developer Files, CI Workflow &amp; Citation</h2>
+      <p class="muted">Pin <code>schema-v1.2.json</code> locally in <code>.github/aip/</code> so CI never depends on external network fetches.</p>
+
+      <details>
+        <summary>LaTeX Macro (<code>aip.tex</code> — safe <code>\detokenize</code> anchor &amp; optional short mode)</summary>
+        <div class="code-block">
+          <div class="code-head">
+            <span>pdflatex / xelatex / lualatex</span>
+            <button type="button" class="copy-mini-btn" id="copy-preamble-btn">Copy</button>
+          </div>
+          <pre class="code-pre" id="out-preamble">% Requires: \usepackage{xcolor}, \usepackage{mdframed}, \usepackage{hyperref}
+% Usage: \aidisclosure[optional note]{tier}{human core}{ai periphery}{tools}{verification}
+\newcommand{\aidisclosure}[6][Author can explain and modify the core without AI.]{%
+  \begin{mdframed}[backgroundcolor=gray!6,linewidth=0.5pt,roundcorner=3pt]
+  \footnotesize
+  \textbf{AI Disclosure (#2)} --- per
+  \href{https://tahamajlesi.me/ai-policy/\detokenize{#}#2}{TM-AIP v1.2}\\
+  \textbf{Human-Authored Core:} #3\\
+  \textbf{AI-Assisted Periphery:} #4 \quad (\textbf{Tools:} #5)\\
+  \textbf{Verification:} #6\if\relax\detokenize{#1}\relax\else; #1\fi
+  \end{mdframed}%
+}</pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>GitHub Action CI (<code>.github/workflows/tm-aip-check.yml</code>)</summary>
+        <div class="code-block">
+          <div class="code-head">
+            <span>Pinned Draft 2020-12 validator</span>
+            <button type="button" class="copy-mini-btn" id="copy-ci-btn">Copy</button>
+          </div>
+          <pre class="code-pre" id="out-ci">name: TM-AIP v1.2 Compliance Check
+on: [push, pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema
+      - run: python tools/check_aip.py</pre>
+        </div>
+      </details>
+
+      <details id="cite">
+        <summary>BibTeX Citation (TM-AIP v1.2)</summary>
+        <div class="code-block">
+          <div class="code-head">
+            <span>BibTeX</span>
+            <button type="button" class="copy-mini-btn" id="copy-bib-btn">Copy</button>
+          </div>
+          <pre class="code-pre" id="out-bib">@misc{majlesi2026tmaip12,
+  author       = {Mohammad Taha Majlesi},
+  title        = {{TM-AIP v1.2}: Two-Axis AI Disclosure and Accountability Policy},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://tahamajlesi.me/ai-policy/}},
+  note         = {Version 1.2 (effective 2027-01-14); JSON Schema at https://tahamajlesi.me/ai-policy/schema-v1.2.json}
+}</pre>
+        </div>
+      </details>
+
+      <h3>Changelog</h3>
+      <ul>
+        <li><strong>v1.2 (Published 2026-12-14, Effective 2027-01-14):</strong> Split into a 10-second simple policy page (<code>index.html</code>) and developer spec (<code>spec.html</code>); retired <code>AIP-4</code> in favor of orthogonal <code>+S</code> (<code>synthetic_artifacts</code>); added qualitative decision tree, <code>defense_scope</code> for <code>AIP-3</code>, commit-SHA/<code>sha256</code> verification tiers, non-endorsement framework mapping with official URLs, Lite Mode, Amendments (<code>amended</code>/<code>amendment_date</code>/<code>amendment_note</code>), structured <code>tools</code>, and pinned <code>Draft202012Validator</code> CI script.</li>
+        <li><strong>v1.1 (2026-12-14):</strong> Added oral defensibility, human-core vs. AI-periphery split, <code>schema-v1.1.json</code>, and client-side validator.</li>
+        <li><strong>v1.0:</strong> Initial five-tier framework (<code>AIP-0</code>&ndash;<code>AIP-4</code>).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mohammad Taha Majlesi &middot; TM-AIP v1.2</p>
+    <div class="footer-links">
+      <a href="./">Simple Policy</a>
+      <a href="../">Home</a>
+      <a href="./schema-v1.2.json" target="_blank" rel="noopener noreferrer">schema-v1.2.json</a>
+      <a href="./schema-v1.1.json" target="_blank" rel="noopener noreferrer">schema-v1.1.json (legacy)</a>
+      <a href="./tools/check_aip.py" target="_blank" rel="noopener noreferrer">check_aip.py</a>
+      <a href="./policy.json" target="_blank" rel="noopener noreferrer">policy.json</a>
+    </div>
+  </footer>
+
+  <script defer src="./policy.js?v=4"></script>
+</body>
+</html>
