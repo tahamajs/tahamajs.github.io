@@ -24,7 +24,7 @@ function RepoCard({ r }) {
       <h3 className="bento-title">{r.name}</h3>
       <p className="bento-desc">{r.desc}</p>
       <div className="bento-footer">
-        <span className="bento-pill" style={{ color: 'var(--accent)', borderColor: 'rgba(0,240,255,0.4)' }}>{r.lang}</span>
+        <span className="bento-pill" style={{ color: '#e4e4e7', borderColor: 'rgba(255,255,255,0.16)' }}>{r.lang}</span>
         {r.lib?.split(',').map(l => <span key={l} className="bento-pill">{l.trim()}</span>)}
         {r.aiPolicy && (
           <span
@@ -83,7 +83,7 @@ export default function ProjectsSection({
         sub={
           <>
             Curated selection across {counts.all || 45} showcased repositories and 162 Hugging Face assets spanning CUDA systems, Flow Matching, and Persian LLMs.{' '}
-            <a href="ai-policy/" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+            <a href="ai-policy/" style={{ color: '#f4f4f5', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
               AI Usage Policy (TM-AIP v1.0)
             </a>
           </>

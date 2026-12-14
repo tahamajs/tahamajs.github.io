@@ -18,7 +18,7 @@ export default function PublicationsSection({ onCopyBib, onSelectPaper, beep }) 
             <div className="pub-meta"><i className="fas fa-users" /> {p.authors} &nbsp;&nbsp;|&nbsp;&nbsp; <i className="fas fa-university" /> {p.venue}</div>
             <p className="pub-abstract">{p.abstract}</p>
             <div className="pub-links">
-              <button className="pub-btn" style={{ background: 'var(--glass2)', borderColor: 'var(--accent)', color: 'var(--accent)' }} onClick={() => onSelectPaper(p)}>
+              <button className="pub-btn" style={{ borderColor: 'rgba(255,255,255,0.22)', color: '#f4f4f5' }} onClick={() => onSelectPaper(p)}>
                 <i className="fas fa-book-open" /> Abstract &amp; Cite
               </button>
               <a href={p.link} target="_blank" className="pub-btn" onClick={() => beep?.()}>

@@ -230,7 +230,6 @@ export default function App() {
             />
             <TeachingSection />
             <TimelineSection />
-            <SkillsSection />
             <ContactSection onHire={() => setHireOpen(true)} />
           </>
         )}
@@ -278,6 +277,7 @@ export default function App() {
               setRunOutput={setCodeOut}
             />
             <BenchmarkSection />
+            <SkillsSection />
           </>
         )}
 
