@@ -4,10 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="TM-AIP v1.1 — Mohammad Taha Majlesi's AI Usage, Transparency &amp; Oral Defensibility Policy for university coursework, research, and open-source software.">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="AI Usage Policy (TM-AIP v1.1) | Mohammad Taha Majlesi">
   <meta property="og:description" content="Tiered AI disclosure standard (AIP-0 to AIP-4) with explicit human-authored core separation and oral defensibility.">
   <meta property="og:url" content="https://tahamajlesi.me/ai-policy/">
   <meta property="og:image" content="https://tahamajlesi.me/assets/avatar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@TahaMajlesi">
   <link rel="icon" href="../assets/avatar.jpg?v=140" type="image/jpeg">
   <link rel="canonical" href="https://tahamajlesi.me/ai-policy/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' https://img.shields.io data:; object-src 'none'; base-uri 'self';">
@@ -123,10 +126,11 @@
     }
     .gen-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .95rem; margin: 1.1rem 0; }
     .gen-field label { display: block; font-size: .75rem; color: var(--muted); margin-bottom: .35rem; font-family: 'JetBrains Mono', monospace; }
-    .gen-field select, .gen-field input[type="text"] {
+    .gen-field select, .gen-field input[type="text"], .validator-textarea {
       width: 100%; background: var(--bg); border: 1px solid var(--border); color: #f4f4f5;
       border-radius: 6px; padding: .52rem .72rem; font-size: .84rem; font-family: inherit;
     }
+    .gen-field input:disabled { opacity: .45; cursor: not-allowed; }
     .gen-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .55rem; margin-top: .35rem; }
     .gen-chk-label {
       display: flex; align-items: center; gap: .5rem; font-size: .82rem; color: rgba(244,244,245,0.86);
@@ -145,6 +149,28 @@
     }
     .verify-rows { display: flex; flex-direction: column; gap: .5rem; font-size: .88rem; color: rgba(244,244,245,0.88); line-height: 1.6; }
     .verify-rows strong { color: #fff; }
+    .verify-note {
+      margin-top: .85rem; padding-top: .65rem; border-top: 1px solid rgba(255,255,255,0.08);
+      font-family: 'JetBrains Mono', monospace; font-size: .73rem; color: var(--muted);
+    }
+    .validator-details {
+      margin-top: 1.15rem; border: 1px solid var(--border); border-radius: 8px;
+      background: rgba(255,255,255,0.02); padding: .85rem 1rem;
+    }
+    .validator-details summary {
+      font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: #f4f4f5;
+      cursor: pointer; list-style: none; display: flex; align-items: center; gap: .5rem;
+    }
+    .validator-textarea {
+      font-family: 'JetBrains Mono', monospace; font-size: .76rem;
+      min-height: 145px; margin-top: .75rem; resize: vertical;
+    }
+    .validator-result {
+      margin-top: .65rem; font-family: 'JetBrains Mono', monospace; font-size: .78rem;
+      padding: .6rem .8rem; border-radius: 6px; display: none;
+    }
+    .validator-result.pass { display: block; background: rgba(134,239,172,0.08); border: 1px solid rgba(134,239,172,0.35); color: #86efac; }
+    .validator-result.fail { display: block; background: rgba(253,164,175,0.08); border: 1px solid rgba(253,164,175,0.35); color: #fda4af; }
     .verify-url-bar {
       display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; justify-content: space-between;
       background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 8px;
@@ -179,8 +205,8 @@
         <a href="#validation">Validation</a>
         <a href="#generator">Generator</a>
         <a href="#templates">Templates</a>
-        <a href="./schema-v1.1.json" target="_blank">Schema</a>
-        <a href="./policy.json" target="_blank">JSON</a>
+        <a href="./schema-v1.1.json" target="_blank" rel="noopener noreferrer">Schema</a>
+        <a href="./policy.json" target="_blank" rel="noopener noreferrer">JSON</a>
       </div>
     </div>
   </nav>
@@ -263,7 +289,7 @@
           </div>
           <div class="tier-foot">
             <span class="tier-verify"><i class="fas fa-shield-alt"></i> Permanent URL: <code>https://tahamajlesi.me/ai-policy/#aip-0</code></span>
-            <button class="copy-mini-btn" data-copy="https://tahamajlesi.me/ai-policy/#aip-0"><i class="fas fa-link"></i> Copy Anchor URL</button>
+            <button type="button" class="copy-mini-btn" data-copy="https://tahamajlesi.me/ai-policy/#aip-0"><i class="fas fa-link"></i> Copy Anchor URL</button>
           </div>
         </article>
 
@@ -284,7 +310,7 @@
           </div>
           <div class="tier-foot">
             <span class="tier-verify"><i class="fas fa-shield-alt"></i> Permanent URL: <code>https://tahamajlesi.me/ai-policy/#aip-1</code></span>
-            <button class="copy-mini-btn" data-copy="https://tahamajlesi.me/ai-policy/#aip-1"><i class="fas fa-link"></i> Copy Anchor URL</button>
+            <button type="button" class="copy-mini-btn" data-copy="https://tahamajlesi.me/ai-policy/#aip-1"><i class="fas fa-link"></i> Copy Anchor URL</button>
           </div>
         </article>
 
@@ -305,7 +331,7 @@
           </div>
           <div class="tier-foot">
             <span class="tier-verify"><i class="fas fa-shield-alt"></i> Permanent URL: <code>https://tahamajlesi.me/ai-policy/#aip-2</code></span>
-            <button class="copy-mini-btn" data-copy="https://tahamajlesi.me/ai-policy/#aip-2"><i class="fas fa-link"></i> Copy Anchor URL</button>
+            <button type="button" class="copy-mini-btn" data-copy="https://tahamajlesi.me/ai-policy/#aip-2"><i class="fas fa-link"></i> Copy Anchor URL</button>
           </div>
         </article>
 
@@ -326,7 +352,7 @@
           </div>
           <div class="tier-foot">
             <span class="tier-verify"><i class="fas fa-shield-alt"></i> Permanent URL: <code>https://tahamajlesi.me/ai-policy/#aip-3</code></span>
-            <button class="copy-mini-btn" data-copy="https://tahamajlesi.me/ai-policy/#aip-3"><i class="fas fa-link"></i> Copy Anchor URL</button>
+            <button type="button" class="copy-mini-btn" data-copy="https://tahamajlesi.me/ai-policy/#aip-3"><i class="fas fa-link"></i> Copy Anchor URL</button>
           </div>
         </article>
 
@@ -347,7 +373,7 @@
           </div>
           <div class="tier-foot">
             <span class="tier-verify"><i class="fas fa-shield-alt"></i> Permanent URL: <code>https://tahamajlesi.me/ai-policy/#aip-4</code></span>
-            <button class="copy-mini-btn" data-copy="https://tahamajlesi.me/ai-policy/#aip-4"><i class="fas fa-link"></i> Copy Anchor URL</button>
+            <button type="button" class="copy-mini-btn" data-copy="https://tahamajlesi.me/ai-policy/#aip-4"><i class="fas fa-link"></i> Copy Anchor URL</button>
           </div>
         </article>
       </div>
@@ -367,6 +393,9 @@
         </li>
         <li>
           <strong>Conservative Rule:</strong> When a task falls between two tiers, declare the higher tier. Over-declaring is safe; under-declaring is an integrity violation.
+        </li>
+        <li>
+          <strong>Effective Date &amp; Backfill:</strong> TM-AIP v1.1 applies to all repositories, model cards, and coursework published on or after <strong>December 14, 2026</strong>. Earlier legacy repositories and Hugging Face artifacts are being progressively audited and backfilled.
         </li>
         <li>
           <strong>Three-Signal Validation:</strong> Compliance is self-attested via <code>ai-policy.json</code> / disclosure snippets and validated by reviewers through three signals:
@@ -411,11 +440,11 @@
         </div>
         <div class="gen-field" style="grid-column: 1 / -1;">
           <label for="gen-core">2. Human-Authored Core</label>
-          <input id="gen-core" type="text" value="Problem formulation, mathematical proofs, and core algorithm design">
+          <input id="gen-core" type="text" value="Problem formulation, mathematical proofs, core algorithm design">
         </div>
         <div class="gen-field" style="grid-column: 1 / -1;">
           <label for="gen-scope">3. AI-Assisted Periphery</label>
-          <input id="gen-scope" type="text" value="Boilerplate CLI, unit test scaffolding, and LaTeX formatting">
+          <input id="gen-scope" type="text" value="Boilerplate CLI, unit test scaffolding, LaTeX formatting">
         </div>
       </div>
 
@@ -444,14 +473,14 @@
         <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:640px;">
           Live Verifier URL: <a id="verify-preview-link" href="#generator" style="color:#93c5fd;text-decoration:underline;"></a>
         </span>
-        <button class="copy-mini-btn" id="copy-url-btn"><i class="fas fa-link"></i> Copy Verify URL</button>
+        <button type="button" class="copy-mini-btn" id="copy-url-btn"><i class="fas fa-link"></i> Copy Verify URL</button>
       </div>
 
       <div class="gen-outputs">
         <div class="gen-code-block">
           <div class="gen-code-head">
             <span>Output 1 — GitHub README / HF Model Card Markdown</span>
-            <button class="copy-mini-btn" id="copy-md-btn"><i class="fas fa-copy"></i> Copy</button>
+            <button type="button" class="copy-mini-btn" id="copy-md-btn"><i class="fas fa-copy"></i> Copy</button>
           </div>
           <pre class="gen-code-pre" id="out-md"></pre>
         </div>
@@ -459,7 +488,7 @@
         <div class="gen-code-block">
           <div class="gen-code-head">
             <span>Output 2 — LaTeX Document Macro (\aidisclosure)</span>
-            <button class="copy-mini-btn" id="copy-tex-btn"><i class="fas fa-copy"></i> Copy</button>
+            <button type="button" class="copy-mini-btn" id="copy-tex-btn"><i class="fas fa-copy"></i> Copy</button>
           </div>
           <pre class="gen-code-pre" id="out-tex"></pre>
         </div>
@@ -467,7 +496,7 @@
         <div class="gen-code-block">
           <div class="gen-code-head">
             <span>Output 3 — Git Commit Trailer</span>
-            <button class="copy-mini-btn" id="copy-git-btn"><i class="fas fa-copy"></i> Copy</button>
+            <button type="button" class="copy-mini-btn" id="copy-git-btn"><i class="fas fa-copy"></i> Copy</button>
           </div>
           <pre class="gen-code-pre" id="out-git"></pre>
         </div>
@@ -475,11 +504,21 @@
         <div class="gen-code-block">
           <div class="gen-code-head">
             <span>Output 4 — Machine-Readable ai-policy.json (Repository Root)</span>
-            <button class="copy-mini-btn" id="copy-json-btn"><i class="fas fa-copy"></i> Copy</button>
+            <button type="button" class="copy-mini-btn" id="copy-json-btn"><i class="fas fa-copy"></i> Copy</button>
           </div>
           <pre class="gen-code-pre" id="out-json"></pre>
         </div>
       </div>
+
+      <details class="validator-details">
+        <summary><i class="fas fa-check-circle" style="color:#86efac"></i> Client-Side Validator — Test an existing <code>ai-policy.json</code> manifest</summary>
+        <textarea id="validator-input" class="validator-textarea" placeholder="Paste any ai-policy.json content here to validate against TM-AIP v1.1 rules..."></textarea>
+        <div style="display:flex;gap:.5rem;margin-top:.6rem;">
+          <button type="button" class="copy-mini-btn" id="run-validator-btn"><i class="fas fa-play"></i> Validate Manifest</button>
+          <button type="button" class="copy-mini-btn" id="load-generated-btn"><i class="fas fa-arrow-down"></i> Load Generated JSON</button>
+        </div>
+        <div id="validator-result" class="validator-result" role="status" aria-live="polite"></div>
+      </details>
     </section>
 
     <section id="templates" class="generator-box">
@@ -491,7 +530,7 @@
         <div class="gen-code-block">
           <div class="gen-code-head">
             <span>LaTeX Macro (aip.tex / preamble)</span>
-            <button class="copy-mini-btn" id="copy-preamble-btn"><i class="fas fa-copy"></i> Copy</button>
+            <button type="button" class="copy-mini-btn" id="copy-preamble-btn"><i class="fas fa-copy"></i> Copy</button>
           </div>
           <pre class="gen-code-pre" id="out-preamble">\newcommand{\aidisclosure}[5]{%
   \begin{mdframed}[backgroundcolor=gray!6,linewidth=0.5pt,roundcorner=3pt]
@@ -508,9 +547,9 @@
         <div class="gen-code-block">
           <div class="gen-code-head">
             <span>GitHub Action (.github/workflows/tm-aip-check.yml)</span>
-            <button class="copy-mini-btn" id="copy-ci-btn"><i class="fas fa-copy"></i> Copy</button>
+            <button type="button" class="copy-mini-btn" id="copy-ci-btn"><i class="fas fa-copy"></i> Copy</button>
           </div>
-          <pre class="gen-code-pre" id="out-ci">name: TM-AIP Compliance Check
+          <pre class="gen-code-pre" id="out-ci">name: TM-AIP v1.1 Compliance Check
 on: [push, pull_request]
 
 jobs:
@@ -518,18 +557,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Validate ai-policy.json structure
         run: |
-          python3 -c '
+          python3 - &lt;&lt;'EOF'
           import json
-          with open("ai-policy.json") as f:
+          with open("ai-policy.json", encoding="utf-8") as f:
               d = json.load(f)
-          assert d.get("tier") in ["AIP-0", "AIP-1", "AIP-2", "AIP-3", "AIP-4"], "Invalid tier"
-          assert d.get("oral_defense_ready") is True, "Oral defense readiness must be true"
-          assert d.get("confidential_data_shared") is False, "Confidential data flag violated"
-          assert len(d.get("human_authored_core", [])) &gt; 0, "Human core cannot be empty"
-          print("TM-AIP v1.1 check passed for tier:", d["tier"])
-          '
+          valid_tiers = {"AIP-0", "AIP-1", "AIP-2", "AIP-3", "AIP-4"}
+          assert d.get("policy_version") == "TM-AIP-1.1", "policy_version must be TM-AIP-1.1"
+          assert d.get("tier") in valid_tiers, f"Invalid tier: {d.get('tier')}"
+          assert d.get("oral_defense_ready") is True, "oral_defense_ready must be true"
+          assert d.get("confidential_data_shared") is False, "confidential_data_shared must be false"
+          assert len(d.get("human_authored_core", [])) &gt; 0, "human_authored_core cannot be empty"
+          assert len(d.get("verification", [])) &gt; 0, "verification cannot be empty"
+          if d["tier"] == "AIP-0":
+              assert not d.get("tools") and not d.get("ai_assisted_periphery"), "AIP-0 must have empty tools and periphery"
+          print("PASS: TM-AIP v1.1 verified for tier:", d["tier"])
+          EOF
+
       - name: Check README disclosure presence
         run: |
           grep -q "tahamajlesi.me/ai-policy" README.md</pre>
@@ -547,19 +593,22 @@ jobs:
         <p style="color:var(--muted);font-size:.78rem;margin-top:.25rem">
           All repositories and technical reports on this site follow the <a href="./" style="color:#e4e4e7;text-decoration:underline;text-underline-offset:3px">TM-AIP v1.1 AI Usage &amp; Defensibility Policy</a>.
         </p>
+        <p style="color:var(--muted);font-size:.74rem;margin-top:.25rem">
+          Disambiguation: Hoosha AI is an independent open-source ML research collective (<a href="https://huggingface.co/Hooshaai" target="_blank" rel="noopener noreferrer" style="color:#d4d4d8;">huggingface.co/Hooshaai</a>), unaffiliated with the commercial <code>hoosha.ai</code> consumer app.
+        </p>
       </div>
       <div class="site-footer-links">
         <a href="../"><i class="fas fa-home"></i> Home</a>
-        <a href="https://github.com/tahamajs" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://huggingface.co/Hooshaai" target="_blank" rel="noreferrer"><i class="fas fa-robot"></i> HuggingFace</a>
-        <a href="https://hooshaai.substack.com" target="_blank" rel="noreferrer"><i class="fas fa-newspaper"></i> Substack</a>
-        <a href="https://linkedin.com/in/tahamajlesi" target="_blank" rel="noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
-        <a href="./schema-v1.1.json" target="_blank"><i class="fas fa-file-code"></i> JSON Schema</a>
-        <a href="./policy.json" target="_blank"><i class="fas fa-code"></i> Policy JSON</a>
+        <a href="https://github.com/tahamajs" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+        <a href="https://huggingface.co/Hooshaai" target="_blank" rel="noopener noreferrer"><i class="fas fa-robot"></i> HuggingFace</a>
+        <a href="https://hooshaai.substack.com" target="_blank" rel="noopener noreferrer"><i class="fas fa-newspaper"></i> Substack</a>
+        <a href="https://linkedin.com/in/tahamajlesi" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        <a href="./schema-v1.1.json" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-code"></i> JSON Schema</a>
+        <a href="./policy.json" target="_blank" rel="noopener noreferrer"><i class="fas fa-code"></i> Policy JSON</a>
       </div>
     </div>
   </footer>
 
-  <script defer src="./policy.js?v=1"></script>
+  <script defer src="./policy.js?v=2"></script>
 </body>
 </html>

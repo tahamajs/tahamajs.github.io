@@ -9,6 +9,8 @@
     'AIP-4': { num: '4', color: 'orange' }
   };
   const VALID_TIERS = new Set(Object.keys(TIERS));
+  const MAX_HASH_LEN = 4096;
+  const MAX_FIELD_LEN = 500;
 
   const levelEl = document.getElementById('gen-level');
   const toolsEl = document.getElementById('gen-tools');
@@ -25,8 +27,40 @@
   const verifyPreviewLink = document.getElementById('verify-preview-link');
   const verifyCard = document.getElementById('verified-declaration-card');
 
+  const validatorInput = document.getElementById('validator-input');
+  const validatorResult = document.getElementById('validator-result');
+
   function splitList(raw) {
-    return raw.split(',').map(s => s.trim()).filter(Boolean);
+    return raw
+      .split(',')
+      .map(s => s.trim().replace(/^and\s+/i, '').trim())
+      .filter(Boolean);
+  }
+
+  function stripTrailingPeriod(str) {
+    return str.replace(/\.+$/, '');
+  }
+
+  function escapeLatex(str) {
+    const map = {
+      '\\': '\\textbackslash{}',
+      '{': '\\{',
+      '}': '\\}',
+      '$': '\\$',
+      '&': '\\&',
+      '%': '\\%',
+      '#': '\\#',
+      '_': '\\_',
+      '~': '\\textasciitilde{}',
+      '^': '\\textasciicircum{}'
+    };
+    return String(str).replace(/[\\{}$&%#_~^]/g, ch => map[ch]);
+  }
+
+  function clampText(val, fallback) {
+    const raw = Array.isArray(val) ? val.join(', ') : String(val ?? '');
+    const trimmed = raw.trim();
+    return (trimmed || fallback).slice(0, MAX_FIELD_LEN);
   }
 
   function encodeTmAipPayload(payload) {
@@ -37,7 +71,7 @@
   }
 
   function decodeTmAipPayload(encoded) {
-    if (!encoded || encoded.length > 4096) return null;
+    if (!encoded || encoded.length > MAX_HASH_LEN) return null;
     const b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
     const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
     const binary = atob(padded);
@@ -60,10 +94,11 @@
     return `https://tahamajlesi.me/ai-policy/#verify=${encodeTmAipPayload(payload)}`;
   }
 
-  function renderVerifiedDeclaration(data) {
+  function renderVerifiedDeclaration(data, shouldScroll) {
     if (!verifyCard) return;
     verifyCard.replaceChildren();
 
+    const isZero = data.tier === 'AIP-0';
     const head = document.createElement('div');
     head.className = 'verify-banner-head';
 
@@ -75,19 +110,20 @@
 
     const badge = document.createElement('span');
     badge.className = 'verify-badge-live';
-    badge.textContent = `VERIFIED ${String(data.tier)}`;
+    badge.textContent = `SELF-ATTESTED ${String(data.tier)}`;
 
     const heading = document.createElement('h3');
     heading.style.color = '#fff';
     heading.style.fontSize = '1.08rem';
     heading.textContent = data.project
-      ? `TM-AIP v1.1 Declaration — ${String(data.project).slice(0, 140)}`
-      : 'Verified TM-AIP v1.1 Declaration';
+      ? `TM-AIP v1.1 Declaration — ${clampText(data.project, '')}`
+      : 'Self-Attested TM-AIP v1.1 Declaration';
 
     titleWrap.appendChild(badge);
     titleWrap.appendChild(heading);
 
     const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
     clearBtn.className = 'copy-mini-btn';
     clearBtn.textContent = 'Dismiss';
     clearBtn.addEventListener('click', () => {
@@ -108,18 +144,22 @@
       const strong = document.createElement('strong');
       strong.textContent = `${label}: `;
       const span = document.createElement('span');
-      span.textContent = String(value ?? '—').slice(0, 500);
+      span.textContent = String(value ?? '—').slice(0, MAX_FIELD_LEN);
       p.append(strong, span);
       rows.appendChild(p);
     };
 
-    const coreText = Array.isArray(data.core) ? data.core.join(', ') : String(data.core || '');
-    const scopeText = Array.isArray(data.scope) ? data.scope.join(', ') : String(data.scope || '');
-    const toolsText = Array.isArray(data.tools) ? data.tools.join(', ') : String(data.tools || 'None');
-    const verifyText = Array.isArray(data.verify) ? data.verify.join(' + ') : String(data.verify || '');
+    const verifyText = Array.isArray(data.verify)
+      ? data.verify.map(v => String(v)).join(' + ').slice(0, MAX_FIELD_LEN)
+      : clampText(data.verify, 'Human diff review');
 
-    addRow('Human-Authored Core', coreText || '—');
-    addRow('AI-Assisted Periphery', `${scopeText || '—'} (${toolsText})`);
+    addRow('Human-Authored Core', clampText(data.core, 'Not specified'));
+    addRow(
+      'AI-Assisted Periphery',
+      isZero
+        ? 'None (Human-Only)'
+        : `${clampText(data.scope, 'None')} (${clampText(data.tools, 'None')})`
+    );
     addRow('Verification', verifyText || 'Human diff review');
     addRow(
       'Oral Defensibility',
@@ -128,11 +168,20 @@
         : 'Author attests full comprehension and readiness to explain and modify all parts without AI.'
     );
 
+    const note = document.createElement('p');
+    note.className = 'verify-note';
+    note.textContent = 'Note: This declaration is URL-encoded for quick inspection. Cross-check against the repository ai-policy.json manifest and Git commit history.';
+
     verifyCard.appendChild(rows);
+    verifyCard.appendChild(note);
     verifyCard.hidden = false;
+
+    if (shouldScroll) {
+      verifyCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
-  function renderVerifiedCardFromHash() {
+  function renderVerifiedCardFromHash(shouldScroll) {
     const hash = window.location.hash || '';
     if (!hash.startsWith('#verify=')) {
       if (verifyCard) {
@@ -148,7 +197,7 @@
         verifyCard.replaceChildren();
         return;
       }
-      renderVerifiedDeclaration(parsed);
+      renderVerifiedDeclaration(parsed, shouldScroll);
     } catch {
       if (verifyCard) {
         verifyCard.hidden = true;
@@ -162,9 +211,14 @@
   function render() {
     const code = levelEl.value;
     const t = TIERS[code];
-    const tools = toolsEl.value.trim() || 'None';
-    const core = coreEl.value.trim() || 'Problem formulation, mathematical proofs, and core algorithm design';
-    const scope = scopeEl.value.trim() || 'None';
+    const isZero = code === 'AIP-0';
+
+    toolsEl.disabled = isZero;
+    scopeEl.disabled = isZero;
+
+    const tools = isZero ? 'None' : (toolsEl.value.trim() || 'None');
+    const core = stripTrailingPeriod(coreEl.value.trim() || 'Problem formulation, mathematical proofs, and core algorithm design');
+    const scope = isZero ? 'None' : stripTrailingPeriod(scopeEl.value.trim() || 'None');
     const selectedSlugs = verifyCheckboxes.filter(c => c.checked).map(c => c.value);
     const selectedLabels = verifyCheckboxes.filter(c => c.checked).map(c => c.getAttribute('data-label'));
     const oralReady = Boolean(oralEl.checked);
@@ -189,20 +243,20 @@
 
 > **AI Transparency Declaration (\`${code}\` | [TM-AIP v1.1](https://tahamajlesi.me/ai-policy/))**
 > - **Human-Authored Core:** ${core}.
-> - **AI-Assisted Periphery:** ${scope} (\`${tools}\`).
+> - **AI-Assisted Periphery:** ${isZero ? 'None (Human-Only).' : `${scope} (\`${tools}\`).`}
 > - **Verification & Defensibility:** ${verifySummary}; ${oralReady ? 'author is ready for oral defense of all components.' : 'pending oral defense check.'}`;
 
     outTex.textContent =
 `\\aidisclosure{${t.num}}
-  {${core}}
-  {${scope}}
-  {${tools}}
-  {${verifySummary}}`;
+  {${escapeLatex(core)}}
+  {${escapeLatex(scope)}}
+  {${escapeLatex(tools)}}
+  {${escapeLatex(verifySummary)}}`;
 
     outGit.textContent =
 `AI-Policy: ${code} (https://tahamajlesi.me/ai-policy/)
 Human-Core: ${core}
-AI-Assisted: ${scope} (${tools})
+AI-Assisted: ${isZero ? 'none' : `${scope} (${tools})`}
 Human-Verified: ${selectedSlugs.join('+') || 'diff'}`;
 
     outJson.textContent = JSON.stringify({
@@ -210,12 +264,49 @@ Human-Verified: ${selectedSlugs.join('+') || 'diff'}`;
       "policy_version": "TM-AIP-1.1",
       "tier": code,
       "human_authored_core": splitList(core),
-      "ai_assisted_periphery": code === 'AIP-0' ? [] : splitList(scope),
-      "tools": code === 'AIP-0' ? [] : splitList(tools),
+      "ai_assisted_periphery": isZero ? [] : splitList(scope),
+      "tools": isZero ? [] : splitList(tools),
       "verification": selectedSlugs.length ? selectedSlugs : ["line-by-line-diff"],
       "oral_defense_ready": oralReady,
       "confidential_data_shared": false
     }, null, 2);
+  }
+
+  function validateManifest() {
+    if (!validatorInput || !validatorResult) return;
+    const raw = validatorInput.value.trim();
+    if (!raw) {
+      validatorResult.className = 'validator-result fail';
+      validatorResult.textContent = 'FAIL: Paste an ai-policy.json manifest first.';
+      return;
+    }
+    try {
+      const d = JSON.parse(raw);
+      const errors = [];
+      if (d.policy_version !== 'TM-AIP-1.1') errors.push('policy_version must be "TM-AIP-1.1"');
+      if (!VALID_TIERS.has(String(d.tier || ''))) errors.push('tier must be AIP-0 through AIP-4');
+      if (d.oral_defense_ready !== true) errors.push('oral_defense_ready must be true');
+      if (d.confidential_data_shared !== false) errors.push('confidential_data_shared must be false');
+      if (!Array.isArray(d.human_authored_core) || d.human_authored_core.length === 0) {
+        errors.push('human_authored_core must be a non-empty array');
+      }
+      if (!Array.isArray(d.verification) || d.verification.length === 0) {
+        errors.push('verification must be a non-empty array');
+      }
+      if (d.tier === 'AIP-0' && ((d.tools && d.tools.length > 0) || (d.ai_assisted_periphery && d.ai_assisted_periphery.length > 0))) {
+        errors.push('AIP-0 manifests must have empty tools and ai_assisted_periphery arrays');
+      }
+      if (errors.length === 0) {
+        validatorResult.className = 'validator-result pass';
+        validatorResult.textContent = `PASS: Valid TM-AIP v1.1 manifest (${d.tier}).`;
+      } else {
+        validatorResult.className = 'validator-result fail';
+        validatorResult.textContent = `FAIL: ${errors.join(' · ')}`;
+      }
+    } catch (err) {
+      validatorResult.className = 'validator-result fail';
+      validatorResult.textContent = `FAIL: Invalid JSON syntax (${err.message}).`;
+    }
   }
 
   function flashCopied(btn) {
@@ -229,9 +320,13 @@ Human-Verified: ${selectedSlugs.join('+') || 'diff'}`;
   }
 
   function bindCopy(btn, getter) {
+    if (!btn) return;
     btn.addEventListener('click', () => {
-      navigator.clipboard.writeText(getter());
-      flashCopied(btn);
+      const text = getter();
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        flashCopied(btn);
+      }).catch(() => {});
     });
   }
 
@@ -239,6 +334,7 @@ Human-Verified: ${selectedSlugs.join('+') || 'diff'}`;
     el.addEventListener('input', render);
     el.addEventListener('change', render);
   });
+
   bindCopy(document.getElementById('copy-url-btn'), () => currentVerifyUrl);
   bindCopy(document.getElementById('copy-md-btn'), () => outMd.textContent);
   bindCopy(document.getElementById('copy-tex-btn'), () => outTex.textContent);
@@ -247,15 +343,22 @@ Human-Verified: ${selectedSlugs.join('+') || 'diff'}`;
   bindCopy(document.getElementById('copy-preamble-btn'), () => document.getElementById('out-preamble').textContent);
   bindCopy(document.getElementById('copy-ci-btn'), () => document.getElementById('out-ci').textContent);
 
-  document.querySelectorAll('[data-copy]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      navigator.clipboard.writeText(btn.getAttribute('data-copy') || '');
-      flashCopied(btn);
+  const runValBtn = document.getElementById('run-validator-btn');
+  const loadGenBtn = document.getElementById('load-generated-btn');
+  if (runValBtn) runValBtn.addEventListener('click', validateManifest);
+  if (loadGenBtn && validatorInput) {
+    loadGenBtn.addEventListener('click', () => {
+      validatorInput.value = outJson.textContent;
+      validateManifest();
     });
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    bindCopy(btn, () => btn.getAttribute('data-copy') || '');
   });
 
-  window.addEventListener('DOMContentLoaded', renderVerifiedCardFromHash);
-  window.addEventListener('hashchange', renderVerifiedCardFromHash);
-  renderVerifiedCardFromHash();
+  window.addEventListener('DOMContentLoaded', () => renderVerifiedCardFromHash(false));
+  window.addEventListener('hashchange', () => renderVerifiedCardFromHash(true));
+  renderVerifiedCardFromHash(false);
   render();
 })();
