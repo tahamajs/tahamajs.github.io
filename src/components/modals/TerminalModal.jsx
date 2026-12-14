@@ -5,7 +5,6 @@ const HELP_TEXT = `
 Available commands:
   help        - Show this help menu
   about       - Overview of Mohammad Taha Majlesi
-  hoosha      - Info on Hoosha AI 🧠 research startup
   skills      - List core technical capabilities & stack
   papers      - List published technical reports & papers
   repos       - Show featured GitHub repositories
@@ -19,7 +18,7 @@ Available commands:
 export default function TerminalModal({ open, onClose, beep }) {
   const [history, setHistory] = useState([
     { type: 'sys', text: 'Taha Majlesi AI Systems Shell [v2.4.0-release]' },
-    { type: 'sys', text: 'Type "help" for available commands (projects, papers, hoosha, hire, clear).' }
+    { type: 'sys', text: 'Type "help" for available commands (projects, papers, policy, hire, clear).' }
   ]);
   const [input, setInput] = useState('');
   const bottomRef = useRef(null);
@@ -37,17 +36,14 @@ export default function TerminalModal({ open, onClose, beep }) {
     if (!cmd) return;
 
     beep?.(750, 'square');
-    const newHist = [...history, { type: 'cmd', text: `taha@hoosha-ai:~$ ${input}` }];
+    const newHist = [...history, { type: 'cmd', text: `taha@tahamajs:~$ ${input}` }];
 
     switch (cmd) {
       case 'help':
         newHist.push({ type: 'res', text: HELP_TEXT });
         break;
       case 'about':
-        newHist.push({ type: 'res', text: 'Mohammad Taha Majlesi — AI Systems Engineer & Researcher. Co-Founder @ Hoosha AI 🧠. CE @ University of Tehran · TA @ Sharif University. 17.1k LinkedIn Community.' });
-        break;
-      case 'hoosha':
-        newHist.push({ type: 'res', text: 'Hoosha AI 🧠: Frontier AI research startup co-founded by Taha Majlesi, focusing on Flow Matching generation, GRPO post-training, synthetic consciousness (IIT Φ), and custom 4D-parallel CUDA engines.' });
+        newHist.push({ type: 'res', text: 'Mohammad Taha Majlesi — AI Systems Engineer & Researcher. CE @ University of Tehran · TA @ Sharif University. 17.1k LinkedIn Community.' });
         break;
       case 'projects':
         newHist.push({ type: 'res', text: 'Top Projects: Kaleido Engine (CUDA 12), SVD Linear Attention, Persian LLM Benchmarks (162 HF Assets).' });

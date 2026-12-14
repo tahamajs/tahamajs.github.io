@@ -4,8 +4,8 @@ export const PUBLICATIONS = [
   {
     year:'2026', badge:'Technical Report',
     title:'Scaling Transformers: How Linear Attention Is Reshaping Cross-Task AI',
-    authors:'Mohammad Taha Majlesi · Hoosha AI Research Team',
-    venue:'Hoosha AI Technical Report Series — July 2026',
+    authors:'Mohammad Taha Majlesi',
+    venue:'Technical Report Series — July 2026',
     abstract:'Sub-quadratic linear attention (SVD-Attention) achieves 94% quality vs full O(N²) softmax attention at 6× less memory on 4k-token sequences. Full CUDA kernel profiling on A100 SXM4 included.',
     link:'https://hooshaai.substack.com/p/scaling-transformers-how-linear-attention',
     code:'https://github.com/tahamajs/SVD_linear_Attention',
@@ -13,28 +13,28 @@ export const PUBLICATIONS = [
   title       = {Scaling Transformers: How Linear Attention Is Reshaping Cross-Task AI},
   author      = {Majlesi, Mohammad Taha},
   year        = {2026},
-  institution = {Hoosha AI Research}
+  institution = {University of Tehran}
 }`,
   },
   {
     year:'2026', badge:'Research Paper',
     title:'Implementing Grounded Causal Verification to Prevent Recursive Epistemic Collapse in Self-Improving AI',
-    authors:'Mohammad Taha Majlesi · Hoosha AI Lab',
-    venue:'Hoosha AI Research — June 2026',
+    authors:'Mohammad Taha Majlesi',
+    venue:'Technical Essay — June 2026',
     abstract:'Formal mathematical framework using grounded causal verification to constrain self-improving LLMs, preventing recursive hallucination loops and epistemic degradation without capability loss.',
     link:'https://hooshaai.substack.com/p/implementing-grounded-causal-verification',
     bib:`@article{majlesi2026causal,
   title   = {Implementing Grounded Causal Verification to Prevent Recursive Epistemic Collapse},
   author  = {Majlesi, Mohammad Taha},
   year    = {2026},
-  journal = {Hoosha AI Research}
+  note    = {Technical Research Essay}
 }`,
   },
   {
     year:'2026', badge:'Technical Report',
     title:'GRPO Unlocked: Building a Math-Reasoning LLM from First Principles',
-    authors:'Mohammad Taha Majlesi · Hoosha AI Lab',
-    venue:'Hoosha AI Technical Report — May 2026',
+    authors:'Mohammad Taha Majlesi',
+    venue:'Technical Report — May 2026',
     abstract:'Full GRPO implementation for GSM8K math reasoning: custom reward model, clipped surrogate objective, KL schedule — achieving 80.7% pass@1 on a 4B LLM (+18% relative over SFT on 8×A100).',
     link:'https://hooshaai.substack.com/p/the-grpo-variant-explosion-from-imitating',
     code:'https://github.com/tahamajs/FineTuning-4B-LLM-GSM8k-GRPO-SFT',
@@ -42,7 +42,7 @@ export const PUBLICATIONS = [
   title       = {GRPO Unlocked: Building a Math-Reasoning LLM from First Principles},
   author      = {Majlesi, Mohammad Taha},
   year        = {2026},
-  institution = {Hoosha AI Research}
+  institution = {University of Tehran}
 }`,
   },
   {
@@ -63,8 +63,8 @@ export const PUBLICATIONS = [
   {
     year:'2025', badge:'Research Paper',
     title:'Shortcut Learning Through the Lens of Task Arithmetic',
-    authors:'Mohammad Taha Majlesi · Hoosha AI Research',
-    venue:'Hoosha AI Research — 2025',
+    authors:'Mohammad Taha Majlesi',
+    venue:'Technical Report — 2025',
     abstract:'Task Arithmetic (weight-space interpolation) surgically removes shortcut features from fine-tuned transformers without full retraining — reducing spurious correlations by 71% on NLI benchmarks.',
     link:'https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic',
     code:'https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic',
@@ -72,7 +72,7 @@ export const PUBLICATIONS = [
   title   = {Shortcut Learning Through the Lens of Task Arithmetic},
   author  = {Majlesi, Mohammad Taha},
   year    = {2025},
-  journal = {Hoosha AI Research}
+  note    = {Research Report}
 }`,
   },
 ];

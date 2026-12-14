@@ -4,9 +4,9 @@ import { CONSTELLATION } from '../../data/constants.js';
 import SectionHead from '../ui/SectionHead.jsx';
 
 const EDGES = [
-  ['core','hoosha'],['core','ut'],['core','sharif'],['core','kaleido'],
+  ['core','flow'],['core','ut'],['core','sharif'],['core','kaleido'],
   ['core','hf'],['core','sub'],['core','linkedin'],
-  ['hoosha','kaleido'],['hoosha','sub'],['ut','sharif'],['hf','sub'],
+  ['flow','kaleido'],['flow','sub'],['ut','sharif'],['hf','sub'],
 ];
 
 const TYPE_COLORS = {

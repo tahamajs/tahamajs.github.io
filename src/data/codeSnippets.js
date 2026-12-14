@@ -48,7 +48,7 @@ def sample(model, shape, steps=20):
   grpo: {
     label: 'GRPO Alignment',
     code: `# Group Relative Policy Optimisation (GRPO)
-# Achieved 80.7% GSM8K pass@1 (+18% vs SFT) — Taha Majlesi / Hoosha AI
+# Achieved 80.7% GSM8K pass@1 (+18% vs SFT) — Taha Majlesi
 import torch, torch.nn.functional as F
 
 def compute_rewards(responses, ground_truths):
@@ -90,7 +90,7 @@ def grpo_loss(model, ref_model, input_ids, rewards,
   cuda: {
     label: 'Kaleido CUDA Kernel',
     code: `// Kaleido Engine — fused warp all-reduce + FP16 gradient scaling
-// CUDA 12.2  sm_80 (A100 SXM4 80GB)  — Taha Majlesi / Hoosha AI
+// CUDA 12.2  sm_80 (A100 SXM4 80GB)  — Taha Majlesi
 #include <cuda_runtime.h>
 #include <cuda_fp16.h>
 #define WARP 32
@@ -172,7 +172,7 @@ class SVDLinearAttention(nn.Module):
   unlearning: {
     label: 'Machine Unlearning',
     code: `# Machine Unlearning & Concept Erasure via Null-Space Projection
-# Erasing copyright/sensitive concepts without retraining — Taha Majlesi / Hoosha AI
+# Erasing copyright/sensitive concepts without retraining — Taha Majlesi
 import torch, torch.nn as nn, torch.nn.functional as F
 
 def erase_concept_subspace(model_weights, concept_vectors):
@@ -207,7 +207,7 @@ def compute_unlearning_loss(model, forget_loader, retain_loader, alpha=0.5):
   iit: {
     label: 'IIT Φ Calculator',
     code: `# Integrated Information Theory (IIT 4.0) — Integrated Information Φ Calculator
-# Measuring synthetic consciousness & cognitive integration — Taha Majlesi / Hoosha AI
+# Measuring synthetic consciousness & cognitive integration — Taha Majlesi
 import numpy as np
 
 def compute_effective_information(system_matrix, cause_effect_state):
@@ -229,7 +229,7 @@ def compute_phi(transition_matrix):
     phi = max(0.0, EI_whole - min_partition_EI)
     return phi, EI_whole
 
-# Compute Φ for Hoosha Cognitive Architecture
+# Compute Φ for Cognitive Architecture
 W_cognition = np.random.dirichlet(np.ones(16), size=16)
 phi_val, ei_val = compute_phi(W_cognition)`,
     output: `[IIT 4.0] System Dimension: N=16 cognitive nodes  Architecture=Recurrent

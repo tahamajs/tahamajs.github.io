@@ -8,7 +8,7 @@ export default function PublicationsSection({ onCopyBib, onSelectPaper, beep }) 
       <SectionHead
         tag="Research Output"
         title="Papers &amp; Technical Reports"
-        sub="Deep-dives on generative models, mathematical alignment, and GPU engineering published on Hoosha AI."
+        sub="Technical essays, derivations, and systems engineering reports."
       />
       <div className="pub-list">
         {PUBLICATIONS.map((p, i) => (

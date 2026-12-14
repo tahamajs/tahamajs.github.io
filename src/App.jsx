@@ -6,7 +6,6 @@ import Navigation from './components/layout/Navigation.jsx';
 import Footer from './components/layout/Footer.jsx';
 
 import HeroSection from './components/sections/HeroSection.jsx';
-import AchievementsSection from './components/sections/AchievementsSection.jsx';
 import TimelineSection from './components/sections/TimelineSection.jsx';
 import ContributionGraph from './components/sections/ContributionGraph.jsx';
 import SkillsSection from './components/sections/SkillsSection.jsx';
@@ -196,7 +195,6 @@ export default function App() {
         setPageView={setPageView}
         mobileNav={mobileNav}
         setMobileNav={setMobileNav}
-        onHire={() => setHireOpen(true)}
         onCmd={() => setCmdOpen(true)}
       />
 
@@ -205,14 +203,11 @@ export default function App() {
           <>
             <HeroSection
               onHire={() => setHireOpen(true)}
-              setSearch={setSearch}
               onOpenProjects={() => {
                 setPageView('projects');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              onOpenTerminal={() => setCliOpen(true)}
             />
-            <AchievementsSection />
             <ProjectsSection
               repos={featuredRepos}
               search={search}

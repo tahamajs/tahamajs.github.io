@@ -14,7 +14,7 @@ assignees: tahamajs
 ### 🎯 Inquiry Details
 - [ ] Senior AI / Systems Engineering Role
 - [ ] Academic Research & Ph.D. Collaboration
-- [ ] Hoosha AI Startup Partnership
+- [ ] AI Advisory & Systems Architecture
 - [ ] Open-Source & Benchmarking
 
 ### 📝 Overview & Proposal

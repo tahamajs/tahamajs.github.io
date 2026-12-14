@@ -4,7 +4,7 @@ import SectionHead from '../ui/SectionHead.jsx';
 const TALKS = [
   {
     title: 'Flow Matching vs Diffusion: The Frontier of Continuous Normalizing Flows',
-    event: 'Hoosha AI Annual Keynote 2026',
+    event: 'Generative Modeling Seminar 2026',
     location: 'Tehran, Iran / Virtual',
     date: 'Jan 2026',
     desc: 'Deep dive into straight optimal transport probability paths, simulation-free ODE velocity regression, and 5-step sampling.',

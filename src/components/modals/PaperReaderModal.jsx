@@ -41,7 +41,7 @@ export default function PaperReaderModal({ paper, onClose, onCopyBib }) {
           <div className="paper-meta">
             <span><i className="fas fa-user-edit" /> {paper.authors || 'Mohammad Taha Majlesi'}</span>
             <span><i className="fas fa-calendar-alt" /> {paper.date || paper.year || '2026'}</span>
-            <span><i className="fas fa-book" /> {paper.venue || 'Hoosha AI Technical Series'}</span>
+            <span><i className="fas fa-book" /> {paper.venue || 'Technical Research Series'}</span>
           </div>
           <button className="modal-close" onClick={onClose} aria-label="Close"><i className="fas fa-times" /></button>
         </div>

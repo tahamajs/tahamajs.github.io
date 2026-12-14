@@ -15,7 +15,6 @@ export default function Navigation({
   setPageView,
   mobileNav,
   setMobileNav,
-  onHire,
   onCmd,
 }) {
   useEffect(() => {
@@ -35,7 +34,7 @@ export default function Navigation({
     <nav className="glass-nav">
       <div className="nav-container">
         <a href="#overview" className="logo" onClick={selectView('overview')}>
-          Taha Majlesi <span className="logo-badge">Hoosha AI</span>
+          Taha Majlesi
         </a>
 
         <div className={`nav-links ${mobileNav ? 'open' : ''}`}>
@@ -53,10 +52,6 @@ export default function Navigation({
           <a href="ai-policy/" onClick={() => setMobileNav(false)} title="AI Usage & Transparency Policy (TM-AIP v1.0)">
             AI Policy
           </a>
-
-          <button className="nav-hire-btn" onClick={() => { setMobileNav(false); onHire(); }}>
-            <i className="fas fa-briefcase" /> Hire / Collaborate
-          </button>
         </div>
 
         <div className="nav-tools">

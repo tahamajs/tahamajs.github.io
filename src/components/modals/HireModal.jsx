@@ -96,9 +96,6 @@ export default function HireModal({ open, onClose, showToast, beep }) {
         <a href="https://telegram.me/tahamajlesii" target="_blank" className="btn-secondary" onClick={() => beep?.()}>
           <i className="fab fa-telegram" /> Telegram @tahamajlesii
         </a>
-        <a href="https://instagram.com/hooshaaii" target="_blank" className="btn-secondary" onClick={() => beep?.()}>
-          <i className="fab fa-instagram" /> Instagram @hooshaaii
-        </a>
         <a href="https://linkedin.com/in/tahamajlesi" target="_blank" className="btn-secondary" onClick={() => beep?.()}>
           <i className="fab fa-linkedin" /> LinkedIn 17.1k
         </a>

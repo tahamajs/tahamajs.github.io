@@ -5,9 +5,9 @@ export default function NewsletterSection() {
   return (
     <section id="newsletter" className="section fade-up" style={{ borderTop: '1px solid var(--border)' }}>
       <SectionHead
-        tag="Hoosha AI Journal"
-        title="Technical Essays &amp; Field Notes"
-        sub="Read mathematical breakdowns on scaling LLMs, custom CUDA kernels, Flow Matching ODEs, and GRPO alignment on Substack."
+        tag="Technical Writing"
+        title="Essays &amp; Field Notes"
+        sub="Mathematical breakdowns on scaling LLMs, custom CUDA kernels, Flow Matching ODEs, and GRPO alignment."
       />
 
       <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center', display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>

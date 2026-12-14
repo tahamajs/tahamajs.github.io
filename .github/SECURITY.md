@@ -2,7 +2,7 @@
 
 ## Reporting Security Issues
 
-If you discover a security vulnerability or security bug within this repository or associated Hoosha AI research infrastructure, please report it directly to:
+If you discover a security vulnerability or security bug within this repository or associated research infrastructure, please report it directly to:
 
 - **Primary Email**: `tahamajlesi@ut.ac.ir`
 - **Secondary Email**: `Tahamajlesice@gmail.com`

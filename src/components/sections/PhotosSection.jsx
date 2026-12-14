@@ -13,7 +13,7 @@ const PHOTOS = [
     location: 'Tehran, Iran',
     tag: 'Profile & AI Architect',
     specs: 'Studio Portrait · AI Systems',
-    desc: 'Co-Founder & AI Architect at Hoosha AI. Conducting frontier research in Flow Matching, GRPO alignment, and first-principles distributed GPU systems.',
+    desc: 'AI Systems Engineer & Researcher conducting work in Flow Matching, GRPO alignment, and distributed GPU systems.',
     aspect: 'tall'
   },
   {
@@ -43,7 +43,7 @@ const PHOTOS = [
     src: 'assets/photos/photo_8008.jpg',
     title: 'Technical Discussions & Research Dispatches',
     category: 'Research & Lab',
-    location: 'Hoosha AI Headquarters',
+    location: 'Tehran Research Lab',
     tag: 'Research & Architecture',
     specs: 'Generative Models · IIT Theory',
     desc: 'Brainstorming session on continuous normalizing flows, sample efficiency, and synthetic consciousness representations.',
