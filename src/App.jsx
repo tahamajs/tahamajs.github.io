@@ -7,18 +7,15 @@ import Footer from './components/layout/Footer.jsx';
 
 import HeroSection from './components/sections/HeroSection.jsx';
 import TimelineSection from './components/sections/TimelineSection.jsx';
-import ContributionGraph from './components/sections/ContributionGraph.jsx';
 import SkillsSection from './components/sections/SkillsSection.jsx';
 import CodeSandboxSection from './components/sections/CodeSandboxSection.jsx';
+import ConstellationSection from './components/sections/ConstellationSection.jsx';
 import ProjectsSection from './components/sections/ProjectsSection.jsx';
 import PublicationsSection from './components/sections/PublicationsSection.jsx';
 import SubstackSection from './components/sections/SubstackSection.jsx';
 import PhotosSection from './components/sections/PhotosSection.jsx';
 import ContactSection from './components/sections/ContactSection.jsx';
-import BenchmarkSection from './components/sections/BenchmarkSection.jsx';
 import TeachingSection from './components/sections/TeachingSection.jsx';
-import TalksSection from './components/sections/TalksSection.jsx';
-import ConstellationSection from './components/sections/ConstellationSection.jsx';
 import NewsletterSection from './components/sections/NewsletterSection.jsx';
 
 import HireModal from './components/modals/HireModal.jsx';
@@ -29,16 +26,15 @@ import KeyboardShortcutsModal from './components/modals/KeyboardShortcutsModal.j
 import Modal from './components/ui/Modal.jsx';
 import Toast from './components/ui/Toast.jsx';
 
-const SPONSOR_URL = 'https://github.com/sponsors/tahamajs';
 const EMAIL = 'tahamajlesi@ut.ac.ir';
 const VALID_VIEWS = ['overview', 'projects', 'papers', 'lab', 'photos', 'contact'];
 
 function resolveInitialView() {
   const hash = (window.location.hash || '').replace('#', '').toLowerCase();
   if (VALID_VIEWS.includes(hash)) return hash;
-  if (hash === 'about' || hash === 'teaching' || hash === 'skills') return 'overview';
+  if (hash === 'about' || hash === 'teaching' || hash === 'experience') return 'overview';
   if (hash === 'publications' || hash === 'substack') return 'papers';
-  if (hash === 'sandbox' || hash === 'telemetry') return 'lab';
+  if (hash === 'sandbox' || hash === 'skills') return 'lab';
   return 'overview';
 }
 
@@ -179,10 +175,9 @@ export default function App() {
       aiPolicy: () => { window.location.href = 'ai-policy/'; },
       resume: () => window.open('assets/resume.pdf', '_blank', 'noopener'),
       github: () => window.open('https://github.com/tahamajs', '_blank', 'noopener'),
-      hf: () => window.open('https://huggingface.co/tahamajs', '_blank', 'noopener'),
+      hf: () => window.open('https://huggingface.co/Hooshaai', '_blank', 'noopener'),
       linkedin: () => window.open('https://linkedin.com/in/tahamajlesi', '_blank', 'noopener'),
       substack: () => window.open('https://hooshaai.substack.com', '_blank', 'noopener'),
-      sponsor: () => window.open(SPONSOR_URL, '_blank', 'noopener'),
       email: () => { window.location.href = `mailto:${EMAIL}`; },
     };
     (map[id] || (() => {}))();
@@ -247,7 +242,6 @@ export default function App() {
               setHfFilter={setHfFilter}
               counts={counts}
             />
-            <ContributionGraph />
             <ConstellationSection />
           </>
         )}
@@ -258,7 +252,6 @@ export default function App() {
               onCopyBib={setBibtexPub}
               onSelectPaper={setSelectedPaper}
             />
-            <TalksSection />
             <SubstackSection
               articles={articles}
               subSearch={subSearch}
@@ -276,7 +269,6 @@ export default function App() {
               runOutput={codeOut}
               setRunOutput={setCodeOut}
             />
-            <BenchmarkSection />
             <SkillsSection />
           </>
         )}

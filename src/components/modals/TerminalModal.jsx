@@ -43,17 +43,17 @@ export default function TerminalModal({ open, onClose, beep }) {
         newHist.push({ type: 'res', text: HELP_TEXT });
         break;
       case 'about':
-        newHist.push({ type: 'res', text: 'Mohammad Taha Majlesi — CE @ University of Tehran · TA @ Sharif University.' });
+        newHist.push({ type: 'res', text: 'Mohammad Taha Majlesi — CE @ University of Tehran · Co-Founder @ Hoosha AI.' });
         break;
       case 'projects':
-        newHist.push({ type: 'res', text: 'Top Projects: Kaleido Engine (CUDA 12), SVD Linear Attention, Persian LLM Benchmarks (162 HF Assets).' });
+        newHist.push({ type: 'res', text: 'Selected Systems: NeuralOps (PyPI neuralops v2.4.0), SVD Linear Attention, Task Arithmetic Shortcut Patcher, BlockDiffuse.' });
         break;
       case 'policy':
       case 'ai-policy':
-        newHist.push({ type: 'res', text: 'TM-AIP v1.1 (AIP-0..AIP-4) — Aligned with AIAS, GAIDeT, IEEE/ACM/NeurIPS -> https://tahamajlesi.me/ai-policy/' });
+        newHist.push({ type: 'res', text: 'TM-AIP v1.1 (AIP-0..AIP-4) — Human-authored core, validation boundaries & oral defensibility -> https://tahamajlesi.me/ai-policy/' });
         break;
       case 'papers':
-        newHist.push({ type: 'res', text: 'Publications: Conditional Flow Matching for Generative AI, GRPO on Constrained Compute (GSM8K 80.7%), SVD Attention (6× VRAM Reduction).' });
+        newHist.push({ type: 'res', text: 'Reports & Essays: NeuralOps Technical Report, Shortcut Learning via Task Arithmetic, GRPO vs SFT, Grounded Causal Verification.' });
         break;
       case 'hire':
         newHist.push({ type: 'res', text: 'Email: tahamajlesi@ut.ac.ir | Telegram: @tahamajlesii | Open to high-impact AI Research & Systems Engineering roles.' });

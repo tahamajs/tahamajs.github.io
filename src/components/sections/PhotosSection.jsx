@@ -22,9 +22,9 @@ const PHOTOS = [
     title: 'GPU Cluster & Systems Lab',
     category: 'Research & Lab',
     location: 'AI Systems Lab',
-    tag: 'Hardware & Infrastructure',
-    specs: 'A100 SXM4 Cluster · 4D Parallelism',
-    desc: 'Deep work sessions profiling CUDA memory bandwidth, fused all-reduce kernels, and high-throughput training topologies.',
+    tag: 'Research & Engineering',
+    specs: 'Computer Engineering · Systems & ML',
+    desc: 'Profiling attention compression, CUDA/Triton kernels, and linear-attention training topologies.',
     aspect: 'wide'
   },
   {
@@ -34,8 +34,8 @@ const PHOTOS = [
     category: 'Academic & Talks',
     location: 'University of Tehran & Sharif',
     tag: 'Teaching & Mentoring',
-    specs: 'Compiler Lab & M.Sc. ML',
-    desc: 'Mentoring over 500+ university students across Compiler Construction, Advanced C++, Machine Learning, and Operating Systems.',
+    specs: 'Compiler Lab & Graduate ML',
+    desc: 'Teaching Assistant mentoring students across Compiler Construction, Advanced C++, Machine Learning, and AI.',
     aspect: 'standard'
   },
   {
@@ -78,8 +78,8 @@ const PHOTOS = [
     category: 'Research & Lab',
     location: 'AI Research Terminal',
     tag: 'Deep Work',
-    specs: 'Kaleido Engine · SVD Attention',
-    desc: 'Architecting high-throughput LLM engines, synthetic evaluation datasets, and rank-r factorized linear attention algorithms.',
+    specs: 'NeuralOps · SVD Linear Attention',
+    desc: 'Building correctness-gated attention surgery pipelines, synthetic evaluation suites, and rank-adaptive linear attention.',
     aspect: 'wide'
   }
 ];

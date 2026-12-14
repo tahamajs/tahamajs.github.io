@@ -36,7 +36,7 @@ export default function PaperReaderModal({ paper, onClose, onCopyBib }) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-box paper-reader-box" onClick={e => e.stopPropagation()}>
         <div className="paper-reader-header">
-          <div className="paper-tag-badge">{paper.badge || paper.tag || 'Research Paper'}</div>
+          <div className="paper-tag-badge">{paper.badge || paper.tag || 'Technical Essay'}</div>
           <h2 className="paper-title">{paper.title}</h2>
           <div className="paper-meta">
             <span><i className="fas fa-user-edit" /> {paper.authors || 'Mohammad Taha Majlesi'}</span>

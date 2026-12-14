@@ -19,7 +19,7 @@ export default function HireModal({ open, onClose, showToast, beep }) {
     navigator.clipboard.writeText('tahamajlesi@ut.ac.ir');
     setCopied(true);
     beep?.(700, 'square');
-    showToast?.('📋 Email (tahamajlesi@ut.ac.ir) copied to clipboard!');
+    showToast?.('Email (tahamajlesi@ut.ac.ir) copied to clipboard.');
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -28,7 +28,7 @@ export default function HireModal({ open, onClose, showToast, beep }) {
     const mailtoUrl = `mailto:tahamajlesi@ut.ac.ir?subject=${encodeURIComponent(`Inquiry from ${name || 'Collaborator'}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${msg}`)}`;
     window.location.href = mailtoUrl;
     beep?.(880, 'sine');
-    showToast?.('🚀 Launching email client...');
+    showToast?.('Launching email client...');
     onClose();
   };
 
@@ -97,7 +97,7 @@ export default function HireModal({ open, onClose, showToast, beep }) {
           <i className="fab fa-telegram" /> Telegram @tahamajlesii
         </a>
         <a href="https://linkedin.com/in/tahamajlesi" target="_blank" className="btn-secondary" onClick={() => beep?.()}>
-          <i className="fab fa-linkedin" /> LinkedIn 17.1k
+          <i className="fab fa-linkedin" /> LinkedIn
         </a>
       </div>
     </Modal>

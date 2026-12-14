@@ -1,66 +1,114 @@
 // src/components/sections/TeachingSection.jsx
 import SectionHead from '../ui/SectionHead.jsx';
 
-const COURSES = [
+const RESEARCH_AND_ENGINEERING = [
   {
-    code: 'CS-401',
-    role: 'Head Teaching Assistant',
-    title: 'Compiler Construction & Code Generation',
+    code: 'Research Assistant',
+    role: 'Jul 2025 – Feb 2026',
+    title: 'Tehran Institute for Advanced Studies (TeIAS)',
+    inst: 'Tehran, Iran',
+    desc: 'Conducted research on Large Language Model (LLM) explainability via internal attention mechanisms, developed time-series cryptocurrency market models, and built research automation tooling.',
+    topics: ['LLM Explainability', 'Attention Mechanics', 'Time-Series Modeling'],
+  },
+  {
+    code: 'Research Assistant',
+    role: 'Jun 2025 – Oct 2025',
+    title: 'Robust & Interpretable Machine Learning Lab (RIML)',
+    inst: 'Supervised by Dr. Rohban & Dr. Jafari',
+    desc: 'Researched robustness, shortcut learning, and interpretability in deep neural architectures under Dr. Mohammad Hossein Rohban and Dr. Jafari.',
+    topics: ['Robustness', 'Interpretability', 'Shortcut Mitigation'],
+  },
+  {
+    code: 'Software Engineer Intern',
+    role: 'Jul 2023 – Dec 2023',
+    title: 'Quera',
+    inst: 'Tehran, Iran',
+    desc: 'Engineered scalable Django REST Framework (DRF) APIs with Celery/Redis asynchronous workers, Docker/Nginx deployments, and bootcamp instructional material.',
+    topics: ['Django REST', 'Celery & Redis', 'Docker & Nginx'],
+  },
+];
+
+const TEACHING_ROLES = [
+  {
     inst: 'Sharif University of Technology',
-    term: 'Spring 2026',
-    desc: 'Leading lab sessions on LLVM IR code generation, register allocation algorithms, and lexer/parser construction in C++/Rust.',
-    topics: ['LLVM IR', 'Register Allocation', 'Lexing & Parsing', 'LALR(1) Grammars'],
-    slides: 'https://github.com/tahamajs/Programming_Languages_and_Compiler_Theory_course'
+    term: 'Oct 2025 – Present',
+    role: 'Teaching Assistant',
+    courses: [
+      {
+        name: 'Compiler Programming',
+        meta: 'Lexical analysis, parsing, type/semantic analysis, and code generation (SimpleLang coursework)',
+        href: 'https://github.com/tahamajs/Programming_Languages_and_Compiler_Theory_course',
+      },
+      {
+        name: 'Introduction to Programming with Python',
+        meta: 'Dr. Zarei · Code reviews, problem-solving labs, and troubleshooting sessions',
+      },
+    ],
   },
   {
-    code: 'CE-204',
-    role: 'Teaching Assistant',
-    title: 'Computer Architecture & Assembly Language',
     inst: 'University of Tehran',
-    term: 'Fall 2025',
-    desc: 'Designing pipelined processor simulators, cache memory hierarchy labs, and hardware hazard-resolution experiments.',
-    topics: ['ARM / RISC-V ISA', 'Cache Memory', '5-Stage Pipeline', 'Hazard Resolution'],
-    slides: 'https://github.com/tahamajs/Computer_Architecture_LAB'
+    term: 'Sep 2023 – Present',
+    role: 'Teaching Assistant (5 Courses)',
+    courses: [
+      { name: 'Artificial Intelligence', meta: 'Prof. Yaghoob Zadeh & Dr. Fadaei (Oct 2025 – Present)' },
+      { name: 'Machine Learning (Graduate)', meta: 'Dr. Aboalghasemi & Dr. Arrabi (Sep 2025 – Oct 2025)', href: 'https://github.com/tahamajs/machine_learning_course' },
+      { name: 'Advanced Programming (C++) — Lead TA', meta: 'Prof. Ramtin Khosravi · Designed assignments & automated Python test-case grader' },
+      { name: 'Introduction to Computing Systems & Programming', meta: 'Prof. Hadi Moradi & Prof. Mahmoud Reza Hashemi' },
+      { name: 'Fundamentals of Programming', meta: 'Prof. Mohammad Javad Dousti' },
+    ],
   },
-  {
-    code: 'AI-502',
-    role: 'Teaching Assistant',
-    title: 'Systems for AI & Distributed Training',
-    inst: 'University of Tehran',
-    term: 'Winter 2025',
-    desc: 'Labs and systems engineering assignments on distributed training, memory optimization, and GPU kernel profiling.',
-    topics: ['CUDA', 'PyTorch FSDP', 'ZeRO-3', 'Systems Profiling'],
-    slides: 'https://github.com/tahamajs/Systems_2_in_AI__Course_Assignments'
-  }
 ];
 
 export default function TeachingSection() {
   return (
     <section id="teaching" className="section fade-up">
       <SectionHead
-        tag="Academic Pedagogy"
-        title="Teaching &amp; Mentorship"
-        sub="Course instruction, lab design, and curriculum development at Sharif University and University of Tehran."
+        tag="Research &amp; Teaching"
+        title="Research, Industry &amp; Teaching Experience"
+        sub="Verified roles across TeIAS, RIML Lab, University of Tehran, Sharif University of Technology, and Quera."
       />
+
       <div className="teaching-grid">
-        {COURSES.map((c, i) => (
-          <div key={i} className="teaching-card">
+        {RESEARCH_AND_ENGINEERING.map((item) => (
+          <div key={item.title} className="teaching-card">
             <div className="teaching-header">
-              <span className="teaching-code">{c.code}</span>
-              <span className="teaching-role">{c.role}</span>
+              <span className="teaching-code">{item.code}</span>
+              <span className="teaching-role">{item.role}</span>
             </div>
-            <h3 className="teaching-title">{c.title}</h3>
-            <div className="teaching-inst"><i className="fas fa-university" /> {c.inst} · {c.term}</div>
-            <p className="teaching-desc">{c.desc}</p>
+            <h3 className="teaching-title">{item.title}</h3>
+            <div className="teaching-inst">{item.inst}</div>
+            <p className="teaching-desc">{item.desc}</p>
             <div className="teaching-topics">
-              {c.topics.map(t => (
+              {item.topics.map(t => (
                 <span key={t} className="teaching-tag">{t}</span>
               ))}
             </div>
-            <div className="teaching-actions">
-              <a href={c.slides} target="_blank" rel="noreferrer" className="pub-btn">
-                <i className="fas fa-folder-open" /> View Course Materials &amp; Labs
-              </a>
+          </div>
+        ))}
+      </div>
+
+      <div className="teaching-grid" style={{ marginTop: '1.5rem' }}>
+        {TEACHING_ROLES.map((group) => (
+          <div key={group.inst} className="teaching-card">
+            <div className="teaching-header">
+              <span className="teaching-code">{group.role}</span>
+              <span className="teaching-role">{group.term}</span>
+            </div>
+            <h3 className="teaching-title">{group.inst}</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '.75rem', marginTop: '.25rem' }}>
+              {group.courses.map((c) => (
+                <div key={c.name} style={{ borderLeft: '2px solid var(--border)', paddingLeft: '.75rem' }}>
+                  <div style={{ fontSize: '.9rem', color: '#f4f4f5', fontWeight: 500 }}>
+                    {c.name}
+                    {c.href && (
+                      <a href={c.href} target="_blank" rel="noreferrer" style={{ marginLeft: '.5rem', fontSize: '.76rem', color: 'var(--muted)', textDecoration: 'underline' }}>
+                        Repo
+                      </a>
+                    )}
+                  </div>
+                  <div style={{ fontSize: '.78rem', color: 'var(--muted)', lineHeight: 1.5 }}>{c.meta}</div>
+                </div>
+              ))}
             </div>
           </div>
         ))}

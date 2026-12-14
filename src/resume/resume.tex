@@ -1,0 +1,166 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[margin=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+
+\pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\definecolor{accent}{RGB}{30, 58, 138}
+
+\titleformat{\section}{
+  \vspace{-5pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{
+  \item\small{{#1 \vspace{-2pt}}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.99\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \small{#2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.99\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small#2 \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.12in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+
+\begin{document}
+
+\begin{center}
+    {\Huge \scshape Mohammad Taha Majlesi} \\[4pt]
+    \small
+    Tehran, Iran \;\textbar\;
+    \href{mailto:tahamajlesi@ut.ac.ir}{tahamajlesi@ut.ac.ir} \;\textbar\;
+    \href{https://tahamajlesi.me}{tahamajlesi.me} \;\textbar\;
+    \href{https://tahamajlesi.me/ai-policy/}{AI Policy (TM-AIP v1.1)} \\[2pt]
+    \href{https://github.com/tahamajs}{github.com/tahamajs} \;\textbar\;
+    \href{https://linkedin.com/in/tahamajlesi}{linkedin.com/in/tahamajlesi} \;\textbar\;
+    \href{https://huggingface.co/Hooshaai}{huggingface.co/Hooshaai} \;\textbar\;
+    \href{https://huggingface.co/tahamajs}{huggingface.co/tahamajs} \;\textbar\;
+    \href{https://hooshaai.substack.com}{hooshaai.substack.com}
+\end{center}
+
+\section{Profile \& Research Interests}
+\small Computer Engineering student at the University of Tehran (B.Sc., Sep 2022--Present) focused on machine learning systems, foundation model compression (attention surgery, SVD linear attention, state-space models), generative modeling, and reinforcement learning alignment. Experience as a Research Assistant at TeIAS and RIML Lab, Co-Founder of Hoosha AI, and Teaching Assistant across graduate and undergraduate courses at the University of Tehran and Sharif University of Technology.
+
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {University of Tehran}{Tehran, Iran}
+    {Bachelor of Science in Computer Engineering \textbar\ GPA: 18.0 / 20}{Sep 2022 -- Present}
+    \resumeItemListStart
+      \resumeItem{\textbf{Relevant Coursework (Graduate \& Undergraduate):} Deep Generative Models, Large Language Models, Deep Reinforcement Learning (Sharif Univ.), Distributed Optimization and Learning, System 2 AI, Machine Learning, Computer Vision, Data Science.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Research \& Engineering Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Hoosha AI}{2025 -- Present}
+    {Co-Founder \& AI Systems Researcher}{Open-Source Research Org}
+    \resumeItemListStart
+      \resumeItem{Created \href{https://github.com/tahamajs/NeuralOps}{\textbf{NeuralOps}} (\texttt{pip install neuralops}), a correctness-gated toolkit for attention surgery, rank-adaptive SVD linear attention, and hardware-aware benchmarking.}
+      \resumeItem{Published open-weight checkpoints (\texttt{Hooshaai/svd-linear-attention-*}, \texttt{Hooshaai/BlockDiffuse}) and 20 technical deep-dive essays on attention, GRPO, and GPU kernels.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Tehran Institute for Advanced Studies (TeIAS)}{Tehran, Iran}
+    {Research Assistant}{Jul 2025 -- Feb 2026}
+    \resumeItemListStart
+      \resumeItem{Conducted research on Large Language Model (LLM) explainability, investigating internal attention mechanisms to improve interpretability in transformer-based architectures.}
+      \resumeItem{Developed predictive time-series models for cryptocurrency markets and built software tooling to support research workflows.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Robust and Interpretable Machine Learning Lab (RIML)}{Tehran, Iran}
+    {Research Assistant (Supervised by Dr. Rohban \& Dr. Jafari)}{Jun 2025 -- Oct 2025}
+    \resumeItemListStart
+      \resumeItem{Researched robustness, spurious correlations, and interpretability in deep neural models under the supervision of Dr. Mohammad Hossein Rohban and Dr. Jafari.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Quera}{Tehran, Iran}
+    {Django Software Engineer Intern}{Jul 2023 -- Dec 2023}
+    \resumeItemListStart
+      \resumeItem{Engineered scalable Django web applications and RESTful APIs using Django REST Framework (DRF), Celery/Redis async task queues, and Docker/Nginx deployments.}
+      \resumeItem{Contributed to bootcamp training materials and mentored new developers in Python and Django.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Teaching Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Sharif University of Technology}{Tehran, Iran}
+    {Teaching Assistant}{Oct 2025 -- Present}
+    \resumeItemListStart
+      \resumeItem{\textbf{Compiler Programming:} Assisted in course delivery and assignments covering lexical analysis, parsing, semantic checking, and code generation.}
+      \resumeItem{\textbf{Introduction to Programming with Python:} Mentored students under Dr. Zarei through code reviews and troubleshooting sessions.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {University of Tehran}{Tehran, Iran}
+    {Teaching Assistant (Multiple Courses)}{Sep 2023 -- Present}
+    \resumeItemListStart
+      \resumeItem{\textbf{Artificial Intelligence:} TA for Prof. Yaghoob Zadeh and Dr. Fadaei (Oct 2025 -- Present).}
+      \resumeItem{\textbf{Machine Learning (Graduate Course):} TA for the Master's-level course under Dr. Aboalghasemi and Dr. Arrabi (Sep 2025 -- Oct 2025).}
+      \resumeItem{\textbf{Advanced Programming (C++):} Lead TA under Prof. Ramtin Khosravi; designed algorithmic assignments and built an automated Python grading agent (\texttt{AP Grader Agent}).}
+      \resumeItem{\textbf{Introduction to Computing Systems \& Programming:} TA under Prof. Hadi Moradi and Prof. Mahmoud Reza Hashemi.}
+      \resumeItem{\textbf{Fundamentals of Programming:} TA under Prof. Mohammad Javad Dousti.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Selected Projects \& Technical Reports}
+\resumeSubHeadingListStart
+  \resumeProjectHeading
+    {\textbf{NeuralOps \& SVD Linear Attention} \textbar\ \emph{Python, PyTorch, Hugging Face, CUDA/Triton}}{2025 -- 2026}
+    \resumeItemListStart
+      \resumeItem{In-place attention surgery converting quadratic softmax layers to rank-adaptive SVD linear attention, Cosformer, and SSM variants with verification gates and public checkpoints under \texttt{Hooshaai}.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Shortcut Learning Through the Lens of Task Arithmetic} \textbar\ \emph{PyTorch, Task Vectors, LaTeX Draft}}{2025}
+    \resumeItemListStart
+      \resumeItem{Implemented task-vector negation/composition (\texttt{shortcut\_patcher/}), PCA/CCA probing, and worst-group accuracy evaluation to mitigate spurious correlations without retraining.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Generative Modeling, GRPO \& Unlearning} \textbar\ \emph{PyTorch, Flow Matching, TRL, Unsloth}}{2025 -- 2026}
+    \resumeItemListStart
+      \resumeItem{Built Conditional Flow Matching / DDPM / RealNVP implementations, Selective Amnesia targeted machine unlearning in VAEs, FaithScore VLM hallucination evaluation, and GSM8K GRPO vs. SFT fine-tuning pipelines.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Systems, Compilers \& NLP Tooling} \textbar\ \emph{C++, Java, Verilog, Python}}{2023 -- 2025}
+    \resumeItemListStart
+      \resumeItem{Multi-phase SimpleLang compiler in Java (semantic checks \& codegen), 5-stage pipelined ARM CPU in Verilog, C++ AP auto-grader agent, and Persian Ganjoor/Ezafe NLP pipelines.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Technical Skills \& Certifications}
+\resumeSubHeadingListStart
+  \resumeItem{\textbf{Languages:} Python, C, C++, Java, Go, SystemVerilog, Verilog, SQL.}
+  \resumeItem{\textbf{ML \& Systems:} PyTorch, Transformers, Hugging Face, PEFT/LoRA, TRL, Deep Generative Models, Deep RL, TensorFlow, Scikit-Learn, LangChain.}
+  \resumeItem{\textbf{Backend \& DevOps:} Django, DRF, Celery, Redis, PostgreSQL, React, Docker, Kubernetes, Linux, GitHub Actions, Nginx.}
+  \resumeItem{\textbf{Certifications:} MLOps Specialization (Duke University, Sep 2024); Fundamentals of Reinforcement Learning (University of Alberta, Sep 2024); IBM Data Analyst Career Guide (Sep 2024); Software Engineering with Django (Quera, Dec 2023); Machine Learning Specialization (Stanford Online, Aug 2023).}
+\resumeSubHeadingListEnd
+
+\end{document}

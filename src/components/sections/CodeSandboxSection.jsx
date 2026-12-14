@@ -459,26 +459,26 @@ export default function CodeSandboxSection({ activeTab, setActiveTab, runOutput,
                 <div style={{ background: 'rgba(0,0,0,0.3)', padding: '.6rem 1rem', borderRadius: '8px', margin: '.5rem 0', fontFamily: 'serif', color: 'var(--emerald)' }}>
                   {"$$\\mathcal{L}_{\\text{GRPO}} = -\\frac{1}{G} \\sum_{i=1}^G \\min\\left( \\frac{\\pi_\\theta}{\\pi_{old}} A_i, \\text{clip}\\left(\\frac{\\pi_\\theta}{\\pi_{old}}, 1-\\epsilon, 1+\\epsilon\\right) A_i \\right) + \\beta \\mathbb{D}_{\\text{KL}}(\\pi_\\theta \\| \\pi_{\\text{ref}})$$"}
                 </div>
-                <p>With KL penalty coefficient <b>β={klCoeff}</b>, GRPO stabilizes reasoning policy updates for complex mathematical benchmarks (e.g., GSM8K pass@1 reaching 80.7%).</p>
+                <p>With KL penalty coefficient <b>β={klCoeff}</b>, GRPO stabilizes group-normalized policy updates for verifiable mathematical reasoning tasks.</p>
               </div>
             )}
             {activeTab === 'cuda' && (
               <div>
-                <p><b>Fused CUDA Kernels &amp; Register Shuffles</b> optimize distributed LLM gradient scaling. By executing warp-level tree reduction via <code>__shfl_xor_sync</code> across <b>{blockSize} threads</b> per CUDA block in precision <b>{precision}</b>, global memory bandwidth bottlenecks are completely bypassed, achieving near-peak 1.82 TB/s hardware utilization on A100 SXM4 architectures.</p>
+                <p><b>Warp-Level Tree Reductions</b> combine register-to-register <code>__shfl_xor_sync</code> intrinsics across <b>{blockSize} threads</b> per block in <b>{precision}</b> precision to minimize shared-memory bank conflicts and atomic contention.</p>
               </div>
             )}
             {activeTab === 'svd' && (
               <div>
-                <p><b>Sub-Quadratic Linear Attention</b> [Katharopoulos et al.] applies low-rank SVD kernel decomposition <i>φ(x) = ELU(x U) S</i> with rank <b>r={rank}</b> on sequence length <b>N={seqLen}</b>:</p>
+                <p><b>Sub-Quadratic Linear Attention</b> [Katharopoulos et al.] applies low-rank feature maps <i>φ(x)</i> with rank <b>r={rank}</b> on sequence length <b>N={seqLen}</b>:</p>
                 <div style={{ background: 'rgba(0,0,0,0.3)', padding: '.6rem 1rem', borderRadius: '8px', margin: '.5rem 0', fontFamily: 'serif', color: 'var(--cyan)' }}>
                   {"$$\\text{Attention}(Q, K, V) = \\phi(Q) \\cdot \\Big( \\phi(K)^T V \\Big)$$"}
                 </div>
-                <p>By re-associating matrix multiplication order to <i>Q (K^T V)</i>, VRAM memory complexity drops from <i>O(N²)</i> down to <b><i>O(N · {rank})</i></b>.</p>
+                <p>By re-associating matrix multiplication order to <i>Q (K^T V)</i>, memory complexity drops from quadratic <i>O(N²)</i> to linear <b><i>O(N · {rank})</i></b>.</p>
               </div>
             )}
             {activeTab === 'unlearning' && (
               <div>
-                <p><b>Machine Unlearning &amp; Concept Erasure</b> removes sensitive concept representations using Null-Space Projection <i>W_clean = W (I - U_k U_kᵀ)</i> with singular value rank threshold <b>k={threshold}</b>. Concept activations are zeroed out while retaining 93.8%+ task accuracy across non-targeted domain capabilities.</p>
+                <p><b>Machine Unlearning &amp; Concept Erasure</b> projects linear weights onto the orthogonal complement of target representations via <i>W_clean = W (I - U_k U_kᵀ)</i> using singular-vector threshold <b>k={threshold}</b>.</p>
               </div>
             )}
             {activeTab === 'iit' && (
