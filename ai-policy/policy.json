@@ -1,0 +1,141 @@
+{
+  "standard": "TM-AIP",
+  "name": "Taha Majlesi AI Transparency & Accountability Policy",
+  "version": "1.0",
+  "effectiveDate": "2026-12-14",
+  "author": {
+    "name": "Mohammad Taha Majlesi",
+    "github": "https://github.com/tahamajs",
+    "website": "https://tahamajlesi.me"
+  },
+  "canonicalUrl": "https://tahamajlesi.me/ai-policy/",
+  "alignedFrameworks": [
+    "AI Assessment Scale (AIAS — Perkins, Furze, Roe, MacVaugh)",
+    "GAIDeT (Generative AI Delegation Taxonomy — Suchikova & Nazarovets)",
+    "IEEE / ACM / NeurIPS Author & Disclosure Guidelines"
+  ],
+  "principles": [
+    {
+      "id": "course-precedence",
+      "title": "Course & Venue Rule Precedence",
+      "description": "Institutional, course, and conference rules always supersede this personal policy. Declaring an AIP level documents compliance within permitted boundaries."
+    },
+    {
+      "id": "no-authorship",
+      "title": "No AI Authorship",
+      "description": "Generative AI systems are tools and cannot hold authorship, legal accountability, or intellectual credit."
+    },
+    {
+      "id": "human-accountability",
+      "title": "100% Human Accountability",
+      "description": "The human author assumes full responsibility for mathematical correctness, software safety, citation integrity, and absence of plagiarism or hallucinated claims."
+    },
+    {
+      "id": "confidentiality",
+      "title": "Confidentiality & Data Hygiene",
+      "description": "Restricted datasets, unpublished peer-review manuscripts, private credentials, and prohibited exam materials are never submitted to external AI services."
+    },
+    {
+      "id": "versioned-traceability",
+      "title": "Versioned Anchor Traceability",
+      "description": "Every disclosure links to an immutable policy version and section anchor (e.g., TM-AIP v1.0 #aip-2) so historical assignments remain accurately specified."
+    }
+  ],
+  "levels": [
+    {
+      "code": "AIP-0",
+      "anchor": "aip-0",
+      "title": "Human-Only (Zero AI)",
+      "titleFa": "کاملاً انسانی (بدون هوش مصنوعی)",
+      "aiasMapping": "AIAS Level 1 — No AI",
+      "color": "#10b981",
+      "summary": "No generative AI tools were used at any stage of ideation, derivation, coding, debugging, or writing.",
+      "summaryFa": "هیچ ابزار هوش مصنوعی زایا در مراحل ایده‌پردازی، اثبات، کدنویسی، دیباگ یا نگارش استفاده نشده است.",
+      "delegation": {
+        "ideation": "Human only",
+        "code": "Human only",
+        "mathProofs": "Human only",
+        "writingLatex": "Human only",
+        "dataVisuals": "Human only"
+      },
+      "verification": "100% authored, executed, and verified directly by the human author.",
+      "badgeUrl": "https://img.shields.io/badge/AI_Policy-AIP--0_Human--Only-10b981?style=flat-square"
+    },
+    {
+      "code": "AIP-1",
+      "anchor": "aip-1",
+      "title": "Planning & Editorial Polish",
+      "titleFa": "ایده‌پردازی و ویراستاری",
+      "aiasMapping": "AIAS Level 2 — AI Planning (+ Copy-Editing)",
+      "color": "#60a5fa",
+      "summary": "AI was used strictly for literature exploration, concept clarification, grammar/clarity polish, or LaTeX formatting. All core arguments, proofs, and code were written independently.",
+      "summaryFa": "استفاده محدود به شفاف‌سازی مفاهیم، مرور منابع، ویراستاری نگارشی یا قالب‌بندی LaTeX؛ تمام استدلال‌ها، اثبات‌ها و کدها مستقل و انسانی است.",
+      "delegation": {
+        "ideation": "AI-assisted brainstorming & search",
+        "code": "Human only",
+        "mathProofs": "Human only",
+        "writingLatex": "Grammar, phrasing & LaTeX formatting",
+        "dataVisuals": "Human only"
+      },
+      "verification": "All technical claims, citations, equations, and code manually authored and checked.",
+      "badgeUrl": "https://img.shields.io/badge/AI_Policy-AIP--1_Editorial-60a5fa?style=flat-square"
+    },
+    {
+      "code": "AIP-2",
+      "anchor": "aip-2",
+      "title": "Co-Pilot & Verification",
+      "titleFa": "دستیار مهندسی و راستی‌آزمایی",
+      "aiasMapping": "AIAS Level 3 — AI Collaboration",
+      "color": "#00f0ff",
+      "summary": "AI assisted with boilerplate code, debugging, unit-test scaffolding (e.g., pytest), numerical verification scripts, or step-by-step sanity checks. Algorithm design, proofs, and final review belong to the author.",
+      "summaryFa": "همکاری AI در کدهای پایه، دیباگ، نوشتن تست‌های واحد و اسکریپت‌های راستی‌آزمایی عددی؛ طراحی الگوریتم، اثبات‌ها و تأیید نهایی بر عهده نویسنده است.",
+      "delegation": {
+        "ideation": "Collaborative literature & edge-case exploration",
+        "code": "Boilerplate, debugging & test scaffolding",
+        "mathProofs": "Step verification & numerical residual checks",
+        "writingLatex": "Draft structuring & XePersian/LaTeX typesetting",
+        "dataVisuals": "Plotting script assistance; real measured outputs"
+      },
+      "verification": "Line-by-line human comprehension, local test execution, and numerical tolerance checks.",
+      "badgeUrl": "https://img.shields.io/badge/AI_Policy-AIP--2_Co--Pilot-00f0ff?style=flat-square"
+    },
+    {
+      "code": "AIP-3",
+      "anchor": "aip-3",
+      "title": "Agentic Co-Engineering",
+      "titleFa": "توسعه عامل‌محور و مشترک",
+      "aiasMapping": "AIAS Level 4 — Full AI (Human-Directed)",
+      "color": "#8a2be2",
+      "summary": "Substantial modules, refactors, documentation, or test suites were co-authored using AI coding agents under human architectural direction, code review, and benchmark validation.",
+      "summaryFa": "توسعه بخش‌های قابل‌توجه کد، ریفکتور، مستندات و تست‌ها با همکاری AI Agent تحت معماری، بازبینی خط‌به‌خط و بنچمارک نویسنده.",
+      "delegation": {
+        "ideation": "System architecture comparison & trade-off analysis",
+        "code": "Multi-file module generation & refactoring under review",
+        "mathProofs": "Formulation & numerical verification scripts",
+        "writingLatex": "Technical docs, READMEs & report drafting",
+        "dataVisuals": "Automated benchmark charts & dashboards"
+      },
+      "verification": "Strict human architectural ownership, pull-request/diff review, and automated CI/pytest gates.",
+      "badgeUrl": "https://img.shields.io/badge/AI_Policy-AIP--3_Co--Engineered-8a2be2?style=flat-square"
+    },
+    {
+      "code": "AIP-4",
+      "anchor": "aip-4",
+      "title": "Synthetic / AI-Artifact",
+      "titleFa": "خروجی مصنوعی یا آزمایش مدل",
+      "aiasMapping": "AIAS Level 5 — AI Exploration",
+      "color": "#f59e0b",
+      "summary": "Primary artifacts (e.g., synthetic datasets, LLM-generated evaluations, or model outputs) were produced by AI models as the object of study or data pipeline, with full provenance labeling.",
+      "summaryFa": "خروجی اصلی (مانند دیتاست مصنوعی یا ارزیابی مدل) توسط مدل‌های AI تولید شده و با شفافیت کامل مدل، روش و محدودیت‌ها برچسب‌گذاری شده است.",
+      "delegation": {
+        "ideation": "Experimental design by human; generative exploration",
+        "code": "Generation & filtering pipelines",
+        "mathProofs": "Empirical/statistical evaluation by human",
+        "writingLatex": "Explicit provenance & model-card documentation",
+        "dataVisuals": "Explicitly labeled synthetic artifacts"
+      },
+      "verification": "Model IDs, generation parameters, filtering criteria, and limitations explicitly documented.",
+      "badgeUrl": "https://img.shields.io/badge/AI_Policy-AIP--4_Synthetic_Artifact-f59e0b?style=flat-square"
+    }
+  ]
+}

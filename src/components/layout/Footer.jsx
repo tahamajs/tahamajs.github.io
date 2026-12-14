@@ -29,6 +29,9 @@ export default function Footer({ gpuM }) {
           <a href="https://github.com/sponsors/tahamajs" target="_blank" rel="noreferrer" style={{ color: '#ea4aaa', fontWeight: 600 }}>
             <i className="fas fa-heart" /> Sponsor Research
           </a>
+          <a href="ai-policy/" style={{ color: 'var(--accent)', fontWeight: 600 }}>
+            <i className="fas fa-shield-alt" /> AI Usage Policy (TM-AIP v1.0)
+          </a>
         </div>
       </footer>
 

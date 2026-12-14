@@ -232,6 +232,7 @@ export default function App() {
       feed: () => { setPageView('papers'); scrollTo('social-feed'); },
       experience: () => { setPageView('home'); scrollTo('experience'); },
       contact: () => { setPageView('contact'); scrollTo('contact'); },
+      aiPolicy: () => { window.location.href = 'ai-policy/'; },
     };
     (map[id] || (() => {}))();
   }, [scrollTo]);

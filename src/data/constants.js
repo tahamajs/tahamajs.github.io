@@ -76,6 +76,7 @@ export const CMD_ITEMS = [
   { text:'View HuggingFace (162 assets)',       icon:'fas fa-brain',           id:'hf' },
   { text:'Email Taha directly',                 icon:'fas fa-envelope',        id:'email' },
   { text:'Download Resume PDF',                 icon:'fas fa-file-pdf',        id:'resume' },
+  { text:'AI Usage Policy (TM-AIP v1.0)',       icon:'fas fa-shield-alt',      id:'aiPolicy' },
 ];
 
 export const HIGHLIGHTS = [

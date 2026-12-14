@@ -8,7 +8,14 @@ export default function ProjectsSection({ repos, search, setSearch, filter, setF
       <SectionHead
         tag="Engineering Hub"
         title="Open-Source Infrastructure &amp; AI Models"
-        sub="A curated selection of 143 total repositories and 162 HuggingFace assets (1000+ downloads), spanning CUDA systems, Flow Matching, and Persian LLMs."
+        sub={
+          <>
+            A curated selection of 143 total repositories and 162 HuggingFace assets (1000+ downloads), spanning CUDA systems, Flow Matching, and Persian LLMs.{' '}
+            <a href="ai-policy/" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+              AI Usage Policy (TM-AIP v1.0) ↗
+            </a>
+          </>
+        }
       />
 
       {/* GitHub Projects */}
@@ -42,6 +49,29 @@ export default function ProjectsSection({ repos, search, setSearch, filter, setF
             <div className="bento-footer">
               <span className="bento-pill" style={{ color: '#00f0ff', borderColor: '#00f0ff' }}>{r.lang}</span>
               {r.lib?.split(',').map(l => <span key={l} className="bento-pill">{l.trim()}</span>)}
+              {r.aiPolicy && (
+                <span
+                  role="link"
+                  tabIndex={0}
+                  className="bento-pill"
+                  style={{ color: '#10b981', borderColor: 'rgba(16,185,129,0.45)', position: 'relative', zIndex: 2, cursor: 'pointer' }}
+                  title={`View ${r.aiPolicy} disclosure standard`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.open(`ai-policy/#${r.aiPolicy.toLowerCase()}`, '_blank', 'noopener');
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      window.open(`ai-policy/#${r.aiPolicy.toLowerCase()}`, '_blank', 'noopener');
+                    }
+                  }}
+                >
+                  <i className="fas fa-shield-alt" /> {r.aiPolicy}
+                </span>
+              )}
             </div>
           </a>
         ))}

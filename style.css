@@ -334,7 +334,7 @@ h1.hero-title{font-size:clamp(2.2rem,6vw,4.2rem);color:#fff;line-height:1.1;marg
 .filter-btn.active{background:rgba(0,240,255,0.08);border-color:var(--accent);color:var(--accent);}
 .bento{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
 .bento-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.3rem;transition:all .25s;display:flex;flex-direction:column;gap:.5rem;text-decoration:none;position:relative;overflow:hidden;}
-.bento-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,240,255,0.02),transparent);opacity:0;transition:opacity .3s;}
+.bento-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,240,255,0.02),transparent);opacity:0;transition:opacity .3s;pointer-events:none;}
 .bento-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.4),var(--glow);}
 .bento-card:hover::after{opacity:1;}
 .bento-wide{grid-column:span 2;}

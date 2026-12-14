@@ -59,6 +59,10 @@ export default function Navigation({
             ))}
           </div>
 
+          <a href="ai-policy/" onClick={() => setMobileNav(false)} title="AI Usage & Transparency Policy (TM-AIP v1.0)">
+            AI Policy
+          </a>
+
           <button className="nav-hire-btn" onClick={() => { setMobileNav(false); onHire(); }}>
             <i className="fas fa-briefcase" /> Recruit / Hire Taha
           </button>
