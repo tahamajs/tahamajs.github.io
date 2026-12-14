@@ -9,6 +9,11 @@ const POLICY_COLORS = {
   'AIP-4': '#f59e0b',
 };
 
+function buildVerifyUrl(payload) {
+  const encoded = btoa(encodeURIComponent(JSON.stringify(payload)));
+  return `ai-policy/#verify=${encoded}`;
+}
+
 const FEATURED_SYSTEMS = [
   {
     name: 'NeuralOps — Attention Surgery & Compression Engine',
@@ -20,6 +25,15 @@ const FEATURED_SYSTEMS = [
       { label: 'Hooshaai HF', href: 'https://huggingface.co/Hooshaai', icon: 'fas fa-robot' },
     ],
     aiPolicy: 'AIP-3',
+    verifyUrl: buildVerifyUrl({
+      project: 'NeuralOps (Attention Surgery Engine)',
+      tier: 'AIP-3',
+      core: 'Attention-surgery architecture, correctness gates, and hardware-aware benchmarking specification',
+      scope: 'Refactoring, CLI scaffolding, pytest suite, and documentation',
+      tools: 'Claude, Gemini',
+      verify: ['Line-by-line diff', 'Unit tests (pytest)', 'Benchmark validation'],
+      oral: true,
+    }),
   },
   {
     name: 'SVD Linear Attention — Rank-Adaptive Compression',
@@ -31,6 +45,15 @@ const FEATURED_SYSTEMS = [
       { label: 'HF Checkpoint', href: 'https://huggingface.co/Hooshaai/svd-linear-attention-roberta-adaptive-ranks', icon: 'fas fa-robot' },
     ],
     aiPolicy: 'AIP-3',
+    verifyUrl: buildVerifyUrl({
+      project: 'SVD Linear Attention',
+      tier: 'AIP-3',
+      core: 'Rank-adaptive SVD factorization formulation and activation-aware weighting design',
+      scope: 'Evaluation harness scripts, checkpoint export boilerplate, and README formatting',
+      tools: 'Claude, Gemini',
+      verify: ['Line-by-line diff', 'Independent math recomputation', 'Checkpoint evaluation'],
+      oral: true,
+    }),
   },
   {
     name: 'Shortcut Learning via Task Arithmetic',
@@ -41,6 +64,15 @@ const FEATURED_SYSTEMS = [
       { label: 'GitHub & Draft', href: 'https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic', icon: 'fab fa-github' },
     ],
     aiPolicy: 'AIP-2',
+    verifyUrl: buildVerifyUrl({
+      project: 'Shortcut Learning via Task Arithmetic',
+      tier: 'AIP-2',
+      core: 'Task-vector negation hypothesis, PCA/CCA probing methodology, and worst-group evaluation analysis',
+      scope: 'Boilerplate CLI wrappers, plotting scripts, and LaTeX formatting',
+      tools: 'Gemini, Claude',
+      verify: ['Line-by-line diff', 'Reproducible experiment scripts', 'Primary-source citation check'],
+      oral: true,
+    }),
   },
   {
     name: 'BlockDiffuse & GSM8K GRPO Alignment',
@@ -52,6 +84,15 @@ const FEATURED_SYSTEMS = [
       { label: 'GRPO Pipeline', href: 'https://github.com/tahamajs/FineTuning-4B-LLM-GSM8k-GRPO-SFT', icon: 'fab fa-github' },
     ],
     aiPolicy: 'AIP-2',
+    verifyUrl: buildVerifyUrl({
+      project: 'BlockDiffuse & GSM8K GRPO Alignment',
+      tier: 'AIP-2',
+      core: 'Reward shaping, GRPO vs. SFT comparison design, and diffusion training configuration',
+      scope: 'Training loop utilities, data formatting scripts, and model-card prose polish',
+      tools: 'Claude, Gemini',
+      verify: ['Line-by-line diff', 'Model-card & evaluation review'],
+      oral: true,
+    }),
   },
 ];
 
@@ -147,9 +188,10 @@ export default function ProjectsSection({
                     </a>
                   ))}
                   <a
-                    href={`ai-policy/#${p.aiPolicy.toLowerCase()}`}
+                    href={p.verifyUrl || `ai-policy/#${p.aiPolicy.toLowerCase()}`}
                     className="bento-pill"
                     style={{ color: POLICY_COLORS[p.aiPolicy], borderColor: `${POLICY_COLORS[p.aiPolicy]}66` }}
+                    title={`Open verified TM-AIP v1.1 declaration for ${p.name}`}
                   >
                     <i className="fas fa-shield-alt" /> {p.aiPolicy}
                   </a>

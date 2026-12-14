@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tahamajlesi.me/ai-policy/schema-v1.1.json",
+  "project": "tahamajlesi.me Portfolio & TM-AIP Standard",
+  "policy_version": "TM-AIP-1.1",
+  "tier": "AIP-3",
+  "human_authored_core": [
+    "Academic & engineering profile content, real project curation, and resume facts",
+    "TM-AIP v1.1 policy principles, boundary rules, and oral-defensibility contract"
+  ],
+  "ai_assisted_periphery": [
+    "React/JSX component refactoring and minimal Obsidian CSS styling",
+    "Static #verify payload encoder/decoder and JSON schema drafting"
+  ],
+  "tools": ["Claude", "Gemini"],
+  "verification": [
+    "line-by-line-diff",
+    "esbuild-bundle-check",
+    "live-http-verification"
+  ],
+  "oral_defense_ready": true,
+  "confidential_data_shared": false
+}

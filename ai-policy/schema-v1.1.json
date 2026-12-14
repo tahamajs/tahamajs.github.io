@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tahamajlesi.me/ai-policy/schema-v1.1.json",
+  "title": "TM-AIP v1.1 Repository & Submission Declaration",
+  "description": "Machine-readable AI Transparency and Oral Defensibility manifest aligned with https://tahamajlesi.me/ai-policy/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy_version",
+    "tier",
+    "human_authored_core",
+    "ai_assisted_periphery",
+    "tools",
+    "verification",
+    "oral_defense_ready",
+    "confidential_data_shared"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_version": {
+      "type": "string",
+      "const": "TM-AIP-1.1"
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["AIP-0", "AIP-1", "AIP-2", "AIP-3", "AIP-4"]
+    },
+    "human_authored_core": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "ai_assisted_periphery": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verification": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "oral_defense_ready": {
+      "type": "boolean",
+      "const": true
+    },
+    "confidential_data_shared": {
+      "type": "boolean",
+      "const": false
+    }
+  }
+}

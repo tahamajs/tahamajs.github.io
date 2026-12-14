@@ -9,6 +9,7 @@
     "website": "https://tahamajlesi.me"
   },
   "canonicalUrl": "https://tahamajlesi.me/ai-policy/",
+  "schemaUrl": "https://tahamajlesi.me/ai-policy/schema-v1.1.json",
   "alignedFrameworks": [
     "AI Assessment Scale (AIAS — Perkins, Furze, Roe, MacVaugh)",
     "GAIDeT (Generative AI Delegation Taxonomy — Suchikova & Nazarovets)",
