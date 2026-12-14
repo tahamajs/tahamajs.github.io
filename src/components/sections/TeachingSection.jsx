@@ -9,6 +9,8 @@ const RESEARCH_AND_ENGINEERING = [
     inst: 'Tehran, Iran',
     desc: 'Conducted research on Large Language Model (LLM) explainability via internal attention mechanisms, developed time-series cryptocurrency market models, and built research automation tooling.',
     topics: ['LLM Explainability', 'Attention Mechanics', 'Time-Series Modeling'],
+    href: 'https://huggingface.co/datasets/tahamajs/bitcoin-individual-news-dataset',
+    hrefLabel: 'HF Dataset',
   },
   {
     code: 'Research Assistant',
@@ -17,6 +19,8 @@ const RESEARCH_AND_ENGINEERING = [
     inst: 'Supervised by Dr. Rohban & Dr. Jafari',
     desc: 'Researched robustness, shortcut learning, and interpretability in deep neural architectures under Dr. Mohammad Hossein Rohban and Dr. Jafari.',
     topics: ['Robustness', 'Interpretability', 'Shortcut Mitigation'],
+    href: 'https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic',
+    hrefLabel: 'Code',
   },
   {
     code: 'Software Engineer Intern',
@@ -25,6 +29,8 @@ const RESEARCH_AND_ENGINEERING = [
     inst: 'Tehran, Iran',
     desc: 'Engineered scalable Django REST Framework (DRF) APIs with Celery/Redis asynchronous workers, Docker/Nginx deployments, and bootcamp instructional material.',
     topics: ['Django REST', 'Celery & Redis', 'Docker & Nginx'],
+    href: 'https://github.com/tahamajs/Course-Selection-System_Project',
+    hrefLabel: 'Code',
   },
 ];
 
@@ -52,7 +58,7 @@ const TEACHING_ROLES = [
     courses: [
       { name: 'Artificial Intelligence', meta: 'Prof. Yaghoob Zadeh & Dr. Fadaei (Oct 2025 – Present)' },
       { name: 'Machine Learning (Graduate)', meta: 'Dr. Aboalghasemi & Dr. Arrabi (Sep 2025 – Oct 2025)', href: 'https://github.com/tahamajs/machine_learning_course' },
-      { name: 'Advanced Programming (C++) — Lead TA', meta: 'Prof. Ramtin Khosravi · Designed assignments & automated Python test-case grader' },
+      { name: 'Advanced Programming (C++) — Lead TA', meta: 'Prof. Ramtin Khosravi · Designed assignments & automated Python test-case grader', href: 'https://ap-ece-ut.github.io/ta' },
       { name: 'Introduction to Computing Systems & Programming', meta: 'Prof. Hadi Moradi & Prof. Mahmoud Reza Hashemi' },
       { name: 'Fundamentals of Programming', meta: 'Prof. Mohammad Javad Dousti' },
     ],
@@ -75,7 +81,19 @@ export default function TeachingSection() {
               <span className="teaching-code">{item.code}</span>
               <span className="teaching-role">{item.role}</span>
             </div>
-            <h3 className="teaching-title">{item.title}</h3>
+            <h3 className="teaching-title">
+              {item.title}
+              {item.href && (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ marginLeft: '.55rem', fontSize: '.76rem', fontWeight: 400, color: 'var(--muted)', textDecoration: 'underline' }}
+                >
+                  {item.hrefLabel || 'Link'}
+                </a>
+              )}
+            </h3>
             <div className="teaching-inst">{item.inst}</div>
             <p className="teaching-desc">{item.desc}</p>
             <div className="teaching-topics">
