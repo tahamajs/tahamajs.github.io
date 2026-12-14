@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <p className="site-footer-copy">
-          &copy; {new Date().getFullYear()} Mohammad Taha Majlesi · AI Systems Engineer &amp; Researcher
+          &copy; {new Date().getFullYear()} Mohammad Taha Majlesi
         </p>
         <div className="site-footer-links">
           <a href="https://github.com/tahamajs" target="_blank" rel="noreferrer">

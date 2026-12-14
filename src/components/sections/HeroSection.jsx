@@ -17,19 +17,11 @@ export default function HeroSection({ onHire, onOpenProjects }) {
             />
           </div>
 
-          <p className="hero-kicker">
-            University of Tehran · Sharif University TA · Tehran
-          </p>
-
-          <h1 className="hero-title">
-            Mohammad Taha Majlesi
-            <br />
-            <span className="gradient-text">AI Systems Engineer &amp; Researcher</span>
-          </h1>
+          <h1 className="hero-title">Mohammad Taha Majlesi</h1>
 
           <p className="hero-subtitle">
-            Distributed GPU training, generative modeling (Flow Matching &amp; Diffusion), LLM alignment (GRPO),
-            and sub-quadratic attention architectures.
+            University of Tehran · Distributed GPU systems, generative modeling (Flow Matching &amp; Diffusion),
+            LLM alignment (GRPO), and sub-quadratic attention.
           </p>
 
           <div className="hero-actions">

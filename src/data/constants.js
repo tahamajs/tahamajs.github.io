@@ -30,7 +30,7 @@ export const TIMELINE = [
 ];
 
 export const CONSTELLATION = [
-  { id:'core',    label:'Taha Majlesi',       type:'core',     x:50, y:50, desc:'AI Systems Engineer & Researcher | CE @ University of Tehran | TA @ Sharif University of Technology' },
+  { id:'core',    label:'Taha Majlesi',       type:'core',     x:50, y:50, desc:'CE @ University of Tehran | TA @ Sharif University of Technology' },
   { id:'flow',    label:'Flow & GRPO',        type:'startup',  x:24, y:28, desc:'Frontier generative modeling & alignment: Continuous Flow Matching ODEs, GRPO post-training, and SVD linear attention.' },
   { id:'ut',      label:'Univ. of Tehran',    type:'academic', x:75, y:28, desc:'Primary CE degree. TA for M.Sc. ML, AI, OS Lab, Advanced Programming — mentoring 500+ students across 6 courses.' },
   { id:'sharif',  label:'Sharif Univ.',       type:'academic', x:78, y:72, desc:'Cross-institutional TA for Compiler Construction at Sharif University of Technology (2025–present).' },

@@ -43,7 +43,7 @@ export default function TerminalModal({ open, onClose, beep }) {
         newHist.push({ type: 'res', text: HELP_TEXT });
         break;
       case 'about':
-        newHist.push({ type: 'res', text: 'Mohammad Taha Majlesi — AI Systems Engineer & Researcher. CE @ University of Tehran · TA @ Sharif University. 17.1k LinkedIn Community.' });
+        newHist.push({ type: 'res', text: 'Mohammad Taha Majlesi — CE @ University of Tehran · TA @ Sharif University.' });
         break;
       case 'projects':
         newHist.push({ type: 'res', text: 'Top Projects: Kaleido Engine (CUDA 12), SVD Linear Attention, Persian LLM Benchmarks (162 HF Assets).' });

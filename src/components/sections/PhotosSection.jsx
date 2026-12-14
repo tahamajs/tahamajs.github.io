@@ -13,7 +13,7 @@ const PHOTOS = [
     location: 'Tehran, Iran',
     tag: 'Profile & AI Architect',
     specs: 'Studio Portrait · AI Systems',
-    desc: 'AI Systems Engineer & Researcher conducting work in Flow Matching, GRPO alignment, and distributed GPU systems.',
+    desc: 'Computer Engineering at University of Tehran — Flow Matching, GRPO alignment, and distributed GPU systems.',
     aspect: 'tall'
   },
   {
