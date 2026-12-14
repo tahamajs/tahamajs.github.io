@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TM-AIP v1.2 — A concise AI disclosure policy by Mohammad Taha Majlesi for coursework, research, and software.">
+  <meta name="description" content="TM-AIP v1.2 — A concise, copy-paste AI disclosure policy by Mohammad Taha Majlesi for coursework, research, and software.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI Disclosure Policy (TM-AIP v1.2) — Mohammad Taha Majlesi">
-  <meta property="og:description" content="Four clear AI disclosure levels (AIP-0 to AIP-3) plus +S for synthetic data, copy-paste templates, and three human-accountability commitments.">
+  <meta property="og:description" content="Four clear AI disclosure levels (AIP-0 to AIP-3) plus +S for synthetic data, instant copy-paste templates, and three human-accountability commitments.">
   <meta property="og:url" content="https://tahamajlesi.me/ai-policy/">
   <meta property="og:image" content="https://tahamajlesi.me/assets/avatar.jpg">
   <link rel="icon" href="../assets/avatar.jpg?v=140" type="image/jpeg">
@@ -27,7 +27,7 @@
       --muted: #a1a1aa;
       --subtle: #71717a;
       --line: rgba(255, 255, 255, 0.09);
-      --line-strong: rgba(255, 255, 255, 0.18);
+      --line-strong: rgba(255, 255, 255, 0.2);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -115,6 +115,8 @@
     }
     tr:last-child td { border-bottom: none; }
     tr:target td { background: rgba(255,255,255,0.03); }
+    tbody tr[data-select-tier] { cursor: pointer; transition: background .15s; }
+    tbody tr[data-select-tier]:hover td { background: rgba(255,255,255,0.025); }
     .lvl-code {
       font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 500;
       color: var(--ink-strong); white-space: nowrap;
@@ -127,30 +129,91 @@
     }
     .note-line strong { color: var(--ink-strong); font-weight: 500; }
 
+    /* Quick copy-paste bar */
+    .quick-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.65rem; margin: 0.9rem 0 0.75rem;
+    }
+    .seg-group {
+      display: inline-flex; flex-wrap: wrap; gap: 0.3rem;
+    }
+    .seg-btn {
+      background: transparent; border: 1px solid var(--line); color: var(--muted);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+      padding: 0.32rem 0.65rem; border-radius: 4px; cursor: pointer; transition: all .15s;
+    }
+    .seg-btn:hover { border-color: var(--line-strong); color: var(--ink-strong); }
+    .seg-btn.active {
+      background: var(--ink-strong); color: var(--bg); border-color: var(--ink-strong); font-weight: 500;
+    }
+    .quick-chk {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); cursor: pointer;
+    }
+    .quick-chk input { accent-color: #d4d4d8; cursor: pointer; }
+    .quick-chk input:disabled { opacity: 0.35; cursor: not-allowed; }
+
     .code-block {
       background: var(--surface); border: 1px solid var(--line); border-radius: 5px;
-      padding: 0.85rem 1rem; margin: 0.85rem 0;
+      padding: 0.85rem 1rem; margin: 0.6rem 0 0.8rem;
     }
     .code-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
-      margin-bottom: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--subtle);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
+      margin-bottom: 0.6rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line);
     }
+    .fmt-tabs { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; }
+    .fmt-tab {
+      background: transparent; border: none; color: var(--subtle);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem;
+      padding: 0.2rem 0.5rem; border-radius: 3px; cursor: pointer; transition: all .15s;
+    }
+    .fmt-tab:hover { color: var(--ink); }
+    .fmt-tab.active { color: var(--ink-strong); background: rgba(255,255,255,0.07); }
+
     .code-pre {
       font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--ink);
-      white-space: pre-wrap; word-break: break-word; line-height: 1.62; margin: 0;
+      white-space: pre-wrap; word-break: break-word; line-height: 1.65; margin: 0;
     }
     .code-pre.rtl {
       direction: rtl; text-align: right;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 0.88rem; line-height: 1.85;
+      font-size: 0.89rem; line-height: 1.88;
     }
 
     .copy-mini-btn {
-      background: transparent; border: 1px solid var(--line-strong); color: var(--muted);
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
-      padding: 0.26rem 0.6rem; border-radius: 4px; cursor: pointer; transition: all .15s;
+      background: transparent; border: 1px solid var(--line-strong); color: var(--ink);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem;
+      padding: 0.28rem 0.7rem; border-radius: 4px; cursor: pointer; transition: all .15s;
     }
-    .copy-mini-btn:hover { border-color: var(--ink); color: var(--ink-strong); }
+    .copy-mini-btn:hover { background: var(--ink-strong); color: var(--bg); border-color: var(--ink-strong); }
+
+    details {
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      padding: 0.7rem 0; margin-top: 0.75rem;
+    }
+    summary {
+      cursor: pointer; list-style: none; font-size: 0.85rem; font-weight: 500;
+      color: var(--muted); display: flex; justify-content: space-between; align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover { color: var(--ink-strong); }
+    summary::after { content: '+'; font-family: 'JetBrains Mono', monospace; color: var(--subtle); }
+    details[open] summary::after { content: '−'; }
+
+    .mini-form {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.7rem; margin-top: 0.8rem;
+    }
+    .mini-field label {
+      display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem;
+      color: var(--subtle); margin-bottom: 0.25rem;
+    }
+    .mini-field input {
+      width: 100%; background: var(--surface); border: 1px solid var(--line-strong);
+      color: var(--ink-strong); border-radius: 4px; padding: 0.44rem 0.6rem;
+      font-size: 0.83rem; font-family: inherit;
+    }
+    .mini-field input:disabled { opacity: 0.4; cursor: not-allowed; }
 
     ol.commitments { list-style: none; margin: 0.75rem 0 0; }
     ol.commitments li {
@@ -159,19 +222,6 @@
     }
     ol.commitments li:last-child { border-bottom: none; }
     ol.commitments strong { color: var(--ink-strong); font-weight: 500; }
-
-    details {
-      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-      padding: 0.75rem 0; margin-top: 0.8rem;
-    }
-    summary {
-      cursor: pointer; list-style: none; font-size: 0.88rem; font-weight: 500;
-      color: var(--muted); display: flex; justify-content: space-between; align-items: center;
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary:hover { color: var(--ink-strong); }
-    summary::after { content: '+'; font-family: 'JetBrains Mono', monospace; color: var(--subtle); }
-    details[open] summary::after { content: '−'; }
 
     .verify-banner {
       border: 1px solid var(--line-strong); background: var(--surface);
@@ -208,6 +258,21 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.55rem; }
     .footer-links a { color: var(--muted); text-decoration: none; }
     .footer-links a:hover { color: var(--ink-strong); text-decoration: underline; }
+    .fa-guide {
+      margin-top: 1.5rem; padding: 0.45rem 0 0; border-top: 1px solid var(--line); border-bottom: none;
+    }
+    .fa-guide summary {
+      font-size: 0.74rem; font-weight: 400; color: var(--subtle); opacity: 0.68;
+    }
+    .fa-guide summary:hover { opacity: 1; color: var(--muted); }
+    .fa-guide-body {
+      direction: rtl; text-align: right; margin-top: 0.8rem; padding: 0.9rem 1rem;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 5px;
+      font-size: 0.85rem; line-height: 1.9; color: var(--muted);
+    }
+    .fa-guide-body strong { color: var(--ink); font-weight: 500; }
+    .fa-guide-body ol { margin: 0.5rem 1.2rem 0.6rem 0; }
+    .fa-guide-body li { margin-bottom: 0.4rem; }
   </style>
 </head>
 <body>
@@ -216,7 +281,7 @@
       <a href="../" class="topbar-brand">&larr; Taha Majlesi</a>
       <nav class="topbar-nav" aria-label="Policy navigation">
         <a href="#levels">Levels</a>
-        <a href="#template">Template</a>
+        <a href="#template">Quick Copy</a>
         <a href="#commitments">Commitments</a>
         <a href="./spec.html">For Developers</a>
       </nav>
@@ -244,19 +309,19 @@
             </tr>
           </thead>
           <tbody>
-            <tr id="aip-0">
+            <tr id="aip-0" data-select-tier="AIP-0" title="Click to select AIP-0 in Quick Copy">
               <td class="lvl-code">AIP-0 &mdash; No AI</td>
               <td>Zero generative AI at any stage. Only deterministic tools (compilers, linters, formatters, spell-checkers, exact solvers).</td>
             </tr>
-            <tr id="aip-1">
+            <tr id="aip-1" data-select-tier="AIP-1" title="Click to select AIP-1 in Quick Copy">
               <td class="lvl-code">AIP-1 &mdash; Editorial</td>
               <td>Brainstorming, concept Q&amp;A, machine translation of my own text, or grammar/LaTeX polish. All code, proofs, and arguments are 100% mine.</td>
             </tr>
-            <tr id="aip-2">
+            <tr id="aip-2" data-select-tier="AIP-2" title="Click to select AIP-2 in Quick Copy">
               <td class="lvl-code">AIP-2 &mdash; Co-Pilot</td>
               <td>AI helped with peripheral tasks (boilerplate, debugging, unit tests, plots, LaTeX formatting); I authored the problem formulation, proofs, and core algorithm.</td>
             </tr>
-            <tr id="aip-3">
+            <tr id="aip-3" data-select-tier="AIP-3" title="Click to select AIP-3 in Quick Copy">
               <td class="lvl-code">AIP-3 &mdash; Agentic</td>
               <td>AI coding agents drafted substantial modules under my architectural direction, diff review, and test suite (used only when permitted by the venue).</td>
             </tr>
@@ -269,35 +334,58 @@
     </section>
 
     <section id="template">
-      <h2>Copy-Paste Disclosure</h2>
-      <p class="muted">Every submission includes a short block answering three questions: was AI used, for what, and how was it checked?</p>
+      <h2>Quick Copy Disclosure</h2>
+      <p class="muted">Pick a level, choose a format, and copy. Everything stays plain text&mdash;no setup required.</p>
+
+      <div class="quick-controls">
+        <div class="seg-group" role="group" aria-label="Select disclosure level">
+          <button type="button" class="seg-btn" data-q-tier="AIP-0">AIP-0</button>
+          <button type="button" class="seg-btn" data-q-tier="AIP-1">AIP-1</button>
+          <button type="button" class="seg-btn active" data-q-tier="AIP-2">AIP-2</button>
+          <button type="button" class="seg-btn" data-q-tier="AIP-3">AIP-3</button>
+        </div>
+        <label class="quick-chk">
+          <input type="checkbox" id="q-synth">
+          +S Synthetic data
+        </label>
+      </div>
 
       <div class="code-block">
         <div class="code-head">
-          <span>English (README, report, or assignment header)</span>
-          <button type="button" class="copy-mini-btn" id="copy-simple-en">Copy</button>
+          <div class="fmt-tabs" role="tablist" aria-label="Output format">
+            <button type="button" class="fmt-tab active" data-q-fmt="text">Plain Text</button>
+            <button type="button" class="fmt-tab" data-q-fmt="md">Markdown</button>
+            <button type="button" class="fmt-tab" data-q-fmt="tex">LaTeX</button>
+            <button type="button" class="fmt-tab" data-q-fmt="fa">FA</button>
+          </div>
+          <button type="button" class="copy-mini-btn" id="q-copy-btn">Copy</button>
         </div>
-        <pre class="code-pre" id="simple-en">AI Disclosure (TM-AIP v1.2)
-Level: AIP-2 (Co-Pilot)
-I wrote: problem formulation, proofs, core algorithm
-AI helped with: test scaffolding, LaTeX formatting (Claude)
-I checked: ran all tests, re-derived the math by hand
-I can explain and modify the core without AI.</pre>
+        <pre class="code-pre" id="q-output"></pre>
       </div>
 
       <details>
-        <summary>Persian template for university coursework (قالب فارسی)</summary>
-        <div class="code-block">
-          <div class="code-head">
-            <span>Persian (تمرین یا گزارش دانشگاهی)</span>
-            <button type="button" class="copy-mini-btn" id="copy-simple-fa">Copy</button>
+        <summary>Customize fields (optional)</summary>
+        <div class="mini-form">
+          <div class="mini-field">
+            <label for="q-core">I wrote (Core)</label>
+            <input id="q-core" type="text" value="problem formulation, proofs, core algorithm">
           </div>
-          <pre class="code-pre rtl" id="simple-fa">افشای استفاده از هوش مصنوعی (TM-AIP v1.2)
-سطح: AIP-2 (کمک‌خلبان)
-کار خودم: فرمول‌بندی مسئله، اثبات‌ها، الگوریتم اصلی
-کمک AI: ساخت تست، قالب‌بندی LaTeX (Claude)
-بررسی من: اجرای همه‌ی تست‌ها، بازمحاسبه‌ی دستی ریاضی
-می‌توانم بخش اصلی را بدون AI توضیح بدهم و تغییر دهم.</pre>
+          <div class="mini-field">
+            <label for="q-help">AI helped with</label>
+            <input id="q-help" type="text" value="test scaffolding, LaTeX formatting">
+          </div>
+          <div class="mini-field">
+            <label for="q-tools">Tool(s)</label>
+            <input id="q-tools" type="text" value="Claude">
+          </div>
+          <div class="mini-field">
+            <label for="q-check">I checked</label>
+            <input id="q-check" type="text" value="ran all tests, re-derived the math by hand">
+          </div>
+          <div class="mini-field" id="q-synth-model-wrap" hidden>
+            <label for="q-synth-model">Synthetic data generator</label>
+            <input id="q-synth-model" type="text" value="gemini-2.5-flash (not solver-verified)">
+          </div>
         </div>
       </details>
     </section>
@@ -321,7 +409,7 @@ I can explain and modify the core without AI.</pre>
     </section>
 
     <div class="dev-callout">
-      <span>Need the decision tree, <code>schema-v1.2.json</code>, CI validator, LaTeX macro, generator, or framework mapping?</span>
+      <span>Need the decision tree, <code>schema-v1.2.json</code>, CI validator, JSON manifest generator, or framework mapping?</span>
       <a href="./spec.html">For Developers &amp; Full Spec &rarr;</a>
     </div>
   </main>
@@ -335,8 +423,21 @@ I can explain and modify the core without AI.</pre>
       <a href="./policy.json" target="_blank" rel="noopener noreferrer">policy.json</a>
       <a href="./tools/check_aip.py" target="_blank" rel="noopener noreferrer">check_aip.py</a>
     </div>
+    <details class="fa-guide">
+      <summary>Usage note (FA)</summary>
+      <div class="fa-guide-body" lang="fa">
+        <p><strong>چطور در کمتر از ۱۰ ثانیه از این استاندارد استفاده کنی؟</strong></p>
+        <ol>
+          <li><strong>انتخاب سطح:</strong> از بخش <code>Quick Copy</code> یکی از ۴ دکمه را بزن: <code>AIP-0</code> (هیچ AI استفاده نشده)، <code>AIP-1</code> (فقط ویرایش/ترجمه/ایده‌یابی)، <code>AIP-2</code> (هسته و اثبات مال خودت، AI فقط برای تست/قالب‌بندی/دیباگ)، یا <code>AIP-3</code> (بخش قابل‌توجهی از کد را عامل AI نوشته و تو بازبینی و تست کرده‌ای). اگر دیتاست مصنوعی تولید کرده‌ای، تیک <code>+S</code> را هم بزن.</li>
+          <li><strong>انتخاب قالب و کپی:</strong> بسته به محل تحویل، تب <code>Plain Text</code> (متن ساده)، <code>Markdown</code> (برای README گیت‌هاب)، <code>LaTeX</code> (برای تمرین/مقاله) یا <code>FA</code> (نسخه فارسی) را انتخاب کن و دکمه <code>Copy</code> را بزن.</li>
+          <li><strong>شخصی‌سازی اختیاری:</strong> اگر خواستی متن دقیق کار خودت، نام ابزار یا روش بررسی را عوض کنی، <code>Customize fields</code> را باز کن؛ خروجی همان لحظه آپدیت می‌شود.</li>
+          <li><strong>حالت سبک (Lite Mode):</strong> برای تمرین‌ها و پروژه‌های <code>AIP-0</code> و <code>AIP-1</code> همان یک کادر متنی کافی است و نیازی به ساخت فایل <code>ai-policy.json</code> یا CI نیست. فایل JSON و اسکریپت CI (در صفحه <code>For Developers</code>) فقط برای مخازن پژوهشی و نرم‌افزاری بزرگ است.</li>
+        </ol>
+        <p><strong>قانون طلایی:</strong> اگر سیلابس درس یا کنفرانس استفاده از AI را ممنوع کرده باشد، فقط <code>AIP-0</code> مجاز است و این صفحه جایگزین فرم رسمی دانشگاه یا ژورنال نمی‌شود.</p>
+      </div>
+    </details>
   </footer>
 
-  <script defer src="./policy.js?v=4"></script>
+  <script defer src="./policy.js?v=5"></script>
 </body>
 </html>
