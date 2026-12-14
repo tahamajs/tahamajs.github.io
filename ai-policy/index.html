@@ -614,6 +614,13 @@ jobs:
         try {
           const encoded = hash.slice('#verify='.length);
           const data = JSON.parse(decodeURIComponent(atob(encoded)));
+          const allowedTiers = new Set(['AIP-0', 'AIP-1', 'AIP-2', 'AIP-3', 'AIP-4']);
+          const tier = String(data?.tier || '');
+          if (!allowedTiers.has(tier)) {
+            verifyCard.hidden = true;
+            verifyCard.replaceChildren();
+            return;
+          }
           verifyCard.replaceChildren();
 
           const head = document.createElement('div');
