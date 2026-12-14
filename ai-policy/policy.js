@@ -9,9 +9,22 @@
     'AIP-4': { num: '4', color: 'orange' }
   };
   const VALID_TIERS = new Set(Object.keys(TIERS));
+  const ALLOWED_KEYS = new Set([
+    '$schema',
+    'project',
+    'policy_version',
+    'tier',
+    'human_authored_core',
+    'ai_assisted_periphery',
+    'tools',
+    'verification',
+    'oral_defense_ready',
+    'confidential_data_shared'
+  ]);
   const MAX_HASH_LEN = 4096;
   const MAX_FIELD_LEN = 500;
 
+  const projectEl = document.getElementById('gen-project');
   const levelEl = document.getElementById('gen-level');
   const toolsEl = document.getElementById('gen-tools');
   const coreEl = document.getElementById('gen-core');
@@ -81,7 +94,6 @@
     try {
       data = JSON.parse(utf8);
     } catch {
-      // Fallback for legacy URI-encoded Base64 payloads
       data = JSON.parse(decodeURIComponent(utf8));
     }
     if (typeof data !== 'object' || data === null || !VALID_TIERS.has(String(data.tier || ''))) {
@@ -170,7 +182,7 @@
 
     const note = document.createElement('p');
     note.className = 'verify-note';
-    note.textContent = 'Note: This declaration is URL-encoded for quick inspection. Cross-check against the repository ai-policy.json manifest and Git commit history.';
+    note.textContent = 'Note: This declaration is URL-encoded for quick inspection and is not cryptographically signed. Cross-check against the repository ai-policy.json manifest, test suite, and Git commit history.';
 
     verifyCard.appendChild(rows);
     verifyCard.appendChild(note);
@@ -209,6 +221,7 @@
   let currentVerifyUrl = '';
 
   function render() {
+    const project = projectEl ? projectEl.value.trim() : '';
     const code = levelEl.value;
     const t = TIERS[code];
     const isZero = code === 'AIP-0';
@@ -217,21 +230,24 @@
     scopeEl.disabled = isZero;
 
     const tools = isZero ? 'None' : (toolsEl.value.trim() || 'None');
-    const core = stripTrailingPeriod(coreEl.value.trim() || 'Problem formulation, mathematical proofs, and core algorithm design');
+    const core = stripTrailingPeriod(coreEl.value.trim() || 'Problem formulation, mathematical proofs, core algorithm design');
     const scope = isZero ? 'None' : stripTrailingPeriod(scopeEl.value.trim() || 'None');
     const selectedSlugs = verifyCheckboxes.filter(c => c.checked).map(c => c.value);
     const selectedLabels = verifyCheckboxes.filter(c => c.checked).map(c => c.getAttribute('data-label'));
     const oralReady = Boolean(oralEl.checked);
     oralWarnEl.style.display = oralReady ? 'none' : 'block';
 
-    const verifyUrl = buildVerifyUrl({
+    const payload = {
       tier: code,
       core,
       scope,
       tools,
       verify: selectedLabels.length ? selectedLabels : ['Human review'],
       oral: oralReady
-    });
+    };
+    if (project) payload.project = project;
+
+    const verifyUrl = buildVerifyUrl(payload);
     currentVerifyUrl = verifyUrl;
     verifyPreviewLink.href = verifyUrl;
     verifyPreviewLink.textContent = verifyUrl;
@@ -241,7 +257,7 @@
     outMd.textContent =
 `[![AI Policy: TM-AIP v1.1](https://img.shields.io/badge/AI_Policy-AIP--${t.num}-${t.color}?style=flat-square)](${verifyUrl})
 
-> **AI Transparency Declaration (\`${code}\` | [TM-AIP v1.1](https://tahamajlesi.me/ai-policy/))**
+> **AI Transparency Declaration (\`${code}\` | [TM-AIP v1.1](https://tahamajlesi.me/ai-policy/))**${project ? ` — *${project}*` : ''}
 > - **Human-Authored Core:** ${core}.
 > - **AI-Assisted Periphery:** ${isZero ? 'None (Human-Only).' : `${scope} (\`${tools}\`).`}
 > - **Verification & Defensibility:** ${verifySummary}; ${oralReady ? 'author is ready for oral defense of all components.' : 'pending oral defense check.'}`;
@@ -259,17 +275,20 @@ Human-Core: ${core}
 AI-Assisted: ${isZero ? 'none' : `${scope} (${tools})`}
 Human-Verified: ${selectedSlugs.join('+') || 'diff'}`;
 
-    outJson.textContent = JSON.stringify({
-      "$schema": "https://tahamajlesi.me/ai-policy/schema-v1.1.json",
-      "policy_version": "TM-AIP-1.1",
-      "tier": code,
-      "human_authored_core": splitList(core),
-      "ai_assisted_periphery": isZero ? [] : splitList(scope),
-      "tools": isZero ? [] : splitList(tools),
-      "verification": selectedSlugs.length ? selectedSlugs : ["line-by-line-diff"],
-      "oral_defense_ready": oralReady,
-      "confidential_data_shared": false
-    }, null, 2);
+    const manifest = {
+      "$schema": "https://tahamajlesi.me/ai-policy/schema-v1.1.json"
+    };
+    if (project) manifest.project = project;
+    manifest.policy_version = "TM-AIP-1.1";
+    manifest.tier = code;
+    manifest.human_authored_core = splitList(core);
+    manifest.ai_assisted_periphery = isZero ? [] : splitList(scope);
+    manifest.tools = isZero ? [] : splitList(tools);
+    manifest.verification = selectedSlugs.length ? selectedSlugs : ["line-by-line-diff"];
+    manifest.oral_defense_ready = oralReady;
+    manifest.confidential_data_shared = false;
+
+    outJson.textContent = JSON.stringify(manifest, null, 2);
   }
 
   function validateManifest() {
@@ -282,7 +301,14 @@ Human-Verified: ${selectedSlugs.join('+') || 'diff'}`;
     }
     try {
       const d = JSON.parse(raw);
+      if (typeof d !== 'object' || d === null || Array.isArray(d)) {
+        validatorResult.className = 'validator-result fail';
+        validatorResult.textContent = 'FAIL: Manifest must be a JSON object.';
+        return;
+      }
       const errors = [];
+      const unknownKeys = Object.keys(d).filter(k => !ALLOWED_KEYS.has(k));
+      if (unknownKeys.length > 0) errors.push(`unknown fields not in schema-v1.1: ${unknownKeys.join(', ')}`);
       if (d.policy_version !== 'TM-AIP-1.1') errors.push('policy_version must be "TM-AIP-1.1"');
       if (!VALID_TIERS.has(String(d.tier || ''))) errors.push('tier must be AIP-0 through AIP-4');
       if (d.oral_defense_ready !== true) errors.push('oral_defense_ready must be true');
@@ -293,12 +319,18 @@ Human-Verified: ${selectedSlugs.join('+') || 'diff'}`;
       if (!Array.isArray(d.verification) || d.verification.length === 0) {
         errors.push('verification must be a non-empty array');
       }
+      if (!Array.isArray(d.ai_assisted_periphery)) {
+        errors.push('ai_assisted_periphery must be an array');
+      }
+      if (!Array.isArray(d.tools)) {
+        errors.push('tools must be an array');
+      }
       if (d.tier === 'AIP-0' && ((d.tools && d.tools.length > 0) || (d.ai_assisted_periphery && d.ai_assisted_periphery.length > 0))) {
         errors.push('AIP-0 manifests must have empty tools and ai_assisted_periphery arrays');
       }
       if (errors.length === 0) {
         validatorResult.className = 'validator-result pass';
-        validatorResult.textContent = `PASS: Valid TM-AIP v1.1 manifest (${d.tier}).`;
+        validatorResult.textContent = `PASS: Valid TM-AIP v1.1 manifest (${d.tier}${d.project ? ` — ${d.project}` : ''}).`;
       } else {
         validatorResult.className = 'validator-result fail';
         validatorResult.textContent = `FAIL: ${errors.join(' · ')}`;
@@ -330,7 +362,7 @@ Human-Verified: ${selectedSlugs.join('+') || 'diff'}`;
     });
   }
 
-  [levelEl, toolsEl, coreEl, scopeEl, oralEl, ...verifyCheckboxes].forEach(el => {
+  [projectEl, levelEl, toolsEl, coreEl, scopeEl, oralEl, ...verifyCheckboxes].filter(Boolean).forEach(el => {
     el.addEventListener('input', render);
     el.addEventListener('change', render);
   });
@@ -342,6 +374,7 @@ Human-Verified: ${selectedSlugs.join('+') || 'diff'}`;
   bindCopy(document.getElementById('copy-json-btn'), () => outJson.textContent);
   bindCopy(document.getElementById('copy-preamble-btn'), () => document.getElementById('out-preamble').textContent);
   bindCopy(document.getElementById('copy-ci-btn'), () => document.getElementById('out-ci').textContent);
+  bindCopy(document.getElementById('copy-bib-btn'), () => document.getElementById('out-bib').textContent);
 
   const runValBtn = document.getElementById('run-validator-btn');
   const loadGenBtn = document.getElementById('load-generated-btn');

@@ -1,6 +1,6 @@
 {
   "standard": "TM-AIP",
-  "name": "Taha Majlesi AI Transparency & Accountability Policy",
+  "name": "Taha Majlesi AI Usage, Transparency & Accountability Policy",
   "version": "1.1",
   "effectiveDate": "2026-12-14",
   "author": {
@@ -19,33 +19,73 @@
     {
       "id": "course-precedence",
       "title": "Course & Venue Rule Precedence",
-      "description": "Institutional, course, and conference rules always supersede this personal policy. Declaring an AIP level documents compliance within permitted boundaries."
+      "description": "Institutional, course, exam, and venue rules always supersede this personal policy. Declaring an AIP tier documents transparency within permitted boundaries; it never authorizes AI use where prohibited.",
+      "invariant": "Venue ban implies mandatory AIP-0."
     },
     {
       "id": "no-authorship",
-      "title": "No AI Authorship",
-      "description": "Generative AI systems are tools and cannot hold authorship, legal accountability, or intellectual credit."
+      "title": "Zero AI Authorship",
+      "description": "Generative AI systems are tools and cannot hold authorship, legal accountability, or intellectual credit. Accountability for bugs, errors, or fabricated citations belongs 100% to human authors.",
+      "invariant": "No model listed in author bylines."
     },
     {
       "id": "human-accountability",
-      "title": "100% Human Verification",
-      "description": "Mathematical derivations, algorithms, code diffs, and citations must be understood, tested, and verified by the human author before submission."
+      "title": "Independent Human Verification",
+      "description": "Mathematical derivations, algorithms, code diffs, benchmark numbers, and citations must be independently executed, re-derived, or primary-source verified before submission.",
+      "invariant": "Zero unverified or hallucinated claims."
     },
     {
       "id": "informed-use",
       "title": "Informed Use & Oral Defensibility",
-      "description": "Understanding is mandatory, not optional. No AI-assisted text, proof, or code may enter a final submission unless the author can independently explain its logic, state its assumptions, modify it without AI assistance, and defend it in an oral check (viva). Any component the author cannot explain is removed or rewritten from scratch."
+      "description": "Comprehension is mandatory. No AI-assisted text, proof, or code may enter a final submission unless the author can independently explain its logic, state its assumptions, modify it without AI assistance, and defend it in an oral check (viva). Any unexplainable component is removed or rewritten from scratch.",
+      "invariant": "oral_defense_ready === true"
     },
     {
       "id": "confidentiality",
-      "title": "Confidentiality Hygiene",
-      "description": "Private credentials, restricted datasets, prohibited exam prompts, and confidential peer-review manuscripts are never submitted to external AI services."
+      "title": "Confidentiality & Data Hygiene",
+      "description": "Private credentials, API keys, restricted datasets, embargoed exam prompts, student records, and confidential peer-review manuscripts are never submitted to external AI APIs.",
+      "invariant": "confidential_data_shared === false"
     }
+  ],
+  "verificationProtocols": {
+    "codeAndSystems": [
+      "Line-by-line diff audit before commit; strip unused abstractions and silent fallbacks.",
+      "Deterministic local execution via pytest and numerical tolerance/finiteness checks on kernels.",
+      "Security hygiene: no unsafe DOM sinks (raw innerHTML) and no hardcoded credentials."
+    ],
+    "mathematicsAndProofs": [
+      "Independent hand re-derivation of every algebraic step, bound, and convergence argument.",
+      "Dimensional analysis, limiting cases, counterexamples, and finite-difference residual checks.",
+      "Explicit audit and statement of regularity, convexity, or independence assumptions."
+    ],
+    "literatureAndCitations": [
+      "Every cited paper, arXiv ID, DOI, and benchmark figure opened and verified at the primary source.",
+      "Quotation marks reserved strictly for verified verbatim substrings.",
+      "Explicit attribution of original theorems, datasets, and baselines."
+    ],
+    "empiricalBenchmarks": [
+      "Exact GPU hardware, precision, sequence/batch config, and runtime budget logged verbatim.",
+      "Degraded or negative runs tagged explicitly (Status-Degraded / Status-Negative_Result).",
+      "Reproducible evaluation commands and raw JSON/CSV logs attached whenever feasible."
+    ]
+  },
+  "oralDefenseProtocol": [
+    "Design Motivation: justify architectural, algorithmic, or proof choices without consulting AI chat logs.",
+    "Hand Walkthrough: trace functions, kernels, or proof steps on concrete inputs and edge cases.",
+    "Live Modification: adapt constraints, hyperparameters, or requirements on the spot without AI.",
+    "Audit Trail: identify AI-assisted periphery, caught errors/hallucinations, and verification methods."
   ],
   "validationAndBoundaries": {
     "disclosureNotPermission": "Declaring an AIP tier documents transparency; it never overrides a course or venue ban on AI.",
-    "whatMustBeDisclosed": "Generative models and coding assistants (e.g., ChatGPT, Claude, Gemini, Copilot, agentic tools). Standard linters, formatters, type-checkers, and basic spell-checkers do not require disclosure.",
+    "whatMustBeDisclosed": "Generative models, chat/code assistants (ChatGPT, Claude, Gemini, Copilot), and autonomous coding agents.",
+    "exemptTools": [
+      "Compilers and interpreters",
+      "Static linters (ruff, eslint) and formatters (black, clang-format)",
+      "Type-checkers (mypy) and deterministic IDE refactoring",
+      "Dictionary spell-checkers, BibTeX/Zotero, SymPy, and exact solvers (Z3, OR-Tools)"
+    ],
     "conservativeDefault": "When a task sits between two tiers, always declare the higher tier. Over-declaring is safe; under-declaring is an integrity violation.",
+    "retroactiveBackfill": "Applies to all repositories, model cards, and coursework published on or after 2026-12-14; earlier legacy artifacts are progressively audited and backfilled.",
     "complianceSignals": [
       {
         "name": "Scope Split",
@@ -53,11 +93,11 @@
       },
       {
         "name": "Artifact Trail",
-        "description": "Reproducible code/tests, independent derivations, and natural Git commit history."
+        "description": "Reproducible code/tests, machine-readable ai-policy.json, and natural Git commit history."
       },
       {
         "name": "Oral Spot-Check",
-        "description": "The definitive test of informed use is the author's ability to explain and modify any submitted part on the spot."
+        "description": "The definitive test of informed use is the author's ability to explain and modify any submitted part without AI."
       }
     ]
   },
@@ -65,10 +105,10 @@
     {
       "code": "AIP-0",
       "anchor": "aip-0",
-      "title": "Human-Only (Zero AI)",
+      "title": "Human-Only (Zero Generative AI)",
       "aiasMapping": "AIAS Level 1 — No AI",
       "color": "#10b981",
-      "summary": "No generative AI tools were used at any stage of ideation, derivation, coding, debugging, or writing.",
+      "summary": "Strictly zero generative AI involvement at any stage of ideation, derivation, coding, debugging, or writing. Only deterministic non-generative tools are used.",
       "delegation": {
         "ideation": "Human only",
         "code": "Human only",
@@ -76,23 +116,48 @@
         "writingLatex": "Human only",
         "dataVisuals": "Human only"
       },
+      "permitted": [
+        "Textbooks, lecture notes, official documentation, and peer-reviewed papers",
+        "Deterministic tools: compilers, linters, formatters, type-checkers, LaTeX compilers"
+      ],
+      "prohibited": [
+        "Any LLM chat, inline AI autocomplete, or AI paraphrasing tool",
+        "Non-empty tools or ai_assisted_periphery in ai-policy.json"
+      ],
+      "examples": [
+        "No-AI university exams, problem sets, and hand-written theorem proofs",
+        "OS kernel labs (xv6) or Verilog RTL designs authored without AI"
+      ],
       "verification": "100% authored, executed, and verified directly by the human author.",
       "badgeUrl": "https://img.shields.io/badge/AI_Policy-AIP--0-10b981?style=flat-square"
     },
     {
       "code": "AIP-1",
       "anchor": "aip-1",
-      "title": "Planning & Editorial Polish",
+      "title": "Planning, Exploration & Editorial Polish",
       "aiasMapping": "AIAS Level 2 — AI Planning (+ Copy-Editing)",
       "color": "#60a5fa",
-      "summary": "AI was used strictly for literature exploration, concept clarification, grammar/clarity polish, or LaTeX formatting. All core arguments, proofs, and code were written independently.",
+      "summary": "Generative AI restricted to non-substantive support: brainstorming, concept Q&A, grammar/clarity copy-editing of human drafts, or mechanical LaTeX syntax formatting. All code, proofs, and arguments are human-authored.",
       "delegation": {
-        "ideation": "AI-assisted brainstorming & search",
+        "ideation": "Brainstorming & concept Q&A",
         "code": "Human only",
         "mathProofs": "Human only",
-        "writingLatex": "Grammar, phrasing & LaTeX formatting",
+        "writingLatex": "Grammar, clarity & LaTeX syntax",
         "dataVisuals": "Human only"
       },
+      "permitted": [
+        "Copy-editing human-written prose for clarity and grammar",
+        "Converting handwritten tables or equations into LaTeX markup",
+        "Conceptual Q&A and candidate reference discovery (verified at primary source)"
+      ],
+      "prohibited": [
+        "Generating or autocompleting submitted source code or unit tests",
+        "Delegating mathematical proof steps or novel technical claims to AI"
+      ],
+      "examples": [
+        "Technical essays written by hand with AI used solely for copy-editing",
+        "Hand-solved math assignments formatted in LaTeX with AI syntax help"
+      ],
       "verification": "All technical claims, citations, equations, and code manually authored and checked.",
       "badgeUrl": "https://img.shields.io/badge/AI_Policy-AIP--1-60a5fa?style=flat-square"
     },
@@ -102,14 +167,27 @@
       "title": "Co-Pilot & Verification",
       "aiasMapping": "AIAS Level 3 — AI Collaboration",
       "color": "#93c5fd",
-      "summary": "AI assisted with boilerplate code, debugging, unit-test scaffolding (e.g., pytest), numerical verification scripts, or step-by-step sanity checks. Problem formulation, proofs, and core algorithm design belong to the author.",
+      "summary": "Human author owns 100% of problem formulation, proofs, and core algorithm design; AI assists on the periphery with boilerplate code, debugging, unit-test scaffolding, numerical sanity checks, and LaTeX typesetting.",
       "delegation": {
-        "ideation": "Collaborative literature & edge-case exploration",
-        "code": "Boilerplate, debugging & test scaffolding",
-        "mathProofs": "Step verification & numerical residual checks",
-        "writingLatex": "Draft structuring & LaTeX typesetting",
-        "dataVisuals": "Plotting script assistance; real measured outputs"
+        "ideation": "Edge-case & literature review",
+        "code": "Boilerplate, debug & pytest checks",
+        "mathProofs": "Step checks & numerical residuals",
+        "writingLatex": "Structuring & LaTeX typesetting",
+        "dataVisuals": "Plotting scripts; real measured data"
       },
+      "permitted": [
+        "Boilerplate CLI, serialization, logging, and matplotlib plotting code",
+        "Unit-test scaffolding (pytest) and numerical residual verification scripts",
+        "Debugging stack traces and tensor shape mismatches"
+      ],
+      "prohibited": [
+        "Autonomous multi-file agent generation of core algorithmic modules",
+        "Accepting unreviewed diffs or fabricating benchmark numbers"
+      ],
+      "examples": [
+        "Implementing a task-arithmetic or GRPO pipeline yourself with AI-assisted pytest scaffolding and plots",
+        "Deriving gradients by hand and using AI to write finite-difference numerical checkers"
+      ],
       "verification": "Line-by-line human comprehension, local test execution, and oral defensibility.",
       "badgeUrl": "https://img.shields.io/badge/AI_Policy-AIP--2-blue?style=flat-square"
     },
@@ -119,14 +197,26 @@
       "title": "Agentic Co-Engineering",
       "aiasMapping": "AIAS Level 4 — Full AI (Human-Directed)",
       "color": "#c4b5fd",
-      "summary": "Substantial modules, refactors, documentation, or test suites were co-authored using AI coding agents under human architectural direction, code review, and benchmark validation.",
+      "summary": "Substantial multi-file modules, adapters, refactors, benchmark harnesses, or docs co-authored with AI coding agents under strict human architecture, diff review, CI/test gates, and oral defensibility.",
       "delegation": {
-        "ideation": "System architecture comparison & trade-off analysis",
-        "code": "Multi-file module generation & refactoring under review",
-        "mathProofs": "Formulation & numerical verification scripts",
-        "writingLatex": "Technical docs, READMEs & report drafting",
+        "ideation": "Architecture & trade-off analysis",
+        "code": "Agent-drafted, human-reviewed & tested",
+        "mathProofs": "Formulation & verification scripts",
+        "writingLatex": "Docs, READMEs & structured reports",
         "dataVisuals": "Automated benchmark charts & dashboards"
       },
+      "permitted": [
+        "Human-directed agentic workflows for adapters, CLI tooling, CI pipelines, and large refactors",
+        "Squash-merging human-audited agent iterations into clean commits"
+      ],
+      "prohibited": [
+        "Merging unreviewed diffs or shipping unexecuted code as verified",
+        "Using AIP-3 on university coursework without explicit instructor permission"
+      ],
+      "examples": [
+        "Multi-module open-source library (e.g., NeuralOps) with human architecture and agent-assisted adapters/CLI/tests",
+        "Static-site pre-rendering and automated CI validation workflows"
+      ],
       "verification": "Strict human architectural ownership, diff review, automated pytest gates, and oral defensibility.",
       "badgeUrl": "https://img.shields.io/badge/AI_Policy-AIP--3-purple?style=flat-square"
     },
@@ -136,15 +226,27 @@
       "title": "Synthetic / AI-Artifact",
       "aiasMapping": "AIAS Level 5 — AI Exploration",
       "color": "#f59e0b",
-      "summary": "Primary artifacts (e.g., synthetic datasets, LLM-generated evaluations, or model outputs) were produced by AI models as the object of study or data pipeline, with full provenance labeling.",
+      "summary": "Primary research artifacts (synthetic datasets, LLM-annotated corpora, or probing reports) produced or enriched by AI models as the object of study, with mandatory generator provenance and limitation labeling.",
       "delegation": {
-        "ideation": "Experimental design by human; generative exploration",
-        "code": "Generation & filtering pipelines",
-        "mathProofs": "Empirical/statistical evaluation by human",
-        "writingLatex": "Explicit provenance & model-card documentation",
-        "dataVisuals": "Explicitly labeled synthetic artifacts"
+        "ideation": "Experimental design & probing",
+        "code": "Synthesis & evaluation pipelines",
+        "mathProofs": "Statistical / empirical audit",
+        "writingLatex": "Explicit provenance & limitations",
+        "dataVisuals": "Explicitly tagged synthetic artifacts"
       },
-      "verification": "Model IDs, generation parameters, filtering criteria, and limitations explicitly documented.",
+      "permitted": [
+        "Publishing synthetic datasets with exact generator model IDs and prompting summaries",
+        "Clearly distinguishing exact-solver-verified outputs (Z3/OR-Tools) from unverified LLM text"
+      ],
+      "prohibited": [
+        "Presenting synthetic outputs as human-annotated ground truth or clinical/empirical claims",
+        "Omitting hallucination risks or circular model-on-self evaluation"
+      ],
+      "examples": [
+        "Gemini-enriched financial news datasets",
+        "Synthetic NP-hard reasoning traces and exploratory probing corpora (consciousness-datasets)"
+      ],
+      "verification": "Model IDs, generation parameters, solver verification status, and limitations explicitly documented.",
       "badgeUrl": "https://img.shields.io/badge/AI_Policy-AIP--4-orange?style=flat-square"
     }
   ]
