@@ -114,13 +114,13 @@ function RepoCard({ r }) {
             tabIndex={0}
             className="bento-pill"
             style={{
-              color: POLICY_COLORS[r.aiPolicy] || '#10b981',
-              borderColor: `${POLICY_COLORS[r.aiPolicy] || '#10b981'}66`,
+              color: '#71717a',
+              borderColor: 'rgba(255,255,255,0.08)',
               position: 'relative',
               zIndex: 2,
               cursor: 'pointer',
             }}
-            title={`View ${r.aiPolicy} disclosure standard`}
+            title={`View ${r.aiPolicy} disclosure`}
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -134,7 +134,7 @@ function RepoCard({ r }) {
               }
             }}
           >
-            <i className="fas fa-shield-alt" /> {r.aiPolicy}
+            {r.aiPolicy}
           </span>
         )}
       </div>
@@ -161,14 +161,9 @@ export default function ProjectsSection({
         tag={previewOnly ? 'Selected Systems & Research' : 'Repository Index'}
         title={previewOnly ? 'Selected Systems &amp; Research Projects' : 'Public Repositories &amp; Model Artifacts'}
         sub={
-          <>
-            {previewOnly
-              ? 'Core open-source systems with verifiable code, weights, and evaluation artifacts.'
-              : `Index of ${counts.all || 45} curated repositories (46 public repos on GitHub) and public Hugging Face releases under @Hooshaai and @tahamajs.`}{' '}
-            <a href="ai-policy/" style={{ color: '#f4f4f5', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
-              TM-AIP v1.1
-            </a>
-          </>
+          previewOnly
+            ? 'Core open-source systems with verifiable code, weights, and evaluation artifacts.'
+            : `Index of ${counts.all || 45} curated repositories (46 public repos on GitHub) and public Hugging Face releases under @Hooshaai and @tahamajs.`
         }
       />
 
@@ -190,10 +185,10 @@ export default function ProjectsSection({
                   <a
                     href={p.verifyUrl || `ai-policy/#${p.aiPolicy.toLowerCase()}`}
                     className="bento-pill"
-                    style={{ color: POLICY_COLORS[p.aiPolicy], borderColor: `${POLICY_COLORS[p.aiPolicy]}66` }}
-                    title={`Open verified TM-AIP v1.1 declaration for ${p.name}`}
+                    style={{ color: '#71717a', borderColor: 'rgba(255,255,255,0.08)' }}
+                    title={`Verified disclosure (${p.aiPolicy})`}
                   >
-                    <i className="fas fa-shield-alt" /> {p.aiPolicy}
+                    {p.aiPolicy}
                   </a>
                 </div>
               </div>

@@ -48,10 +48,6 @@ export default function Navigation({
               {v.label}
             </a>
           ))}
-
-          <a href="ai-policy/" onClick={() => setMobileNav(false)} title="AI Usage & Transparency Policy (TM-AIP v1.1)">
-            AI Policy
-          </a>
         </div>
 
         <div className="nav-tools">

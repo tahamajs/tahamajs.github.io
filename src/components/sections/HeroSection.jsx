@@ -30,13 +30,10 @@ export default function HeroSection({ onHire, onOpenProjects }) {
 
           <div className="hero-actions">
             <button className="btn-primary" onClick={onOpenProjects}>
-              <i className="fas fa-cubes" /> Selected Projects
+              <i className="fas fa-cubes" /> Projects
             </button>
             <a href="assets/resume.pdf" target="_blank" rel="noreferrer" className="btn-secondary">
               <i className="fas fa-file-pdf" /> CV (PDF)
-            </a>
-            <a href="ai-policy/" className="btn-secondary">
-              <i className="fas fa-shield-alt" /> AI Policy (TM-AIP v1.1)
             </a>
             <button className="btn-secondary" onClick={onHire}>
               <i className="fas fa-envelope" /> Contact

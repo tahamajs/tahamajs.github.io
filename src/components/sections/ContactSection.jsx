@@ -3,11 +3,11 @@ import { useState } from 'react';
 import SectionHead from '../ui/SectionHead.jsx';
 
 const CONTACTS = [
-  { icon: 'fab fa-github',         href: 'https://github.com/tahamajs',         label: 'GitHub',       val: '@tahamajs (46 Repos)', color: '#fff' },
+  { icon: 'fab fa-github',         href: 'https://github.com/tahamajs',         label: 'GitHub',       val: '@tahamajs',             color: '#fff' },
   { icon: 'fas fa-robot',          href: 'https://huggingface.co/Hooshaai',     label: 'HuggingFace',  val: '@Hooshaai & @tahamajs', color: '#ffd21e' },
-  { icon: 'fas fa-newspaper',      href: 'https://hooshaai.substack.com',       label: 'Substack',     val: '20 Technical Essays',   color: '#ff6719' },
+  { icon: 'fas fa-newspaper',      href: 'https://hooshaai.substack.com',       label: 'Substack',     val: 'hooshaai.substack.com', color: '#ff6719' },
   { icon: 'fab fa-linkedin-in',    href: 'https://linkedin.com/in/tahamajlesi', label: 'LinkedIn',     val: '@tahamajlesi',          color: '#0a66c2' },
-  { icon: 'fas fa-shield-alt',     href: 'ai-policy/',                          label: 'AI Policy',    val: 'TM-AIP v1.1',           color: '#93c5fd' },
+  { icon: 'fab fa-telegram-plane', href: 'https://t.me/tahamajlesii',           label: 'Telegram',     val: '@tahamajlesii',         color: '#229ed9' },
   { icon: 'fas fa-envelope',       href: 'mailto:tahamajlesi@ut.ac.ir',         label: 'Email',        val: 'tahamajlesi@ut.ac.ir',  color: '#10b981' },
 ];
 

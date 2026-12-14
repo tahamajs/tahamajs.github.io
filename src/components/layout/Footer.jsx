@@ -8,11 +8,11 @@ export default function Footer() {
           <p className="site-footer-copy">
             &copy; {new Date().getFullYear()} Mohammad Taha Majlesi
           </p>
-          <p style={{ color: 'var(--muted)', fontSize: '.78rem', marginTop: '.25rem' }}>
-            All repositories and technical reports on this site follow the{' '}
-            <a href="ai-policy/" style={{ color: '#e4e4e7', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
-              TM-AIP v1.1 AI Usage &amp; Defensibility Policy
-            </a>.
+          <p style={{ color: '#71717a', fontSize: '.74rem', marginTop: '.2rem' }}>
+            AI usage disclosure standard:{' '}
+            <a href="ai-policy/" style={{ color: 'var(--muted)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+              TM-AIP v1.1
+            </a>
           </p>
         </div>
         <div className="site-footer-links">
@@ -30,9 +30,6 @@ export default function Footer() {
           </a>
           <a href="assets/resume.pdf" target="_blank" rel="noreferrer">
             <i className="fas fa-file-pdf" /> CV
-          </a>
-          <a href="ai-policy/" style={{ color: 'var(--text)', fontWeight: 500 }}>
-            <i className="fas fa-shield-alt" /> TM-AIP v1.1
           </a>
         </div>
       </div>
