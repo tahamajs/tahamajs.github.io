@@ -14,7 +14,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css?v=138">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
 
@@ -33,7 +33,6 @@
       margin-bottom: .75rem; letter-spacing: -0.025em;
     }
     .policy-sub { color: var(--muted); max-width: 780px; font-size: .96rem; line-height: 1.7; }
-    .policy-fa { font-family: 'Vazirmatn', 'Inter', sans-serif; direction: rtl; text-align: right; }
 
     .policy-sec-head { margin-bottom: 1.25rem; }
     .policy-sec-head h2 {
@@ -92,8 +91,7 @@
       font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--muted);
       border: 1px solid var(--border); padding: .2rem .55rem; border-radius: 5px;
     }
-    .tier-summary { color: rgba(244,244,245,0.85); font-size: .9rem; margin-bottom: .5rem; }
-    .tier-summary-fa { color: var(--muted); font-size: .84rem; margin-bottom: 1rem; }
+    .tier-summary { color: rgba(244,244,245,0.85); font-size: .9rem; margin-bottom: 1rem; }
 
     .matrix-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -201,9 +199,6 @@
         Every assignment, report, or repository referencing an <code>AIP-*</code> tier separates the
         <strong>human-authored core</strong> from any <strong>AI-assisted periphery</strong> and commits to full oral defensibility.
       </p>
-      <p class="policy-sub policy-fa" style="margin-top:.75rem;">
-        استاندارد شفافیت و مسئولیت‌پذیری استفاده از هوش مصنوعی (نسخه ۱.۱) برای تمرین‌های دانشگاهی، پژوهش‌ها و مخازن متن‌باز؛ با تفکیک دقیق بخش‌های کاملاً انسانی، مرزهای شفاف استفاده و آمادگی کامل برای دفاع شفاهی.
-      </p>
 
       <div class="jump-bar">
         <a class="jump-chip" href="#aip-0">#aip-0 Human-Only</a>
@@ -259,7 +254,6 @@
             <span class="tier-aias">AIAS Level 1 — No AI</span>
           </div>
           <p class="tier-summary">No generative AI tools were used at any stage of ideation, mathematical derivation, programming, debugging, or writing.</p>
-          <p class="tier-summary-fa policy-fa">هیچ ابزار هوش مصنوعی زایا در مراحل ایده‌پردازی، اثبات ریاضی، کدنویسی، دیباگ یا نگارش استفاده نشده است.</p>
           <div class="matrix-grid">
             <div class="matrix-cell"><div class="matrix-label">Ideation</div><div class="matrix-val">Human only</div></div>
             <div class="matrix-cell"><div class="matrix-label">Code &amp; Tests</div><div class="matrix-val">Human only</div></div>
@@ -281,7 +275,6 @@
             <span class="tier-aias">AIAS Level 2 — AI Planning (+ Copy-Editing)</span>
           </div>
           <p class="tier-summary">AI was used strictly for pre-task brainstorming, literature summarization, grammar/clarity polish, or LaTeX syntax formatting. All core reasoning, proofs, and code were authored independently.</p>
-          <p class="tier-summary-fa policy-fa">استفاده محدود به شفاف‌سازی مفاهیم، خلاصه‌سازی منابع، ویراستاری نگارشی یا قالب‌بندی LaTeX؛ تمام استدلال‌ها، اثبات‌ها و کدها مستقل و انسانی است.</p>
           <div class="matrix-grid">
             <div class="matrix-cell"><div class="matrix-label">Ideation</div><div class="matrix-val">Brainstorming &amp; source lookup</div></div>
             <div class="matrix-cell"><div class="matrix-label">Code &amp; Tests</div><div class="matrix-val">Human only</div></div>
@@ -302,8 +295,7 @@
             </div>
             <span class="tier-aias">AIAS Level 3 — AI Collaboration</span>
           </div>
-          <p class="tier-summary">AI assisted with boilerplate code, debugging, unit-test scaffolding (e.g., <code>pytest</code>), numerical verification checks, or XePersian/LaTeX typesetting. Problem formulation, algorithmic design, proofs, and oral defense remain fully owned by the author.</p>
-          <p class="tier-summary-fa policy-fa">همکاری AI در کدهای پایه، دیباگ، نوشتن تست‌های واحد و اسکریپت‌های راستی‌آزمایی عددی یا تایپ‌ست LaTeX؛ صورت‌بندی مسئله، اثبات‌ها و طراحی الگوریتم اصلی با نویسنده است.</p>
+          <p class="tier-summary">AI assisted with boilerplate code, debugging, unit-test scaffolding (e.g., <code>pytest</code>), numerical verification checks, or LaTeX typesetting. Problem formulation, algorithmic design, proofs, and oral defense remain fully owned by the author.</p>
           <div class="matrix-grid">
             <div class="matrix-cell"><div class="matrix-label">Ideation</div><div class="matrix-val">Edge-case &amp; literature review</div></div>
             <div class="matrix-cell"><div class="matrix-label">Code &amp; Tests</div><div class="matrix-val">Boilerplate, debug &amp; pytest checks</div></div>
@@ -325,7 +317,6 @@
             <span class="tier-aias">AIAS Level 4 — Full AI (Human-Directed)</span>
           </div>
           <p class="tier-summary">Substantial code modules, refactoring, benchmarks, or documentation were co-authored with AI coding agents under strict human architecture, diff inspection, automated test validation, and oral defensibility.</p>
-          <p class="tier-summary-fa policy-fa">توسعه ماژول‌ها، ریفکتور، بنچمارک و مستندات با همکاری AI Agent تحت معماری، بازبینی خط‌به‌خط و اجرای تست‌های خودکار توسط نویسنده.</p>
           <div class="matrix-grid">
             <div class="matrix-cell"><div class="matrix-label">Ideation</div><div class="matrix-val">Architecture &amp; trade-off analysis</div></div>
             <div class="matrix-cell"><div class="matrix-label">Code &amp; Tests</div><div class="matrix-val">Agent-drafted, human-reviewed &amp; tested</div></div>
@@ -347,7 +338,6 @@
             <span class="tier-aias">AIAS Level 5 — AI Exploration</span>
           </div>
           <p class="tier-summary">Primary artifacts (e.g., synthetic datasets, benchmark outputs, or generative evaluations) were produced by AI models as the subject of experimentation, with explicit model and provenance labeling.</p>
-          <p class="tier-summary-fa policy-fa">خروجی اصلی (مانند دیتاست مصنوعی یا ارزیابی مدل) توسط مدل‌های AI تولید شده و با شفافیت کامل نام مدل، روش و محدودیت‌ها برچسب‌گذاری شده است.</p>
           <div class="matrix-grid">
             <div class="matrix-cell"><div class="matrix-label">Ideation</div><div class="matrix-val">Experimental design &amp; probing</div></div>
             <div class="matrix-cell"><div class="matrix-label">Code &amp; Tests</div><div class="matrix-val">Synthesis &amp; evaluation pipelines</div></div>
@@ -400,7 +390,7 @@
     <section id="generator" class="generator-box">
       <div class="policy-sec-head" style="margin-bottom:.5rem;">
         <h2>Executable Disclosure &amp; Verification Generator</h2>
-        <p>Generates verifiable declarations (<code>#verify=...</code> URL), README Markdown, XePersian <code>\aidisclosure</code> calls, Git commit trailers, and <code>ai-policy.json</code> manifests.</p>
+        <p>Generates verifiable declarations (<code>#verify=...</code> URL), README Markdown, LaTeX <code>\aidisclosure</code> macros, Git commit trailers, and <code>ai-policy.json</code> manifests.</p>
       </div>
 
       <div class="gen-controls">
@@ -424,7 +414,7 @@
         </div>
         <div class="gen-field" style="grid-column: 1 / -1;">
           <label for="gen-scope">3. AI-Assisted Periphery</label>
-          <input id="gen-scope" type="text" value="Boilerplate CLI, unit test scaffolding, and XeLaTeX formatting">
+          <input id="gen-scope" type="text" value="Boilerplate CLI, unit test scaffolding, and LaTeX formatting">
         </div>
       </div>
 
@@ -467,7 +457,7 @@
 
         <div class="gen-code-block">
           <div class="gen-code-head">
-            <span>Output 2 — XePersian / LaTeX Homework Macro (\aidisclosure)</span>
+            <span>Output 2 — LaTeX Document Macro (\aidisclosure)</span>
             <button class="copy-mini-btn" id="copy-tex-btn"><i class="fas fa-copy"></i> Copy</button>
           </div>
           <pre class="gen-code-pre" id="out-tex"></pre>
@@ -499,17 +489,17 @@
       <div class="gen-outputs">
         <div class="gen-code-block">
           <div class="gen-code-head">
-            <span>XePersian / LaTeX Macro (aip.tex / preamble)</span>
+            <span>LaTeX Macro (aip.tex / preamble)</span>
             <button class="copy-mini-btn" id="copy-preamble-btn"><i class="fas fa-copy"></i> Copy</button>
           </div>
           <pre class="gen-code-pre" id="out-preamble">\newcommand{\aidisclosure}[5]{%
   \begin{mdframed}[backgroundcolor=gray!6,linewidth=0.5pt,roundcorner=3pt]
   \footnotesize
-  \textbf{اعلام شفافیت استفاده از هوش مصنوعی (\lr{AIP-#1})} \mbox{\lr{---}} مطابق با
-  \href{https://tahamajlesi.me/ai-policy/\#aip-#1}{\lr{TM-AIP v1.1}}\\
-  \textbf{بخش‌های کاملاً انسانی:} #2\\
-  \textbf{بخش‌های دارای کمک \lr{AI}:} #3 \quad (\textbf{ابزارها:} #4)\\
-  \textbf{تأیید و آمادگی دفاع:} #5؛ نویسنده بر تمام جزئیات مسلط و آمادهٔ توضیح شفاهی است.
+  \textbf{AI Usage Transparency (AIP-#1)} --- per
+  \href{https://tahamajlesi.me/ai-policy/\#aip-#1}{TM-AIP v1.1}\\
+  \textbf{Human-Authored Core:} #2\\
+  \textbf{AI-Assisted Periphery:} #3 \quad (\textbf{Tools:} #4)\\
+  \textbf{Verification \& Defensibility:} #5; author attests full mastery and readiness for oral defense.
   \end{mdframed}%
 }</pre>
         </div>
