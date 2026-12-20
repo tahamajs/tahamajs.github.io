@@ -589,6 +589,12 @@
   ],
   "articles": [
     {
+      "title": "Why Testo-3B Matters Far More Than Your Average 3B Model: Gated DeltaNet, Pure Synthetic Data, and the Agentic Prefix-Caching Paradox",
+      "link": "https://hooshaai.substack.com/p/why-testo-3b-matters-far-more-than",
+      "date": "2026-12-19",
+      "desc": "Dissecting Pleias&#8217;s early 3B hybrid checkpoint, its connection to Ali Hatamizadeh&#8217;s linear-attention research at NVIDIA, and five serving realities every engineer should know before dep..."
+    },
+    {
       "title": "Downloading a GGUF Is Easy. Understanding Local AI Means Knowing These 10 Things.",
       "link": "https://hooshaai.substack.com/p/downloading-a-gguf-is-easy-understanding",
       "date": "2026-11-23",
@@ -701,12 +707,6 @@
       "link": "https://hooshaai.substack.com/p/the-rise-of-linear-attention-in-bidirectional",
       "date": "2026-08-10",
       "desc": "How LinRec and LION Are Rewriting the Rules for Sequences That Refuse to Stay Short"
-    },
-    {
-      "title": "Re-Engineering the Attention Engine",
-      "link": "https://hooshaai.substack.com/p/re-engineering-the-attention-engine",
-      "date": "2026-08-10",
-      "desc": "Mathematical Frontiers in Sub-Quadratic Transformers"
     }
   ],
   "hf": [
