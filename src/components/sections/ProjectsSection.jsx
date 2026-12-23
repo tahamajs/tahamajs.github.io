@@ -200,14 +200,7 @@ function RepoCard({ r }) {
           <span
             role="link"
             tabIndex={0}
-            className="bento-pill"
-            style={{
-              color: '#71717a',
-              borderColor: 'rgba(255,255,255,0.08)',
-              position: 'relative',
-              zIndex: 2,
-              cursor: 'pointer',
-            }}
+            className="bento-pill bento-policy-pill"
             title={`View ${r.aiPolicy} disclosure`}
             onClick={(e) => {
               e.preventDefault();
@@ -243,14 +236,7 @@ function HfCard({ h }) {
   };
   return (
     <a href={h.url} target="_blank" rel="noreferrer" className="hf-card">
-      <div
-        className="hf-type"
-        style={{
-          color: isModel ? '#93c5fd' : '#d89bb0',
-          background: isModel ? 'rgba(147,197,253,0.08)' : 'rgba(216,155,176,0.08)',
-          borderColor: isModel ? 'rgba(147,197,253,0.22)' : 'rgba(216,155,176,0.22)',
-        }}
-      >
+      <div className={`hf-type ${isModel ? 'model' : 'dataset'}`}>
         <i className={isModel ? 'fas fa-cube' : 'fas fa-database'} /> {isModel ? 'MODEL' : 'DATASET'}
       </div>
       <div className="hf-id">{h.id}</div>
@@ -321,9 +307,9 @@ export default function ProjectsSection({
 
       {previewOnly ? (
         <>
-          <div className="bento" style={{ marginTop: '2rem', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
-            {FEATURED_SYSTEMS.map((p) => (
-              <div key={p.name} className="bento-card" style={{ cursor: 'default' }}>
+          <div className="bento bento-featured">
+            {FEATURED_SYSTEMS.map((p, idx) => (
+              <div key={p.name} className={`bento-card${idx === 0 ? ' bento-lead' : ''}`} style={{ cursor: 'default' }}>
                 <div className="bento-tag-row">
                   <div className="bento-tag">{p.tag}</div>
                   {p.status && (
@@ -332,8 +318,18 @@ export default function ProjectsSection({
                 </div>
                 <h3 className="bento-title">{p.name}</h3>
                 <p className="bento-desc">{p.desc}</p>
-                <div className="bento-footer" style={{ gap: '.45rem' }}>
-                  <span className="bento-pill" style={{ color: 'var(--text)', borderColor: 'var(--border)' }}>{p.lang}</span>
+                <div className="bento-meta-row">
+                  <span className="bento-meta-lang">{p.lang}</span>
+                  <span className="bento-meta-dot" aria-hidden="true">&middot;</span>
+                  <a
+                    href={p.verifyUrl || `ai-policy/#${p.aiPolicy.toLowerCase()}`}
+                    className="bento-meta-policy"
+                    title={`Verified disclosure (${p.aiPolicy})`}
+                  >
+                    {p.aiPolicy}
+                  </a>
+                </div>
+                <div className="bento-actions">
                   {p.links.map(l => (
                     <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="pub-btn">
                       <i className={l.icon} /> {l.label}
@@ -342,21 +338,12 @@ export default function ProjectsSection({
                   {p.caseStudy && (
                     <button
                       type="button"
-                      className="pub-btn"
-                      style={{ borderColor: 'rgba(163,190,140,0.35)', color: 'var(--ed-olive)' }}
+                      className="pub-btn pub-btn-study"
                       onClick={() => setCaseStudy(p)}
                     >
                       <i className="fas fa-diagram-project" /> Case Study
                     </button>
                   )}
-                  <a
-                    href={p.verifyUrl || `ai-policy/#${p.aiPolicy.toLowerCase()}`}
-                    className="bento-pill"
-                    style={{ color: 'var(--muted)', borderColor: 'var(--border)' }}
-                    title={`Verified disclosure (${p.aiPolicy})`}
-                  >
-                    {p.aiPolicy}
-                  </a>
                 </div>
               </div>
             ))}
@@ -459,6 +446,12 @@ export default function ProjectsSection({
               <span style={{ color: 'var(--ed-rose)' }}>{caseStudy.tag}</span>
               <span style={{ color: 'var(--muted)' }}>&middot;</span>
               <span style={{ color: 'var(--muted)' }}>{caseStudy.lang}</span>
+              {caseStudy.status && (
+                <>
+                  <span style={{ color: 'var(--muted)' }}>&middot;</span>
+                  <span className="bento-status">{caseStudy.status}</span>
+                </>
+              )}
             </div>
             <h2 className="case-study-title">{caseStudy.name}</h2>
             <p className="case-study-sub">{caseStudy.caseStudy.subtitle}</p>

@@ -1393,6 +1393,99 @@ html:not([data-theme="dark"]) .now-inner {
 html:not([data-theme="dark"]) .essay-tag {
   color: #7c354f;
 }
+
+/* Featured Selected Work: lead flagship card + balanced 2x2 grid */
+.bento-featured {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.bento-featured .bento-lead {
+  grid-column: 1 / -1;
+  padding: 1.55rem 1.6rem;
+}
+.bento-featured .bento-lead .bento-title {
+  font-size: 1.2rem;
+}
+.bento-featured .bento-lead .bento-desc {
+  max-width: 68ch;
+}
+.bento-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.bento-meta-lang {
+  color: var(--text);
+  opacity: 0.85;
+}
+.bento-meta-dot {
+  opacity: 0.5;
+}
+.bento-meta-policy {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+}
+.bento-meta-policy:hover {
+  color: var(--ed-olive);
+}
+.bento-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+}
+.pub-btn-study {
+  border-color: var(--ed-olive);
+  color: var(--ed-olive);
+}
+.pub-btn-study:hover {
+  background: var(--glass2);
+  color: var(--ed-olive);
+}
+.bento-policy-pill {
+  color: var(--muted);
+  border-color: var(--border);
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+.bento-policy-pill:hover {
+  color: var(--ed-olive);
+  border-color: var(--ed-olive);
+}
+/* Theme-aware Hugging Face model/dataset badges */
+html:not([data-theme="dark"]) .hf-type.model {
+  color: #1d4ed8;
+  background: rgba(29, 78, 216, 0.08);
+  border-color: rgba(29, 78, 216, 0.22);
+}
+html:not([data-theme="dark"]) .hf-type.dataset {
+  color: #7c354f;
+  background: rgba(124, 53, 79, 0.08);
+  border-color: rgba(124, 53, 79, 0.22);
+}
+html:not([data-theme="dark"]) .pub-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(28, 26, 23, 0.04);
+}
+@media (max-width: 720px) {
+  .bento-featured {
+    grid-template-columns: 1fr;
+  }
+}
 html:not([data-theme="dark"]) .contact-inline-btn {
   color: #544f48;
 }
