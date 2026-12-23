@@ -22,10 +22,6 @@ export default function Footer({ onCli }) {
             <a href="ai-policy/" style={{ color: 'var(--muted)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
               TM-AIP v1.2
             </a>
-            {' · '}
-            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '.68rem', opacity: 0.8 }}>
-              press ? for shortcuts · ⌘J shell
-            </span>
           </p>
           <p className="footer-shortcut-hint">
             <kbd>⌘K</kbd> search &middot;{' '}
