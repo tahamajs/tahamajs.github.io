@@ -8,116 +8,111 @@ const PHOTOS = [
     id: '01-hero-smart-casual',
     src: 'assets/photos/01-hero-smart-casual.webp?v=158',
     file: '01-hero-smart-casual.webp',
-    title: 'Smart Casual Portrait',
-    category: 'studio',
-    tag: 'portrait',
-    location: 'Tehran, Iran',
+    title: 'Bio / Profile',
+    category: 'bio',
+    tag: 'bio',
+    location: 'Tehran, 2026',
     specs: '800 × 800 · 1:1',
-    desc: 'Primary profile portrait — Computer Engineering student at University of Tehran.',
   },
   {
     id: '02-academic-bookshelf',
     src: 'assets/photos/02-academic-bookshelf.webp?v=158',
     file: '02-academic-bookshelf.webp',
-    title: 'Bookshelf Study',
+    title: 'Indoor, bookshelf',
     category: 'indoor',
     tag: 'indoor',
-    location: 'Tehran, Iran',
+    location: 'Tehran, 2026',
     specs: '960 × 1200 · 4:5',
-    desc: 'Quiet portrait beside the bookshelf in natural daylight.',
-  },
-  {
-    id: '04-editorial-horizon',
-    src: 'assets/photos/04-editorial-horizon.webp?v=158',
-    file: '04-editorial-horizon.webp',
-    title: 'Editorial Horizon',
-    category: 'editorial',
-    tag: 'editorial',
-    location: 'Tehran, Iran',
-    specs: '960 × 1200 · 4:5',
-    desc: 'Side-lit profile portrait looking past the frame.',
-  },
-  {
-    id: '05-warm-smile-window',
-    src: 'assets/photos/05-warm-smile-window.webp?v=158',
-    file: '05-warm-smile-window.webp',
-    title: 'Warm Smile by the Window',
-    category: 'indoor',
-    tag: 'indoor',
-    location: 'Tehran, Iran',
-    specs: '960 × 1200 · 4:5',
-    desc: 'Close-up portrait bathed in soft window light.',
-  },
-  {
-    id: '06-daylight-confident',
-    src: 'assets/photos/06-daylight-confident.webp?v=158',
-    file: '06-daylight-confident.webp',
-    title: 'Daylight Portrait',
-    category: 'outdoor',
-    tag: 'outdoor',
-    location: 'Tehran, Iran',
-    specs: '960 × 1200 · 4:5',
-    desc: 'Crisp outdoor portrait in even daylight.',
   },
   {
     id: '07-glasses-natural',
     src: 'assets/photos/07-glasses-natural.webp?v=158',
     file: '07-glasses-natural.webp',
-    title: 'Glasses Portrait',
-    category: 'studio',
-    tag: 'portrait',
-    location: 'Tehran, Iran',
+    title: 'Bio / Glasses',
+    category: 'bio',
+    tag: 'bio',
+    location: 'Tehran, 2026',
     specs: '960 × 1200 · 4:5',
-    desc: 'Natural portrait with glasses against clean marble stone.',
+  },
+  {
+    id: '06-daylight-confident',
+    src: 'assets/photos/06-daylight-confident.webp?v=158',
+    file: '06-daylight-confident.webp',
+    title: 'Daylight',
+    category: 'outdoor',
+    tag: 'outdoor',
+    location: 'Tehran, 2026',
+    specs: '960 × 1200 · 4:5',
+  },
+  {
+    id: '04-editorial-horizon',
+    src: 'assets/photos/04-editorial-horizon.webp?v=158',
+    file: '04-editorial-horizon.webp',
+    title: 'Side light',
+    category: 'indoor',
+    tag: 'indoor',
+    location: 'Tehran, 2026',
+    specs: '960 × 1200 · 4:5',
+  },
+  {
+    id: '05-warm-smile-window',
+    src: 'assets/photos/05-warm-smile-window.webp?v=158',
+    file: '05-warm-smile-window.webp',
+    title: 'Window light',
+    category: 'indoor',
+    tag: 'indoor',
+    location: 'Tehran, 2026',
+    specs: '960 × 1200 · 4:5',
   },
   {
     id: '08-candid-laugh',
     src: 'assets/photos/08-candid-laugh.webp?v=158',
     file: '08-candid-laugh.webp',
-    title: 'Candid Moment',
+    title: 'Candid',
     category: 'indoor',
     tag: 'indoor',
-    location: 'Tehran, Iran',
+    location: 'Tehran, 2026',
     specs: '960 × 1200 · 4:5',
-    desc: 'Candid natural laugh captured in warm indoor lighting.',
   },
   {
     id: '09-wide-arms-crossed',
     src: 'assets/photos/09-wide-arms-crossed.webp?v=158',
     file: '09-wide-arms-crossed.webp',
-    title: 'Wide Frame Portrait',
+    title: 'Wide frame',
     category: 'outdoor',
     tag: 'outdoor',
-    location: 'Tehran, Iran',
+    location: 'Tehran, 2026',
     specs: '960 × 1200 · 4:5',
-    desc: 'Relaxed wider portrait with arms crossed in soft daylight.',
   },
   {
     id: '10-casual-smile',
     src: 'assets/photos/10-casual-smile.webp?v=158',
     file: '10-casual-smile.webp',
-    title: 'Casual Smile',
+    title: 'Outdoor, casual',
     category: 'outdoor',
     tag: 'outdoor',
-    location: 'Tehran, Iran',
+    location: 'Tehran, 2026',
     specs: '960 × 1200 · 4:5',
-    desc: 'Warm, relaxed outdoor smile.',
   },
 ];
 
 const CATEGORIES = [
-  { id: 'all',       label: 'all' },
-  { id: 'studio',    label: 'studio' },
-  { id: 'indoor',    label: 'indoor' },
-  { id: 'editorial', label: 'editorial' },
-  { id: 'outdoor',   label: 'outdoor' },
+  { id: 'all',     label: 'all' },
+  { id: 'bio',     label: 'bio' },
+  { id: 'indoor',  label: 'indoor' },
+  { id: 'outdoor', label: 'outdoor' },
 ];
+
+const INITIAL_LIMIT = 6;
 
 export default function PhotosSection() {
   const [activeCat, setActiveCat] = useState('all');
+  const [showAll, setShowAll] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(null);
 
   const filtered = activeCat === 'all' ? PHOTOS : PHOTOS.filter(p => p.category === activeCat);
+  const visible = activeCat === 'all' && !showAll ? filtered.slice(0, INITIAL_LIMIT) : filtered;
+  const hiddenCount = filtered.length - visible.length;
   const currentPhoto = selectedIndex !== null ? filtered[selectedIndex] : null;
 
   const handleNext = useCallback((e) => {
@@ -144,9 +139,9 @@ export default function PhotosSection() {
   return (
     <section id="photos" className="section fade-up">
       <SectionHead
-        tag="Contact Sheet"
-        title="Portraits &amp; Photo Album"
-        sub="Curated portrait archive — upright, 4:5 framed, and optimized in WebP."
+        tag="Photos"
+        title="Photos"
+        sub="A few recent photos — feel free to use any of these for talk bios, articles, or introductions."
       />
 
       <div className="editorial-wrap album-wrap">
@@ -169,7 +164,7 @@ export default function PhotosSection() {
 
         <div className="editorial-sheet album-sheet">
           <div className="photo-gallery-grid">
-            {filtered.map((p, index) => (
+            {visible.map((p, index) => (
               <button
                 key={p.id}
                 type="button"
@@ -189,7 +184,6 @@ export default function PhotosSection() {
                 <div className="photo-caption">
                   <span className="photo-card-title">{p.title}</span>
                   <span className="photo-caption-meta">
-                    <span className="essay-tag">{p.tag}</span>
                     <span className="photo-index">{String(index + 1).padStart(2, '0')}</span>
                   </span>
                 </div>
@@ -198,9 +192,19 @@ export default function PhotosSection() {
           </div>
 
           <div className="editorial-footer">
-            <span style={{ color: 'var(--muted)' }}>press ← / → in lightbox</span>
+            {activeCat === 'all' && filtered.length > INITIAL_LIMIT ? (
+              <button
+                type="button"
+                className="contact-inline-btn accent"
+                onClick={() => setShowAll(prev => !prev)}
+              >
+                {showAll ? '[show less]' : `[show ${hiddenCount} more]`}
+              </button>
+            ) : (
+              <span style={{ color: 'var(--muted)' }}>← / → in lightbox</span>
+            )}
             <span style={{ color: 'var(--muted)' }}>
-              {filtered.length} {filtered.length === 1 ? 'plate' : 'plates'}
+              {visible.length} / {filtered.length}
             </span>
           </div>
         </div>
@@ -237,7 +241,6 @@ export default function PhotosSection() {
                 </span>
               </div>
               <h2 className="lightbox-title">{currentPhoto.title}</h2>
-              <p className="lightbox-desc">{currentPhoto.desc}</p>
               <div className="lightbox-actions">
                 <a href={currentPhoto.src} download={currentPhoto.file} className="btn-secondary" style={{ fontSize: '.8rem', padding: '.4rem 1rem' }}>
                   <i className="fas fa-download" /> Download WebP
