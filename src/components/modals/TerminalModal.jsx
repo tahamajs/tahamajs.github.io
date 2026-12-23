@@ -28,7 +28,7 @@ const QUOTES = [
 
 export default function TerminalModal({ open, onClose, beep }) {
   const [history, setHistory] = useState([
-    { type: 'sys', text: 'Taha Majlesi AI Systems Shell [v2.4.0-release]' },
+    { type: 'sys', text: 'Taha Majlesi AI Systems Shell [v2.1.0]' },
     { type: 'sys', text: 'Type "help" for available commands (projects, papers, policy, hire, clear).' }
   ]);
   const [input, setInput] = useState('');
@@ -61,7 +61,7 @@ export default function TerminalModal({ open, onClose, beep }) {
         newHist.push({ type: 'res', text: 'Building: NeuralOps gates & RTX 3090 benchmarks\nWriting:  Technical essays on Substack\nTeaching: University of Tehran (AI/ML/Systems)' });
         break;
       case 'neuralops':
-        newHist.push({ type: 'res', text: 'pip install neuralops  # v2.4.0\nCorrectness-gated in-place softmax -> linear/SVD/Mamba attention surgery.\nRepo: https://github.com/tahamajs/NeuralOps' });
+        newHist.push({ type: 'res', text: 'pip install neuralops  # v2.1.0\nCorrectness-gated in-place softmax -> linear/SVD/Mamba attention surgery.\nRepo: https://github.com/tahamajs/NeuralOps' });
         break;
       case 'quote': {
         const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];

@@ -279,6 +279,10 @@ export default function App({ initialData }) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
+            <PublicationsSection
+              onCopyBib={setBibtexPub}
+              onSelectPaper={setSelectedPaper}
+            />
             <ShelfSection
               onOpenPapers={() => {
                 setPageView('papers');

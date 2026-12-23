@@ -20,22 +20,24 @@ const FEATURED_SYSTEMS = [
   {
     name: 'NeuralOps',
     tag: 'Systems & Compression',
-    desc: 'A PyTorch library for swapping standard softmax attention with linear and state-space alternatives, with checks to keep outputs consistent.',
+    status: 'Released Package',
+    desc: 'A PyTorch library for swapping standard softmax attention with linear and state-space alternatives, with automated numerical checks.',
     lang: 'Python / PyTorch',
     links: [
       { label: 'GitHub', href: 'https://github.com/tahamajs/NeuralOps', icon: 'fab fa-github' },
-      { label: 'Hugging Face', href: 'https://huggingface.co/Hooshaai', icon: 'fas fa-robot' },
+      { label: 'PyPI', href: 'https://pypi.org/project/neuralops/', icon: 'fas fa-cube' },
     ],
     aiPolicy: 'AIP-3',
     caseStudy: {
-      subtitle: 'Correctness-Gated Attention Surgery Platform (PyPI: neuralops)',
-      problem: 'Standard transformer self-attention scales quadratically O(N²) in memory and compute. Naive drop-in replacements silently degrade accuracy or break autograd correctness.',
-      approach: 'Built a modular surgery engine that replaces softmax attention in-place with factorized linear, Cosformer, and Mamba/SSM blocks behind automated numerical & gradient verification gates.',
+      subtitle: 'Correctness-Gated Attention Surgery Package (PyPI: neuralops v2.1.0)',
+      problem: 'Standard transformer self-attention scales quadratically O(N²) in memory and compute. Naive drop-in replacements can silently degrade accuracy or break autograd correctness.',
+      approach: 'Modular surgery engine that replaces softmax attention in-place with factorized linear, Cosformer, and Mamba/SSM blocks behind automated forward/gradient verification checks.',
       highlights: [
-        'Published as pip-installable package: neuralops (v2.4.0)',
-        'Hardware-aware latency & peak-VRAM benchmarking harness',
-        'Correctness gates checking forward outputs, gradients, and regression bounds',
+        'Published PyPI package: neuralops (v2.1.0) with tests, docs, and scripts',
+        'Hardware-aware latency and peak-VRAM benchmarking utilities',
+        'Automated checks for forward outputs, gradients, and regression bounds',
       ],
+      limitations: 'Reported test counts are from the project suite; independent end-to-end reproduction and PyPI trusted publishing/provenance attestation are still pending.',
     },
     verifyUrl: buildVerifyUrl({
       project: 'NeuralOps (Attention Surgery Engine)',
@@ -50,6 +52,7 @@ const FEATURED_SYSTEMS = [
   {
     name: 'SVD & Attention Compression',
     tag: 'Efficiency / VLM',
+    status: 'Empirical Study',
     desc: 'Experiments in compressing transformer and vision-language attention layers using rank-adaptive SVD on a single 24GB GPU.',
     lang: 'Python / NeuralOps',
     links: [
@@ -60,13 +63,14 @@ const FEATURED_SYSTEMS = [
     aiPolicy: 'AIP-3',
     caseStudy: {
       subtitle: 'Rank-Adaptive SVD & PADRe Attention Surgery Checkpoints (RTX 3090)',
-      problem: 'Compressing vision-language and encoder models on a single 24GB GPU requires preserving high-energy attention subspaces without expensive full-scale pretraining.',
+      problem: 'Compressing vision-language and encoder models on a single 24GB GPU requires preserving high-energy attention subspaces without full-scale pretraining.',
       approach: 'Applied activation-aware rank-adaptive SVD factorization and PADRe surgery across transformer layers, fine-tuned and evaluated against full-attention teachers.',
       highlights: [
         'LLaVA-Qwen-0.5B Full Attention on ScienceQA: 66.88% (vs 63.75% teacher)',
         'LLaVA-Qwen-0.5B PADRe surgery on ScienceQA: 65.62%',
         'Adaptive-rank SVD RoBERTa on SST-2: 79.47%',
       ],
+      limitations: 'Validation runs were performed on a single RTX 3090 (24GB). Multi-seed variance bars and full FLOPs/wall-clock Pareto curves across larger models are planned next.',
     },
     verifyUrl: buildVerifyUrl({
       project: 'SVD Linear Attention',
@@ -81,12 +85,24 @@ const FEATURED_SYSTEMS = [
   {
     name: 'Shortcut Learning via Task Arithmetic',
     tag: 'Interpretability / Robustness',
-    desc: 'Exploring whether weight-space task vectors can reduce spurious shortcuts in classifiers without full retraining.',
+    status: 'Preprint Draft',
+    desc: 'Exploring whether weight-space task vectors (w_ft − w_0) can reduce spurious shortcuts in classifiers without full retraining.',
     lang: 'Python / LaTeX Draft',
     links: [
       { label: 'GitHub & Draft', href: 'https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic', icon: 'fab fa-github' },
     ],
     aiPolicy: 'AIP-2',
+    caseStudy: {
+      subtitle: 'Exploratory Draft & Reproducible Patching Suite (shortcut_patcher)',
+      problem: 'Fine-tuned classifiers often latch onto spurious correlations (shortcuts) that hurt worst-group accuracy under distribution shift.',
+      approach: 'Tests task-vector negation and layer-selective weight-space editing alongside PCA/CCA probing and gradient-alignment diagnostics.',
+      highlights: [
+        'Reproducible experiment scripts outputting structured CSV/JSON logs',
+        'PCA/CCA representation probing and worst-group accuracy evaluation',
+        'Full LaTeX research draft included in repository',
+      ],
+      limitations: 'Currently a preprint draft / experimental suite — not peer-reviewed. Further ablations are needed to isolate when editing preserves in-distribution accuracy.',
+    },
     verifyUrl: buildVerifyUrl({
       project: 'Shortcut Learning via Task Arithmetic',
       tier: 'AIP-2',
@@ -98,22 +114,62 @@ const FEATURED_SYSTEMS = [
     }),
   },
   {
-    name: 'BlockDiffuse & GSM8K GRPO Alignment',
-    tag: 'Generative & Alignment',
-    desc: 'Small open-weight block diffusion experiments alongside a clean PyTorch implementation of GRPO on GSM8K.',
-    lang: 'PyTorch / TRL',
+    name: 'BlockDiffuse',
+    tag: 'Generative Modeling',
+    status: 'Research Prototype',
+    desc: 'Open-weight parallel block diffusion checkpoints exploring non-autoregressive token generation.',
+    lang: 'PyTorch / Hugging Face',
     links: [
       { label: 'BlockDiffuse (HF)', href: 'https://huggingface.co/Hooshaai/BlockDiffuse', icon: 'fas fa-robot' },
-      { label: 'GRPO Pipeline', href: 'https://github.com/tahamajs/FineTuning-4B-LLM-GSM8k-GRPO-SFT', icon: 'fab fa-github' },
     ],
     aiPolicy: 'AIP-2',
+    caseStudy: {
+      subtitle: 'Parallel Block Diffusion Prototype (10 Layers, 14 Heads)',
+      problem: 'Autoregressive decoding generates tokens sequentially, creating memory-bandwidth bottlenecks at inference time.',
+      approach: 'Explores parallel block-wise diffusion sampling with open checkpoints trained up to 5,000 steps.',
+      highlights: [
+        'Public model card and weights hosted on Hugging Face',
+        '10-layer, 14-head backbone trained on block diffusion objectives',
+      ],
+      limitations: 'Small-scale research prototype focused on feasibility rather than frontier generation quality; not directly comparable to large-scale AR models.',
+    },
     verifyUrl: buildVerifyUrl({
-      project: 'BlockDiffuse & GSM8K GRPO Alignment',
+      project: 'BlockDiffuse',
       tier: 'AIP-2',
-      core: 'Reward shaping, GRPO vs. SFT comparison design, and diffusion training configuration',
-      scope: 'Training loop utilities, data formatting scripts, and model-card prose polish',
+      core: 'Diffusion training configuration and block-length architecture choices',
+      scope: 'Training utilities and model-card formatting',
       tools: 'Claude, Gemini',
       verify: ['Line-by-line diff', 'Model-card & evaluation review'],
+      oral: true,
+    }),
+  },
+  {
+    name: 'GSM8K Reasoning — GRPO vs. SFT',
+    tag: 'Post-Training / RL',
+    status: 'Completed Experiment',
+    desc: 'A reproducible two-stage PyTorch/TRL pipeline comparing SFT and GRPO post-training on Qwen3-4B for GSM8K.',
+    lang: 'PyTorch / TRL',
+    links: [
+      { label: 'GitHub Pipeline', href: 'https://github.com/tahamajs/FineTuning-4B-LLM-GSM8k-GRPO-SFT', icon: 'fab fa-github' },
+    ],
+    aiPolicy: 'AIP-2',
+    caseStudy: {
+      subtitle: 'Two-Stage Reasoning Alignment Pipeline on GSM8K',
+      problem: 'Comparing supervised fine-tuning (SFT) against group-normalized policy optimization (GRPO) on verifiable math reasoning with limited compute.',
+      approach: 'Implements a clean two-stage SFT followed by GRPO fine-tuning loop on Qwen3-4B with structured reward verification on GSM8K.',
+      highlights: [
+        'Self-contained, reproducible training scripts for both SFT and GRPO stages',
+        'Clear evaluation setup tailored to verifiable math answers',
+      ],
+      limitations: 'Scoped to a single 4B model family and GSM8K dataset; generalization to broader reasoning benchmarks is not claimed.',
+    },
+    verifyUrl: buildVerifyUrl({
+      project: 'GSM8K GRPO vs. SFT Pipeline',
+      tier: 'AIP-2',
+      core: 'Reward shaping and GRPO vs. SFT comparison design',
+      scope: 'Data formatting scripts and training loop boilerplate',
+      tools: 'Claude, Gemini',
+      verify: ['Line-by-line diff', 'Evaluation script review'],
       oral: true,
     }),
   },
@@ -268,7 +324,12 @@ export default function ProjectsSection({
           <div className="bento" style={{ marginTop: '2rem', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
             {FEATURED_SYSTEMS.map((p) => (
               <div key={p.name} className="bento-card" style={{ cursor: 'default' }}>
-                <div className="bento-tag">{p.tag}</div>
+                <div className="bento-tag-row">
+                  <div className="bento-tag">{p.tag}</div>
+                  {p.status && (
+                    <span className="bento-status">{p.status}</span>
+                  )}
+                </div>
                 <h3 className="bento-title">{p.name}</h3>
                 <p className="bento-desc">{p.desc}</p>
                 <div className="bento-footer" style={{ gap: '.45rem' }}>
@@ -411,13 +472,19 @@ export default function ProjectsSection({
               <p>{caseStudy.caseStudy.approach}</p>
             </div>
             <div className="case-study-block">
-              <h4>Verified Highlights</h4>
+              <h4>Reported Results &amp; Artifacts</h4>
               <ul>
                 {caseStudy.caseStudy.highlights.map((h) => (
                   <li key={h}>{h}</li>
                 ))}
               </ul>
             </div>
+            {caseStudy.caseStudy.limitations && (
+              <div className="case-study-block">
+                <h4>Limitations &amp; Scope</h4>
+                <p style={{ color: 'var(--muted)' }}>{caseStudy.caseStudy.limitations}</p>
+              </div>
+            )}
 
             <div className="case-study-actions">
               {caseStudy.links.map((l) => (

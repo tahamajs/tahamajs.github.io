@@ -11,7 +11,7 @@ export const SKILLS = [
   {
     cat: 'Systems & GPU',
     proof: [
-      { tool: 'Python / PyTorch', work: 'NeuralOps attention surgery engine (GitHub v2.4.0 / PyPI neuralops), Selective Amnesia VAE unlearning, GRPO/SFT trainers' },
+      { tool: 'Python / PyTorch', work: 'NeuralOps attention surgery engine (PyPI neuralops v2.1.0), Selective Amnesia VAE unlearning, GRPO/SFT trainers' },
       { tool: 'CUDA / Triton',    work: 'Fused warp-reduction kernels, hardware-aware attention benchmarking, UT Systems-for-AI coursework' },
       { tool: 'C++ / Verilog',    work: 'Lead TA grading suite, TCP/UDP socket servers, 5-stage pipelined ARM CPU RTL in Verilog' },
     ],

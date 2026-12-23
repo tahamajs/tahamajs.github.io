@@ -276,6 +276,7 @@ a.stat-cell:hover{background:rgba(255,255,255,0.03);}
 .bento-tag{display:inline-flex;align-items:center;gap:.3rem;font-size:.66rem;color:var(--muted);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;}
 .bento-tag-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;}
 .bento-stars{font-size:.7rem;color:var(--ed-olive);font-family:'JetBrains Mono',monospace;display:inline-flex;align-items:center;gap:.28rem;white-space:nowrap;}
+.bento-status{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.04em;color:var(--ed-rose);border:1px solid var(--border);background:var(--glass2);padding:.12rem .42rem;border-radius:4px;white-space:nowrap;}
 .projects-toolbar{display:flex;gap:.75rem;align-items:center;margin-top:2rem;margin-bottom:1.1rem;flex-wrap:wrap;}
 .projects-controls{display:flex;gap:.5rem;flex-wrap:wrap;}
 .projects-select{background:var(--bg2);border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.74rem;padding:.58rem .75rem;border-radius:8px;outline:none;cursor:pointer;transition:border-color .18s;}
