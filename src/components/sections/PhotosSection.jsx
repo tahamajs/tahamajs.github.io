@@ -6,8 +6,7 @@ import Modal from '../ui/Modal.jsx';
 const PHOTOS = [
   {
     id: 'portrait',
-    src: 'assets/photos/photo_portrait.png',
-    fallback: '1786635321419.png',
+    src: 'assets/photos/photo_portrait.webp',
     title: 'Mohammad Taha Majlesi',
     category: 'Portraits',
     location: 'Tehran, Iran',
@@ -18,7 +17,7 @@ const PHOTOS = [
   },
   {
     id: 'photo_7980',
-    src: 'assets/photos/photo_7980.jpg',
+    src: 'assets/photos/photo_7980.webp',
     title: 'GPU Cluster & Systems Lab',
     category: 'Research & Lab',
     location: 'AI Systems Lab',
@@ -29,7 +28,7 @@ const PHOTOS = [
   },
   {
     id: 'photo_8006',
-    src: 'assets/photos/photo_8006.jpg',
+    src: 'assets/photos/photo_8006.webp',
     title: 'Academic & Mentorship Sessions',
     category: 'Academic & Talks',
     location: 'University of Tehran & Sharif',
@@ -40,7 +39,7 @@ const PHOTOS = [
   },
   {
     id: 'photo_8008',
-    src: 'assets/photos/photo_8008.jpg',
+    src: 'assets/photos/photo_8008.webp',
     title: 'Technical Discussions & Research Dispatches',
     category: 'Research & Lab',
     location: 'Tehran Research Lab',
@@ -51,7 +50,7 @@ const PHOTOS = [
   },
   {
     id: 'photo_0080',
-    src: 'assets/photos/photo_0080.jpg',
+    src: 'assets/photos/photo_0080.webp',
     title: 'Engineering & Exploration',
     category: 'Portraits',
     location: 'Tehran Campus',
@@ -62,7 +61,7 @@ const PHOTOS = [
   },
   {
     id: 'photo_0088',
-    src: 'assets/photos/photo_0088.jpg',
+    src: 'assets/photos/photo_0088.webp',
     title: 'Campus & Scientific Journey',
     category: 'Academic & Talks',
     location: 'Sharif University & UT',
@@ -73,7 +72,7 @@ const PHOTOS = [
   },
   {
     id: 'photo_0106',
-    src: 'assets/photos/photo_0106.jpg',
+    src: 'assets/photos/photo_0106.webp',
     title: 'Deep Focus & Innovation',
     category: 'Research & Lab',
     location: 'AI Research Terminal',

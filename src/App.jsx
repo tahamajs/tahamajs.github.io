@@ -75,11 +75,28 @@ export default function App({ initialData }) {
   }, []);
 
   useEffect(() => {
-    fetch('data.json')
-      .then(r => r.json())
-      .then(d => setData({ repos: [], articles: [], hf: [], ...d }))
-      .catch(() => {});
-  }, []);
+    let loaded = false;
+    const loadData = () => {
+      if (loaded) return;
+      loaded = true;
+      fetch('data.json')
+        .then(r => r.json())
+        .then(d => setData({ repos: [], articles: [], hf: [], ...d }))
+        .catch(() => {});
+    };
+
+    if (pageView === 'projects' || pageView === 'papers') {
+      loadData();
+      return;
+    }
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(loadData, { timeout: 1500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(loadData, 1200);
+    return () => window.clearTimeout(timer);
+  }, [pageView]);
 
   useEffect(() => {
     const fn = (e) => {

@@ -289,7 +289,8 @@ a.stat-cell:hover{background:rgba(255,255,255,0.03);}
 .skill-tag{font-size:.75rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:var(--muted);padding:.25rem .65rem;border-radius:6px;font-weight:500;}
 
 /* ── Animations ── */
-.fade-up{opacity:0;transform:translateY(24px);animation:fadeUp .6s ease forwards;}
+.fade-up{opacity:0;transform:translateY(16px);animation:fadeUp .4s ease forwards;}
+.hero-inner.fade-up{opacity:1;transform:none;animation:none;}
 @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
 .fade-up:nth-child(1){animation-delay:.05s}.fade-up:nth-child(2){animation-delay:.1s}.fade-up:nth-child(3){animation-delay:.15s}.fade-up:nth-child(4){animation-delay:.2s}.fade-up:nth-child(5){animation-delay:.25s}.fade-up:nth-child(6){animation-delay:.3s}.fade-up:nth-child(7){animation-delay:.35s}.fade-up:nth-child(8){animation-delay:.4s}
 

@@ -4,8 +4,8 @@
   "description": "Mohammad Taha Majlesi — Personal Website & Portfolio",
   "private": true,
   "scripts": {
-    "build": "esbuild src/index.jsx --bundle --minify --outfile=app.js --loader:.js=jsx --alias:react=./src/react-shim.js --alias:react-dom=./src/react-dom-shim.js --alias:react-dom/client=./src/react-dom-client-shim.js && node scripts/prerender.mjs",
-    "build:dev": "esbuild src/index.jsx --bundle --outfile=app.js --loader:.js=jsx --alias:react=./src/react-shim.js --alias:react-dom=./src/react-dom-shim.js --alias:react-dom/client=./src/react-dom-client-shim.js && node scripts/prerender.mjs",
+    "build": "esbuild style.css --minify --outfile=style.min.css && esbuild src/index.jsx --bundle --minify --outfile=app.js --loader:.js=jsx --alias:react=./src/react-shim.js --alias:react-dom=./src/react-dom-shim.js --alias:react-dom/client=./src/react-dom-client-shim.js && node scripts/prerender.mjs",
+    "build:dev": "esbuild style.css --minify --outfile=style.min.css && esbuild src/index.jsx --bundle --outfile=app.js --loader:.js=jsx --alias:react=./src/react-shim.js --alias:react-dom=./src/react-dom-shim.js --alias:react-dom/client=./src/react-dom-client-shim.js && node scripts/prerender.mjs",
     "validate": "python3 -c \"import json, os; data=json.load(open('data.json')); html=open('index.html').read(); assert len(data.get('repos',[]))>0; assert 'NeuralOps' in html; assert 'kaleido' not in html.lower(); print('Validation OK')\""
   },
   "devDependencies": {
