@@ -18,9 +18,9 @@ function buildVerifyUrl(payload) {
 
 const FEATURED_SYSTEMS = [
   {
-    name: 'NeuralOps — Attention Surgery & Compression Engine',
+    name: 'NeuralOps',
     tag: 'Systems & Compression',
-    desc: 'Correctness-gated platform (neuralops on PyPI / GitHub v2.4.0) for in-place replacement of quadratic softmax attention with linear, Mamba, and Cosformer variants plus hardware-aware benchmarking.',
+    desc: 'A PyTorch library for swapping standard softmax attention with linear and state-space alternatives, with checks to keep outputs consistent.',
     lang: 'Python / PyTorch',
     links: [
       { label: 'GitHub', href: 'https://github.com/tahamajs/NeuralOps', icon: 'fab fa-github' },
@@ -48,13 +48,13 @@ const FEATURED_SYSTEMS = [
     }),
   },
   {
-    name: 'SVD & Multimodal Attention Surgery (Hooshaai)',
+    name: 'SVD & Attention Compression',
     tag: 'Efficiency / VLM',
-    desc: 'Validated SVD & PADRe attention surgery checkpoints trained on RTX 3090 (24GB): LLaVA-Qwen-0.5B Full/PADRe on ScienceQA (66.88% / 65.62% vs 63.75% teacher) and adaptive-rank RoBERTa on SST-2 (79.47%).',
+    desc: 'Experiments in compressing transformer and vision-language attention layers using rank-adaptive SVD on a single 24GB GPU.',
     lang: 'Python / NeuralOps',
     links: [
       { label: 'GitHub (NeuralOps)', href: 'https://github.com/tahamajs/NeuralOps', icon: 'fab fa-github' },
-      { label: 'LLaVA Full (66.88%)', href: 'https://huggingface.co/Hooshaai/llava-qwen-0.5b-full-attention-scienceqa', icon: 'fas fa-robot' },
+      { label: 'LLaVA Checkpoint', href: 'https://huggingface.co/Hooshaai/llava-qwen-0.5b-full-attention-scienceqa', icon: 'fas fa-robot' },
       { label: 'RoBERTa SVD', href: 'https://huggingface.co/Hooshaai/svd-linear-attention-roberta-adaptive-ranks', icon: 'fas fa-robot' },
     ],
     aiPolicy: 'AIP-3',
@@ -81,7 +81,7 @@ const FEATURED_SYSTEMS = [
   {
     name: 'Shortcut Learning via Task Arithmetic',
     tag: 'Interpretability / Robustness',
-    desc: 'Weight-space task-vector arithmetic (w_finetuned - w_pretrained) with PCA/CCA probing and worst-group accuracy evaluation to suppress spurious correlations without retraining.',
+    desc: 'Exploring whether weight-space task vectors can reduce spurious shortcuts in classifiers without full retraining.',
     lang: 'Python / LaTeX Draft',
     links: [
       { label: 'GitHub & Draft', href: 'https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic', icon: 'fab fa-github' },
@@ -100,7 +100,7 @@ const FEATURED_SYSTEMS = [
   {
     name: 'BlockDiffuse & GSM8K GRPO Alignment',
     tag: 'Generative & Alignment',
-    desc: 'Open-weight parallel block diffusion checkpoints paired with a reproducible GSM8K comparison between GRPO and supervised fine-tuning on 4B reasoning models.',
+    desc: 'Small open-weight block diffusion experiments alongside a clean PyTorch implementation of GRPO on GSM8K.',
     lang: 'PyTorch / TRL',
     links: [
       { label: 'BlockDiffuse (HF)', href: 'https://huggingface.co/Hooshaai/BlockDiffuse', icon: 'fas fa-robot' },
@@ -137,7 +137,7 @@ function RepoCard({ r }) {
       <h3 className="bento-title">{r.title || r.name}</h3>
       <p className="bento-desc">{r.desc}</p>
       <div className="bento-footer">
-        <span className="bento-pill" style={{ color: '#e4e4e7', borderColor: 'rgba(255,255,255,0.16)' }}>{r.lang}</span>
+        <span className="bento-pill" style={{ color: 'var(--text)', borderColor: 'var(--border)' }}>{r.lang}</span>
         {r.uni && <span className="bento-pill" style={{ color: 'var(--ed-rose)', borderColor: 'rgba(216,155,176,0.22)' }}>{r.uni}</span>}
         {r.lib?.split(',').map(l => <span key={l} className="bento-pill">{l.trim()}</span>)}
         {r.aiPolicy && (
@@ -256,13 +256,11 @@ export default function ProjectsSection({
   return (
     <section id="projects" className="section fade-up">
       <SectionHead
-        tag={previewOnly ? 'Selected Systems & Research' : 'Repository Index'}
-        title={previewOnly ? 'Selected Systems &amp; Research Projects' : 'Public Repositories &amp; Model Artifacts'}
-        sub={
-          previewOnly
-            ? 'Core open-source systems with verifiable code, weights, and evaluation artifacts.'
-            : `Index of ${counts.all || 45} curated repositories (46 public repos on GitHub) and public Hugging Face releases under @Hooshaai and @tahamajs.`
-        }
+        tag={previewOnly ? 'selected work' : 'archive'}
+        title={previewOnly ? 'Selected Work' : 'Projects & Open Weights'}
+        sub={previewOnly
+          ? 'A few open-source projects and experiments.'
+          : 'Public repositories and open-weight models on GitHub and Hugging Face.'}
       />
 
       {previewOnly ? (
@@ -274,7 +272,7 @@ export default function ProjectsSection({
                 <h3 className="bento-title">{p.name}</h3>
                 <p className="bento-desc">{p.desc}</p>
                 <div className="bento-footer" style={{ gap: '.45rem' }}>
-                  <span className="bento-pill" style={{ color: '#e4e4e7', borderColor: 'rgba(255,255,255,0.16)' }}>{p.lang}</span>
+                  <span className="bento-pill" style={{ color: 'var(--text)', borderColor: 'var(--border)' }}>{p.lang}</span>
                   {p.links.map(l => (
                     <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="pub-btn">
                       <i className={l.icon} /> {l.label}
@@ -376,7 +374,7 @@ export default function ProjectsSection({
             )}
           </div>
 
-          <h3 style={{ marginTop: '4.5rem', marginBottom: '1.2rem', color: '#fff', fontSize: '1.35rem', fontFamily: "'Newsreader', Georgia, serif", fontWeight: 400 }}>
+          <h3 style={{ marginTop: '4.5rem', marginBottom: '1.2rem', color: 'var(--text)', fontSize: '1.35rem', fontFamily: "'Newsreader', Georgia, serif", fontWeight: 400 }}>
             Highlighted Public Hugging Face Assets
           </h3>
           <div className="filter-tabs">

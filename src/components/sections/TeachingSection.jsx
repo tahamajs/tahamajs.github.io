@@ -123,7 +123,7 @@ export default function TeachingSection() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '.75rem', marginTop: '.25rem' }}>
               {group.courses.map((c) => (
                 <div key={c.name} style={{ borderLeft: '2px solid var(--border)', paddingLeft: '.75rem' }}>
-                  <div style={{ fontSize: '.9rem', color: '#f4f4f5', fontWeight: 500 }}>
+                  <div style={{ fontSize: '.9rem', color: 'var(--text)', fontWeight: 500 }}>
                     {c.name}
                     {c.href && (
                       <a href={c.href} target="_blank" rel="noreferrer" style={{ marginLeft: '.5rem', fontSize: '.76rem', color: 'var(--muted)', textDecoration: 'underline' }}>

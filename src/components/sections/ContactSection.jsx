@@ -3,12 +3,12 @@ import { useState } from 'react';
 import SectionHead from '../ui/SectionHead.jsx';
 
 const CONTACTS = [
-  { icon: 'fab fa-github',         href: 'https://github.com/tahamajs',         label: 'GitHub',       val: '@tahamajs',             color: '#fff' },
+  { icon: 'fab fa-github',         href: 'https://github.com/tahamajs',         label: 'GitHub',       val: '@tahamajs',             color: 'var(--text)' },
   { icon: 'fas fa-robot',          href: 'https://huggingface.co/Hooshaai',     label: 'HuggingFace',  val: '@Hooshaai & @tahamajs', color: '#ffd21e' },
   { icon: 'fas fa-newspaper',      href: 'https://hooshaai.substack.com',       label: 'Substack',     val: 'hooshaai.substack.com', color: '#ff6719' },
   { icon: 'fab fa-linkedin-in',    href: 'https://linkedin.com/in/tahamajlesi', label: 'LinkedIn',     val: '@tahamajlesi',          color: '#0a66c2' },
   { icon: 'fab fa-telegram-plane', href: 'https://t.me/tahamajlesii',           label: 'Telegram',     val: '@tahamajlesii',         color: '#229ed9' },
-  { icon: 'fab fa-x-twitter',      href: 'https://x.com/TahaMajlesi',           label: 'X / Twitter',  val: '@TahaMajlesi',          color: '#e4e4e7' },
+  { icon: 'fab fa-x-twitter',      href: 'https://x.com/TahaMajlesi',           label: 'X / Twitter',  val: '@TahaMajlesi',          color: 'var(--text)' },
 ];
 
 export default function ContactSection({ onHire }) {

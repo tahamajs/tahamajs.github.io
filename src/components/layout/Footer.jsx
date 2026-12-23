@@ -14,6 +14,14 @@ export default function Footer({ onCli }) {
             loading="lazy"
             decoding="async"
           />
+          <img
+            src="assets/brand-mark.png?v=157"
+            alt="TM monogram"
+            className="site-signature"
+            width="35"
+            height="54"
+            loading="lazy"
+          />
           <p className="site-footer-copy">
             &copy; {new Date().getFullYear()} Mohammad Taha Majlesi
           </p>

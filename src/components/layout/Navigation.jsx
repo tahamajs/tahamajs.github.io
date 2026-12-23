@@ -5,7 +5,6 @@ const NAV_VIEWS = [
   { id: 'overview', label: 'Overview' },
   { id: 'projects', label: 'Projects' },
   { id: 'papers',   label: 'Reports & Writing' },
-  { id: 'lab',      label: 'Simulations' },
   { id: 'photos',   label: 'Photos' },
   { id: 'contact',  label: 'Contact' },
 ];
@@ -17,6 +16,8 @@ export default function Navigation({
   setMobileNav,
   onCmd,
   onCli,
+  theme = 'paper',
+  onToggleTheme,
 }) {
   useEffect(() => {
     const close = () => setMobileNav(false);
@@ -35,7 +36,15 @@ export default function Navigation({
     <nav className="glass-nav">
       <div className="nav-container">
         <a href="#overview" className="logo" onClick={selectView('overview')}>
-          Taha Majlesi
+          <img
+            src="assets/brand-mark.png?v=157"
+            alt=""
+            className="nav-brand-mark"
+            width="16"
+            height="25"
+            aria-hidden="true"
+          />
+          <span>Taha Majlesi</span>
         </a>
 
         <div className={`nav-links ${mobileNav ? 'open' : ''}`}>
@@ -53,6 +62,16 @@ export default function Navigation({
         </div>
 
         <div className="nav-tools">
+          {onToggleTheme && (
+            <button
+              className="theme-toggle-btn"
+              onClick={onToggleTheme}
+              title={theme === 'dark' ? 'Switch to Warm Paper' : 'Switch to Dark Ink'}
+              aria-label="Toggle color theme"
+            >
+              <i className={`fas ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`} />
+            </button>
+          )}
           <button className="cmd-k-btn" onClick={onCmd} title="Command Palette (⌘K)">
             <i className="fas fa-search" /> <span className="cmd-k-key">⌘K</span>
           </button>

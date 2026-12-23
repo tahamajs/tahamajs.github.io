@@ -109,7 +109,7 @@ export default function ConstellationSection({ beep }) {
             <div style={{ color: TYPE_COLORS[activeNode.type], fontSize: '.7rem', fontFamily: 'monospace', textTransform: 'uppercase', marginBottom: '.4rem' }}>
               {activeNode.type}
             </div>
-            <h4 style={{ color: '#fff', marginBottom: '.5rem' }}>{activeNode.label}</h4>
+            <h4 style={{ color: 'var(--text)', marginBottom: '.5rem' }}>{activeNode.label}</h4>
             <p style={{ color: '#9ca3af', fontSize: '.85rem', lineHeight: 1.6 }}>{activeNode.desc}</p>
           </div>
         )}

@@ -18,7 +18,7 @@ export default function KeyboardShortcutsModal({ open, onClose }) {
   return (
     <Modal open={open} onClose={onClose}>
       <div className="section-tag">Navigation</div>
-      <h2 style={{ color: '#fff', marginBottom: '1rem' }}>Keyboard Shortcuts</h2>
+      <h2 style={{ color: 'var(--text)', marginBottom: '1rem' }}>Keyboard Shortcuts</h2>
       <div className="shortcuts-grid">
         {SHORTCUTS.map((s, i) => (
           <div key={i} className="shortcut-item">

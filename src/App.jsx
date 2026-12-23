@@ -8,15 +8,12 @@ import Footer from './components/layout/Footer.jsx';
 import HeroSection from './components/sections/HeroSection.jsx';
 import NowSection from './components/sections/NowSection.jsx';
 import TimelineSection from './components/sections/TimelineSection.jsx';
-import SkillsSection from './components/sections/SkillsSection.jsx';
-import CodeSandboxSection from './components/sections/CodeSandboxSection.jsx';
 import ConstellationSection from './components/sections/ConstellationSection.jsx';
 import ProjectsSection from './components/sections/ProjectsSection.jsx';
 import PublicationsSection from './components/sections/PublicationsSection.jsx';
 import SubstackSection from './components/sections/SubstackSection.jsx';
 import PhotosSection from './components/sections/PhotosSection.jsx';
 import ContactSection from './components/sections/ContactSection.jsx';
-import TeachingSection from './components/sections/TeachingSection.jsx';
 import NewsletterSection from './components/sections/NewsletterSection.jsx';
 
 import HireModal from './components/modals/HireModal.jsx';
@@ -28,7 +25,7 @@ import Modal from './components/ui/Modal.jsx';
 import Toast from './components/ui/Toast.jsx';
 
 const EMAIL = 'tahamajlesi@ut.ac.ir';
-const VALID_VIEWS = ['overview', 'projects', 'papers', 'lab', 'photos', 'contact'];
+const VALID_VIEWS = ['overview', 'projects', 'papers', 'photos', 'contact'];
 
 function resolveInitialView() {
   if (typeof window === 'undefined') return 'overview';
@@ -36,7 +33,6 @@ function resolveInitialView() {
   if (VALID_VIEWS.includes(hash)) return hash;
   if (hash === 'about' || hash === 'teaching' || hash === 'experience') return 'overview';
   if (hash === 'publications' || hash === 'substack') return 'papers';
-  if (hash === 'sandbox' || hash === 'skills') return 'lab';
   return 'overview';
 }
 
@@ -49,8 +45,6 @@ export default function App({ initialData }) {
 
   const [pageView, setPageViewState] = useState(resolveInitialView);
   const [mobileNav, setMobileNav] = useState(false);
-  const [codeTab, setCodeTab] = useState('flow');
-  const [codeOut, setCodeOut] = useState('');
 
   const [cmdOpen, setCmdOpen] = useState(false);
   const [hireOpen, setHireOpen] = useState(false);
@@ -60,6 +54,19 @@ export default function App({ initialData }) {
   const [bibtexPub, setBibtexPub] = useState(null);
   const [showBackTop, setShowBackTop] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === 'undefined') return 'paper';
+    try { return window.localStorage.getItem('tm_theme') || 'paper'; } catch { return 'paper'; }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { window.localStorage.setItem('tm_theme', theme); } catch {}
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme(prev => (prev === 'dark' ? 'paper' : 'dark'));
+  }, []);
 
   const [toast, showToast] = useToast();
 
@@ -133,9 +140,8 @@ export default function App({ initialData }) {
       if (e.key === '1') setPageView('overview');
       if (e.key === '2') setPageView('projects');
       if (e.key === '3') setPageView('papers');
-      if (e.key === '4') setPageView('lab');
-      if (e.key === '5') setPageView('photos');
-      if (e.key === '6') setPageView('contact');
+      if (e.key === '4') setPageView('photos');
+      if (e.key === '5') setPageView('contact');
 
       if (e.key === 'Escape') {
         setCmdOpen(false);
@@ -211,7 +217,6 @@ export default function App({ initialData }) {
       overview: () => { setPageView('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       projects: () => { setPageView('projects'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       papers: () => { setPageView('papers'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
-      lab: () => { setPageView('lab'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       photos: () => { setPageView('photos'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       contact: () => { setPageView('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       cli: () => setCliOpen(true),
@@ -237,6 +242,8 @@ export default function App({ initialData }) {
         setMobileNav={setMobileNav}
         onCmd={() => setCmdOpen(true)}
         onCli={() => setCliOpen(true)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       <main className="site-main">
@@ -266,13 +273,8 @@ export default function App({ initialData }) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
-            <PublicationsSection
-              onCopyBib={setBibtexPub}
-              onSelectPaper={setSelectedPaper}
-            />
-            <TeachingSection />
             <TimelineSection />
-            <ContactSection onHire={() => setHireOpen(true)} />
+            <NewsletterSection />
           </>
         )}
 
@@ -309,18 +311,6 @@ export default function App({ initialData }) {
           </>
         )}
 
-        {pageView === 'lab' && (
-          <>
-            <CodeSandboxSection
-              activeTab={codeTab}
-              setActiveTab={setCodeTab}
-              runOutput={codeOut}
-              setRunOutput={setCodeOut}
-            />
-            <SkillsSection />
-          </>
-        )}
-
         {pageView === 'photos' && <PhotosSection />}
 
         {pageView === 'contact' && (
@@ -353,7 +343,7 @@ export default function App({ initialData }) {
       <KeyboardShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
 
       <Modal open={!!bibtexPub} onClose={() => setBibtexPub(null)}>
-        <h3 style={{ color: '#fff', marginBottom: '1rem' }}>Cite Document</h3>
+        <h3 style={{ color: 'var(--text)', marginBottom: '1rem' }}>Cite Document</h3>
         <div className="bib-box">{bibtexPub}</div>
         <button
           className="btn-primary"

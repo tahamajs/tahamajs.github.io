@@ -6,9 +6,9 @@ export default function PublicationsSection({ onCopyBib, onSelectPaper }) {
   return (
     <section id="publications" className="section fade-up">
       <SectionHead
-        tag="Reports &amp; Course Research"
-        title="Technical Reports &amp; Preprints"
-        sub="Open-source software reports, preprint drafts, and reproducible research projects (distinct from Substack essays)."
+        tag="writing &amp; notes"
+        title="Reports &amp; Drafts"
+        sub="Notes, course reports, and open-source writeups."
       />
       <div className="pub-list">
         {PUBLICATIONS.map((p, i) => (
@@ -18,7 +18,7 @@ export default function PublicationsSection({ onCopyBib, onSelectPaper }) {
             <div className="pub-meta">{p.authors} &nbsp;&middot;&nbsp; {p.venue}</div>
             <p className="pub-abstract">{p.abstract}</p>
             <div className="pub-links">
-              <button className="pub-btn" style={{ borderColor: 'rgba(255,255,255,0.22)', color: '#f4f4f5' }} onClick={() => onSelectPaper(p)}>
+              <button className="pub-btn" style={{ borderColor: 'var(--border)', color: 'var(--text)' }} onClick={() => onSelectPaper(p)}>
                 <i className="fas fa-book-open" /> Abstract &amp; Cite
               </button>
               <a href={p.link} target="_blank" rel="noreferrer" className="pub-btn">
