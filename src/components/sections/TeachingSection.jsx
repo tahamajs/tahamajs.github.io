@@ -1,4 +1,5 @@
 // src/components/sections/TeachingSection.jsx
+import { useState } from 'react';
 import SectionHead from '../ui/SectionHead.jsx';
 
 const RESEARCH_AND_ENGINEERING = [
@@ -72,6 +73,10 @@ const COURSEWORK_REPOS = [
 ];
 
 export default function TeachingSection() {
+  const [showAllCourses, setShowAllCourses] = useState(false);
+  const visibleRepos = showAllCourses ? COURSEWORK_REPOS : COURSEWORK_REPOS.slice(0, 4);
+  const hiddenCount = COURSEWORK_REPOS.length - 4;
+
   return (
     <section id="teaching" className="section fade-up">
       <SectionHead
@@ -154,7 +159,7 @@ export default function TeachingSection() {
 
         <div className="editorial-year" style={{ marginTop: '1.4rem', marginBottom: '0.6rem' }}>Selected University Coursework &amp; Lab Repos</div>
         <ul className="essay-list">
-          {COURSEWORK_REPOS.map((c) => (
+          {visibleRepos.map((c) => (
             <li key={c.code} className="essay-row">
               <a href={c.href} target="_blank" rel="noreferrer" className="essay-link">
                 {c.title}
@@ -165,6 +170,25 @@ export default function TeachingSection() {
             </li>
           ))}
         </ul>
+        {hiddenCount > 0 && (
+          <div className="editorial-footer" style={{ marginTop: '0.85rem', paddingTop: '0.7rem' }}>
+            <button
+              type="button"
+              className="contact-inline-btn"
+              onClick={() => setShowAllCourses(v => !v)}
+            >
+              {showAllCourses ? '[show fewer]' : `[show ${hiddenCount} more]`}
+            </button>
+            <a
+              href="https://github.com/tahamajs?tab=repositories"
+              target="_blank"
+              rel="noreferrer"
+              className="editorial-rss"
+            >
+              [all repos ↗]
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );
