@@ -160,7 +160,7 @@
     badge.textContent = `SELF-ATTESTED (UNSIGNED) ${tierLabel}`;
 
     const heading = document.createElement('h3');
-    heading.style.color = '#fafafa';
+    heading.style.color = 'var(--ink-strong)';
     heading.style.fontSize = '1.02rem';
     heading.style.margin = '0';
     heading.textContent = data.project

@@ -45,6 +45,8 @@
       --line-strong: rgba(28, 26, 23, 0.24);
       --topbar-bg: rgba(247, 244, 238, 0.92);
       --code-bg: rgba(28, 26, 23, 0.06);
+      --hover-bg: rgba(28, 26, 23, 0.045);
+      --active-tab-bg: rgba(28, 26, 23, 0.08);
       --accent: #4c6438;
     }
     html[data-theme="dark"] {
@@ -58,6 +60,8 @@
       --line-strong: rgba(255, 255, 255, 0.22);
       --topbar-bg: rgba(15, 14, 12, 0.9);
       --code-bg: rgba(255, 255, 255, 0.06);
+      --hover-bg: rgba(255, 255, 255, 0.04);
+      --active-tab-bg: rgba(255, 255, 255, 0.09);
       --accent: #b4c79c;
       color-scheme: dark;
     }
@@ -150,9 +154,9 @@
       font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--line-strong);
     }
     tr:last-child td { border-bottom: none; }
-    tr:target td { background: rgba(255,255,255,0.03); }
+    tr:target td { background: var(--hover-bg); }
     tbody tr[data-select-tier] { cursor: pointer; transition: background .15s; }
-    tbody tr[data-select-tier]:hover td { background: rgba(255,255,255,0.025); }
+    tbody tr[data-select-tier]:hover td { background: var(--hover-bg); }
     .lvl-code {
       font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 500;
       color: var(--ink-strong); white-space: nowrap;
@@ -186,7 +190,7 @@
       display: inline-flex; align-items: center; gap: 0.4rem;
       font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); cursor: pointer;
     }
-    .quick-chk input { accent-color: #d4d4d8; cursor: pointer; }
+    .quick-chk input { accent-color: var(--accent); cursor: pointer; }
     .quick-chk input:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .code-block {
@@ -204,7 +208,7 @@
       padding: 0.2rem 0.5rem; border-radius: 3px; cursor: pointer; transition: all .15s;
     }
     .fmt-tab:hover { color: var(--ink); }
-    .fmt-tab.active { color: var(--ink-strong); background: rgba(255,255,255,0.07); }
+    .fmt-tab.active { color: var(--ink-strong); background: var(--active-tab-bg); }
 
     .code-pre {
       font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--ink);
@@ -318,10 +322,10 @@
       <nav class="topbar-nav" aria-label="Policy navigation">
         <a href="#levels">Levels</a>
         <a href="#verify">Verify</a>
-        <button type="button" class="topbar-theme-btn" id="policy-theme-btn" aria-label="Toggle color theme">dark</button>
         <a href="#template">Quick Copy</a>
         <a href="#commitments">Commitments</a>
         <a href="./spec.html">For Developers</a>
+        <button type="button" class="topbar-theme-btn" id="policy-theme-btn" aria-label="Toggle color theme">dark</button>
       </nav>
     </div>
   </header>
@@ -476,7 +480,7 @@
     </details>
   </footer>
 
-  <script defer src="./policy.js?v=5"></script>
+  <script defer src="./policy.js?v=6"></script>
   <script>
     (function () {
       var btn = document.getElementById('policy-theme-btn');
