@@ -42,9 +42,9 @@ export default function PaperReaderModal({ paper, onClose, onCopyBib }) {
           <h2 className="paper-title">{paper.title}</h2>
           <div className="paper-meta" style={{ fontFamily: "'JetBrains Mono', monospace", display: 'flex', flexWrap: 'wrap', gap: '.45rem', alignItems: 'center' }}>
             <span>{formatShortDate(paper.date || paper.year)}</span>
-            <span style={{ color: 'var(--ed-olive)' }}>&amp;&amp;</span>
+            <span style={{ color: 'var(--muted)' }}>&middot;</span>
             <span style={{ color: 'var(--ed-rose)' }}>{paper.tag || paper.badge || 'research'}</span>
-            <span style={{ color: 'var(--ed-olive)' }}>&amp;&amp;</span>
+            <span style={{ color: 'var(--muted)' }}>&middot;</span>
             <span>{paper.authors || 'Mohammad Taha Majlesi'}</span>
           </div>
           <button className="modal-close" onClick={onClose} aria-label="Close"><i className="fas fa-times" /></button>

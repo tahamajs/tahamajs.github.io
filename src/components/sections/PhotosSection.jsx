@@ -6,113 +6,124 @@ import Modal from '../ui/Modal.jsx';
 const PHOTOS = [
   {
     id: '01-hero-stylish-warm',
-    src: 'assets/photos/01-hero-stylish-warm.webp?v=147',
+    src: 'assets/photos/01-hero-stylish-warm.webp?v=148',
     file: '01-hero-stylish-warm.webp',
     title: 'Hero Portrait',
     category: 'studio',
     tag: 'studio',
     location: 'Tehran, Iran',
-    specs: '800 × 800 · primary',
+    specs: '800 × 800 · 1:1',
     desc: 'Primary editorial profile portrait — Computer Engineering at University of Tehran & Co-Founder at Hoosha AI.',
   },
   {
     id: '02-warm-smile-window',
-    src: 'assets/photos/02-warm-smile-window.webp?v=147',
+    src: 'assets/photos/02-warm-smile-window.webp?v=148',
     file: '02-warm-smile-window.webp',
     title: 'Warm Smile by the Window',
     category: 'window',
     tag: 'window',
     location: 'Tehran, Iran',
-    specs: '960 × 1440 · soft daylight',
-    desc: 'Close-up portrait bathed in natural window light.',
+    specs: '960 × 1200 · 4:5',
+    desc: 'Close-up portrait bathed in natural window light with softened background.',
   },
   {
     id: '03-friendly-smile-direct',
-    src: 'assets/photos/03-friendly-smile-direct.webp?v=147',
+    src: 'assets/photos/03-friendly-smile-direct.webp?v=148',
     file: '03-friendly-smile-direct.webp',
     title: 'Direct Portrait',
     category: 'window',
     tag: 'window',
     location: 'Tehran, Iran',
-    specs: '960 × 1440 · natural',
-    desc: 'Direct, approachable portrait in soft ambient light.',
+    specs: '960 × 1200 · 4:5',
+    desc: 'Direct, approachable portrait with balanced highlights and soft ambient falloff.',
   },
   {
     id: '04-candid-warm-laugh',
-    src: 'assets/photos/04-candid-warm-laugh.webp?v=147',
+    src: 'assets/photos/04-candid-warm-laugh.webp?v=148',
     file: '04-candid-warm-laugh.webp',
     title: 'Candid Moment',
     category: 'window',
     tag: 'window',
     location: 'Tehran, Iran',
-    specs: '960 × 1440 · candid',
-    desc: 'Candid natural laugh captured in warm indoor lighting.',
+    specs: '960 × 1200 · 4:5',
+    desc: 'Candid natural laugh captured in warm golden indoor lighting.',
   },
   {
     id: '05-editorial-horizon',
-    src: 'assets/photos/05-editorial-horizon.webp?v=147',
+    src: 'assets/photos/05-editorial-horizon.webp?v=148',
     file: '05-editorial-horizon.webp',
     title: 'Editorial Horizon',
     category: 'editorial',
     tag: 'editorial',
     location: 'Tehran, Iran',
-    specs: '960 × 1440 · profile',
-    desc: 'Side-lit editorial portrait looking past the frame.',
+    specs: '960 × 1200 · 4:5',
+    desc: 'Side-lit editorial portrait looking past the frame with subtle vignette.',
+  },
+  {
+    id: '05-editorial-horizon-bw',
+    src: 'assets/photos/05-editorial-horizon-bw.webp?v=148',
+    file: '05-editorial-horizon-bw.webp',
+    title: 'Editorial Horizon (B&W)',
+    category: 'editorial',
+    tag: 'monochrome',
+    location: 'Tehran, Iran',
+    specs: '960 × 1200 · 4:5',
+    desc: 'Monochrome silver-gelatin edition of the horizon study with fine film grain.',
   },
   {
     id: '06-clean-composed',
-    src: 'assets/photos/06-clean-composed.webp?v=147',
+    src: 'assets/photos/06-clean-composed.webp?v=148',
     file: '06-clean-composed.webp',
     title: 'Composed Study',
     category: 'editorial',
     tag: 'editorial',
     location: 'Tehran, Iran',
-    specs: '960 × 1440 · calm',
-    desc: 'Clean, composed portrait study with balanced natural light.',
+    specs: '960 × 1200 · 4:5',
+    desc: 'Clean, composed portrait study with warm skin tones and muted backdrop.',
   },
   {
     id: '07-relaxed-portrait',
-    src: 'assets/photos/07-relaxed-portrait.webp?v=147',
+    src: 'assets/photos/07-relaxed-portrait.webp?v=148',
     file: '07-relaxed-portrait.webp',
     title: 'Relaxed Portrait',
     category: 'editorial',
     tag: 'editorial',
     location: 'Tehran, Iran',
-    specs: '960 × 1440 · relaxed',
-    desc: 'Relaxed portrait session with natural shadow falloff.',
+    specs: '960 × 1200 · 4:5',
+    desc: 'Relaxed portrait session with gentle contrast lift and soft background blur.',
   },
   {
     id: '08-minimal-side-gaze',
-    src: 'assets/photos/08-minimal-side-gaze.webp?v=147',
+    src: 'assets/photos/08-minimal-side-gaze.webp?v=148',
     file: '08-minimal-side-gaze.webp',
     title: 'Minimal Side Gaze',
     category: 'editorial',
     tag: 'editorial',
     location: 'Tehran, Iran',
-    specs: '960 × 1440 · minimal',
-    desc: 'Minimalist three-quarter portrait with restrained lighting.',
+    specs: '960 × 1200 · 4:5',
+    desc: 'Minimalist three-quarter portrait with opened shadows and restrained backdrop.',
   },
   {
     id: '09-daylight-confident',
-    src: 'assets/photos/09-daylight-confident.webp?v=147',
+    src: 'assets/photos/09-daylight-confident.webp?v=148',
     file: '09-daylight-confident.webp',
     title: 'Daylight Portrait',
     category: 'outdoor',
     tag: 'outdoor',
     location: 'Tehran, Iran',
-    specs: '960 × 1280 · daylight',
-    desc: 'Crisp outdoor daylight portrait.',
+    specs: '960 × 1200 · 4:5',
+    desc: 'Crisp outdoor daylight portrait with desaturated, softened stone backdrop.',
   },
   {
     id: '10-smart-glasses',
-    src: 'assets/photos/10-smart-glasses.webp?v=147',
+    src: 'assets/photos/10-smart-glasses.webp?v=148',
     file: '10-smart-glasses.webp',
     title: 'Glasses Portrait',
     category: 'studio',
     tag: 'studio',
     location: 'Tehran, Iran',
-    specs: '960 × 960 · square',
-    desc: 'Square headshot with glasses against clean marble stone.',
+    specs: '960 × 1200 · 4:5',
+    desc: 'Portrait with glasses — softened stone wall and controlled lens highlights.',
   },
 ];
 
@@ -157,7 +168,7 @@ export default function PhotosSection() {
       <SectionHead
         tag="Contact Sheet"
         title="Portraits &amp; Photo Album"
-        sub="Curated portrait archive — upright, color-balanced, and optimized in WebP."
+        sub="Curated 4:5 portrait archive — individually graded with subtle analog grain in WebP."
       />
 
       <div className="editorial-wrap album-wrap">
@@ -247,9 +258,9 @@ export default function PhotosSection() {
               <div className="lightbox-meta" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
                 <div style={{ display: 'flex', gap: '.45rem', alignItems: 'center', flexWrap: 'wrap', fontSize: '.74rem' }}>
                   <span style={{ color: 'var(--ed-rose)' }}>{currentPhoto.tag}</span>
-                  <span style={{ color: 'var(--ed-olive)' }}>&amp;&amp;</span>
+                  <span style={{ color: 'var(--muted)' }}>&middot;</span>
                   <span style={{ color: 'var(--muted)' }}>{currentPhoto.location}</span>
-                  <span style={{ color: 'var(--ed-olive)' }}>&amp;&amp;</span>
+                  <span style={{ color: 'var(--muted)' }}>&middot;</span>
                   <span style={{ color: 'var(--muted)' }}>{currentPhoto.specs}</span>
                 </div>
                 <span className="lightbox-counter">

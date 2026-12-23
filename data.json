@@ -54,7 +54,7 @@
     },
     {
       "name": "Computer_Architecture_LAB",
-      "title": "Computer Architecture LAB",
+      "title": "Computer Architecture Lab",
       "url": "https://github.com/tahamajs/Computer_Architecture_LAB",
       "lang": "Verilog",
       "stars": 2,
@@ -119,7 +119,7 @@
     },
     {
       "name": "Ethics_In_AI_Course",
-      "title": "Ethics In AI Course",
+      "title": "Ethics in AI Course",
       "url": "https://github.com/tahamajs/Ethics_In_AI_Course",
       "lang": "Jupyter Notebook",
       "stars": 2,
@@ -502,8 +502,8 @@
       "lang": "Jupyter Notebook",
       "stars": 0,
       "desc": "End-to-end time-series forecasting for NYC taxi demand: spatio-temporal feature engineering, XGBoost, LightGBM, LSTM, and Transformer models with 15-minute resolution demand prediction.",
-      "cat": "web",
-      "tag": "Software & Web",
+      "cat": "ai",
+      "tag": "ML & Time-Series",
       "icon": "fa-code",
       "isCourse": false,
       "uni": ""
