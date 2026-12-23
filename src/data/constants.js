@@ -27,7 +27,7 @@ export const SKILLS = [
   {
     cat: 'Compilers & Backend',
     proof: [
-      { tool: 'Java / Compilers',            work: 'Multi-phase SimpleLang compiler (type checking, semantic analysis, IR/code generation); TA at Sharif' },
+      { tool: 'Java / Compilers',            work: 'Multi-phase SimpleLang compiler (type checking, semantic analysis, IR/code generation)' },
       { tool: 'Django / DRF / Celery',       work: 'Production REST APIs, Redis/Celery async queues, PostgreSQL schemas, and bootcamp training at Quera' },
       { tool: 'Docker / Linux / CI',         work: 'Reproducible research environments, GitHub Actions workflows, Nginx deployment' },
     ],
@@ -39,11 +39,6 @@ export const TIMELINE = [
     year: '2025 – present',
     title: 'Hoosha AI (open-source collective)',
     desc: 'Built NeuralOps (PyPI) for attention surgery, trained SVD rank-adaptive linear attention and BlockDiffuse checkpoints, and published technical notes on Substack.',
-  },
-  {
-    year: 'oct 2025 – present',
-    title: 'Teaching Assistant, Sharif University of Technology',
-    desc: 'Compiler Programming (lexing, parsing, semantic checks, code generation) and Python under Dr. Zarei.',
   },
   {
     year: 'jul 2025 – feb 2026',
@@ -76,7 +71,6 @@ export const CONSTELLATION = [
   { id: 'core',     label: 'Taha Majlesi',   type: 'core',     x: 50, y: 50, desc: 'B.Sc. Computer Engineering @ University of Tehran · Open-source ML systems' },
   { id: 'hoosha',   label: 'Hoosha AI',      type: 'startup',  x: 24, y: 28, desc: 'Open-source attention surgery, SVD linear attention checkpoints, and BlockDiffuse on Hugging Face.' },
   { id: 'ut',       label: 'Univ. of Tehran',type: 'academic', x: 75, y: 28, desc: 'B.Sc. Computer Engineering (Sep 2022–Present, GPA 18.0/20) & multi-course TA since Sep 2023.' },
-  { id: 'sharif',   label: 'Sharif Univ.',   type: 'academic', x: 78, y: 72, desc: 'Teaching Assistant for Compiler Programming and Python under Dr. Zarei (Oct 2025–Present).' },
   { id: 'teias',    label: 'TeIAS & RIML',   type: 'science',  x: 22, y: 72, desc: 'Research Assistant in LLM explainability (TeIAS) and robust/interpretable ML (RIML Lab, Dr. Rohban & Dr. Jafari).' },
   { id: 'neural',   label: 'NeuralOps',      type: 'system',   x: 50, y: 16, desc: 'Correctness-gated platform for in-place attention surgery, compression, and hardware benchmarking (PyPI).' },
   { id: 'sub',      label: 'Substack (20)',  type: 'research', x: 50, y: 84, desc: '20 technical deep-dives covering linear attention, GRPO variants, Helion GPU kernels, and causal verification.' },
@@ -104,6 +98,6 @@ export const HIGHLIGHTS = [
   'OPEN-SOURCE ML',
   'NEURALOPS (PYPI)',
   'SVD LINEAR ATTENTION',
-  'UT & SHARIF TA',
+  'UNIVERSITY OF TEHRAN TA',
   'TEIAS & RIML LAB',
 ];

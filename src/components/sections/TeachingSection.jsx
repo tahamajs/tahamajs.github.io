@@ -36,22 +36,6 @@ const RESEARCH_AND_ENGINEERING = [
 
 const TEACHING_ROLES = [
   {
-    inst: 'Sharif University of Technology',
-    term: 'Oct 2025 – Present',
-    role: 'Teaching Assistant',
-    courses: [
-      {
-        name: 'Compiler Programming',
-        meta: 'Lexical analysis, parsing, type/semantic analysis, and code generation (SimpleLang coursework)',
-        href: 'https://github.com/tahamajs/Programming_Languages_and_Compiler_Theory_course',
-      },
-      {
-        name: 'Introduction to Programming with Python',
-        meta: 'Dr. Zarei · Code reviews, problem-solving labs, and troubleshooting sessions',
-      },
-    ],
-  },
-  {
     inst: 'University of Tehran',
     term: 'Sep 2023 – Present',
     role: 'Teaching Assistant (5 Courses)',
@@ -78,7 +62,7 @@ export default function TeachingSection() {
       <SectionHead
         tag="Research &amp; Teaching"
         title="Research, Industry &amp; Teaching Experience"
-        sub="Verified roles across TeIAS, RIML Lab, University of Tehran, Sharif University of Technology, and Quera."
+        sub="Verified roles across TeIAS, RIML Lab, University of Tehran, and Quera."
       />
 
       <div className="teaching-grid">

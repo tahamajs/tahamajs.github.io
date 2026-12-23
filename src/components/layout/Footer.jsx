@@ -15,7 +15,7 @@ export default function Footer({ onCli }) {
             decoding="async"
           />
           <img
-            src="assets/brand-mark.webp?v=158"
+            src="assets/brand-mark.webp?v=159"
             alt="TM monogram"
             className="site-signature"
             width="52"
