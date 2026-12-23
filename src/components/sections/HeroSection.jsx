@@ -31,8 +31,6 @@ export default function HeroSection({ onHire, onOpenProjects, onOpenPapers }) {
           <div className="hero-identity">
             <h1 className="hero-title">Mohammad Taha Majlesi</h1>
             <p className="hero-byline">
-              Founder, <a href="https://hooshaai.substack.com" target="_blank" rel="noreferrer">Hoosha AI</a>
-              <span aria-hidden="true">&middot;</span>
               University of Tehran
             </p>
           </div>
