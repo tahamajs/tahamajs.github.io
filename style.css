@@ -959,3 +959,20 @@ a.stat-cell:hover{background:rgba(255,255,255,0.03);}
 .footer-shortcut-hint kbd{background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:4px;padding:.08rem .35rem;font-size:.68rem;color:#e4e4e7;}
 .footer-cli-trigger{background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;transition:color .18s;}
 .footer-cli-trigger:hover{color:var(--ed-olive);}
+
+/* ── Karpathy-Style Chronological Log & Start-Here Reading Strip ── */
+.k-timeline{list-style:none;max-width:768px;margin:2rem auto 0;border-top:1px solid var(--border);}
+.k-tl-row{display:grid;grid-template-columns:155px 1fr;gap:1.25rem;padding:1.1rem 0;border-bottom:1px solid var(--border);align-items:baseline;}
+.k-tl-year{font-family:'JetBrains Mono',monospace;font-size:.73rem;color:var(--muted);white-space:nowrap;}
+.k-tl-title{font-family:'Inter',sans-serif;font-size:.94rem;font-weight:500;color:#f4f4f5;margin-bottom:.25rem;line-height:1.35;}
+.k-tl-desc{font-size:.84rem;color:var(--muted);line-height:1.6;}
+@media(max-width:640px){.k-tl-row{grid-template-columns:1fr;gap:.25rem;padding:.95rem 0;}}
+.start-here-box{margin-bottom:1.75rem;padding:1rem 1.15rem;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,0.015);}
+.start-here-label{display:block;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--ed-olive);letter-spacing:.05em;margin-bottom:.6rem;}
+.start-here-list{list-style:none;display:flex;flex-direction:column;gap:.35rem;}
+.start-here-link{width:100%;display:flex;align-items:baseline;gap:.65rem;background:none;border:none;text-align:left;padding:.25rem 0;color:rgba(244,244,245,0.88);font-family:'Newsreader',Georgia,serif;font-size:.98rem;cursor:pointer;transition:color .18s;}
+.start-here-link:hover{color:#fff;}
+.start-here-link:hover .start-here-title{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ed-olive);}
+.start-here-num{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);flex-shrink:0;}
+.start-here-title{flex:1;line-height:1.4;}
+.start-here-tag{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--ed-rose);flex-shrink:0;}

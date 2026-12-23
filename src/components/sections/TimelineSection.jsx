@@ -6,24 +6,20 @@ export default function TimelineSection() {
   return (
     <section id="experience" className="section fade-up">
       <SectionHead
-        tag="Trajectory"
-        title="Experience &amp; Milestones"
+        tag="timeline"
+        title="Experience &amp; Background"
       />
-      <div className="timeline">
+      <ol className="k-timeline">
         {TIMELINE.map((t, i) => (
-          <div key={i} className="tl-item">
-            <div className="tl-empty" />
-            <div className="tl-dot" style={{ borderColor: t.color, color: t.color }}>
-              <i className={`fas ${t.icon}`} />
+          <li key={i} className="k-tl-row">
+            <span className="k-tl-year">{t.year}</span>
+            <div className="k-tl-body">
+              <h4 className="k-tl-title">{t.title}</h4>
+              <p className="k-tl-desc">{t.desc}</p>
             </div>
-            <div className="tl-content">
-              <div className="tl-year">{t.year}</div>
-              <h4>{t.title}</h4>
-              <p>{t.desc}</p>
-            </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

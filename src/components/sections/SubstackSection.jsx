@@ -34,6 +34,23 @@ export default function SubstackSection({ articles, subSearch, setSubSearch, onS
     });
   }, [articles, activeCategory]);
 
+  const startHere = useMemo(() => {
+    const list = articles || [];
+    const picks = [];
+    const pickBy = (pred) => {
+      const found = list.find(a => !picks.includes(a) && pred(a));
+      if (found) picks.push(found);
+    };
+    pickBy(a => getArticleTag(a) === 'attention');
+    pickBy(a => getArticleTag(a) === 'alignment');
+    pickBy(a => getArticleTag(a) === 'kernels');
+    for (const a of list) {
+      if (picks.length >= 3) break;
+      if (!picks.includes(a)) picks.push(a);
+    }
+    return picks.slice(0, 3);
+  }, [articles]);
+
   const groupedByYear = useMemo(() => {
     const groups = {};
     for (const a of filtered) {
@@ -53,6 +70,31 @@ export default function SubstackSection({ articles, subSearch, setSubSearch, onS
       />
 
       <div className="editorial-wrap">
+        {startHere.length > 0 && (
+          <div className="start-here-box">
+            <span className="start-here-label">start here</span>
+            <ul className="start-here-list">
+              {startHere.map((a, idx) => (
+                <li key={a.link || a.title || idx}>
+                  <button
+                    type="button"
+                    className="start-here-link"
+                    onClick={() => onSelectPaper?.({
+                      ...a,
+                      tag: getArticleTag(a),
+                      badge: 'Substack Essay',
+                    })}
+                  >
+                    <span className="start-here-num">0{idx + 1}</span>
+                    <span className="start-here-title">{a.title}</span>
+                    <span className="start-here-tag">{getArticleTag(a)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {/* Folder Tabs */}
         <div className="editorial-tabs" role="tablist" aria-label="Essay categories">
           {CATEGORIES.map(c => (
