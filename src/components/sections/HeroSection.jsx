@@ -44,8 +44,7 @@ export default function HeroSection({ onHire, onOpenProjects, onOpenPapers }) {
         </p>
 
         <p className="hero-subtitle">
-          Focused on model efficiency, alignment, and low-level systems engineering. Selectively
-          open to ML systems and research engineering roles.
+          Studying computer engineering in Tehran and sharing what I build along the way.
         </p>
 
         <div className="hero-actions">
