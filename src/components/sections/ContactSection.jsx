@@ -8,7 +8,6 @@ const CONTACTS = [
   { icon: 'fas fa-newspaper',      href: 'https://hooshaai.substack.com',       label: 'Substack',     val: 'hooshaai.substack.com', color: '#ff6719' },
   { icon: 'fab fa-linkedin-in',    href: 'https://linkedin.com/in/tahamajlesi', label: 'LinkedIn',     val: '@tahamajlesi',          color: '#0a66c2' },
   { icon: 'fab fa-telegram-plane', href: 'https://t.me/tahamajlesii',           label: 'Telegram',     val: '@tahamajlesii',         color: '#229ed9' },
-  { icon: 'fas fa-envelope',       href: 'mailto:tahamajlesi@ut.ac.ir',         label: 'Email',        val: 'tahamajlesi@ut.ac.ir',  color: '#10b981' },
 ];
 
 export default function ContactSection({ onHire }) {

@@ -1,39 +1,12 @@
 // src/components/modals/PaperReaderModal.jsx
 import { useState, useEffect, useRef } from 'react';
+import { renderMathIn } from '../../utils/katex.js';
 
 function formatShortDate(dateStr) {
   if (!dateStr) return '2026';
   const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return String(dateStr);
   return `${m[1]} ${parseInt(m[2], 10)} ${parseInt(m[3], 10)}`;
-}
-
-let katexLoadPromise = null;
-
-function loadKatex() {
-  if (window.renderMathInElement) return Promise.resolve();
-  if (katexLoadPromise) return katexLoadPromise;
-
-  katexLoadPromise = new Promise((resolve) => {
-    const css = document.createElement('link');
-    css.rel = 'stylesheet';
-    css.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css';
-    document.head.appendChild(css);
-
-    const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js';
-    script.onload = () => {
-      const auto = document.createElement('script');
-      auto.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js';
-      auto.onload = resolve;
-      auto.onerror = resolve;
-      document.head.appendChild(auto);
-    };
-    script.onerror = resolve;
-    document.head.appendChild(script);
-  });
-
-  return katexLoadPromise;
 }
 
 export default function PaperReaderModal({ paper, onClose, onCopyBib }) {
@@ -48,21 +21,7 @@ export default function PaperReaderModal({ paper, onClose, onCopyBib }) {
     if (!paper || !mathRef.current) return;
     const text = (paper.abstract || '') + (paper.desc || '');
     if (!/\$|\\\(|\\\[/.test(text)) return;
-
-    let cancelled = false;
-    loadKatex().then(() => {
-      if (!cancelled && window.renderMathInElement && mathRef.current) {
-        window.renderMathInElement(mathRef.current, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false },
-            { left: '\\[', right: '\\]', display: true },
-            { left: '\\(', right: '\\)', display: false },
-          ],
-        });
-      }
-    });
-    return () => { cancelled = true; };
+    renderMathIn(mathRef.current);
   }, [paper, tab]);
 
   if (!paper) return null;

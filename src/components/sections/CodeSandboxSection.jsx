@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from 'react';
 import SectionHead from '../ui/SectionHead.jsx';
 import { CODE_TABS } from '../../data/codeSnippets.js';
+import { renderMathIn } from '../../utils/katex.js';
 
 /* --- Interactive Canvas Visualizers with Full Controls --- */
 
@@ -442,7 +443,7 @@ export default function CodeSandboxSection({ activeTab, setActiveTab, runOutput,
             )}
           </div>
 
-          <div className="sandbox-tutorial">
+          <div className="sandbox-tutorial" ref={el => { if (el) renderMathIn(el); }} key={activeTab}>
             <h4><i className="fas fa-graduation-cap" /> Deep Dive Learning &amp; Mathematical Rigor</h4>
             {activeTab === 'flow' && (
               <div>
@@ -455,7 +456,7 @@ export default function CodeSandboxSection({ activeTab, setActiveTab, runOutput,
             )}
             {activeTab === 'grpo' && (
               <div>
-                <p><b>Group Relative Policy Optimization (GRPO)</b> [DeepSeek R1, 2025] eliminates the memory-heavy Critic network by computing group-normalized advantage <i>A_i = (r_i - \mu_r) / \sigma_r</i> across <b>G={groupSize}</b> sampled rollouts:</p>
+                <p><b>Group Relative Policy Optimization (GRPO)</b> [DeepSeek R1, 2025] eliminates the memory-heavy Critic network by computing group-normalized advantage <i>A_i = (r_i - μ_r) / σ_r</i> across <b>G={groupSize}</b> sampled rollouts:</p>
                 <div style={{ background: 'rgba(0,0,0,0.3)', padding: '.6rem 1rem', borderRadius: '8px', margin: '.5rem 0', fontFamily: 'serif', color: 'var(--emerald)' }}>
                   {"$$\\mathcal{L}_{\\text{GRPO}} = -\\frac{1}{G} \\sum_{i=1}^G \\min\\left( \\frac{\\pi_\\theta}{\\pi_{old}} A_i, \\text{clip}\\left(\\frac{\\pi_\\theta}{\\pi_{old}}, 1-\\epsilon, 1+\\epsilon\\right) A_i \\right) + \\beta \\mathbb{D}_{\\text{KL}}(\\pi_\\theta \\| \\pi_{\\text{ref}})$$"}
                 </div>

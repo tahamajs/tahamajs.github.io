@@ -8,7 +8,7 @@ export default function HeroSection({ onHire, onOpenProjects }) {
         <div className="hero-inner fade-up">
           <div className="avatar-wrap">
             <picture>
-              <source srcSet="assets/avatar.webp?v=142" type="image/webp" />
+              <source srcSet="assets/avatar.webp?v=145" type="image/webp" />
               <img
                 src="assets/avatar.jpg?v=142"
                 alt="Mohammad Taha Majlesi"

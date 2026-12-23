@@ -1,4 +1,5 @@
 // src/components/sections/ProjectsSection.jsx
+import { useState } from 'react';
 import SectionHead from '../ui/SectionHead.jsx';
 
 const POLICY_COLORS = {
@@ -98,13 +99,14 @@ const FEATURED_SYSTEMS = [
 ];
 
 function RepoCard({ r }) {
+  const icon = r.cat === 'ai' ? 'fas fa-brain' : r.cat === 'systems' ? 'fas fa-microchip' : r.cat === 'web' ? 'fas fa-globe' : 'fas fa-graduation-cap';
   return (
     <a href={r.url} target="_blank" rel="noreferrer" className="bento-card">
       <div className="bento-tag">
-        <i className={r.cat === 'ai' ? 'fas fa-brain' : r.cat === 'systems' ? 'fas fa-microchip' : 'fas fa-book'} />
+        <i className={icon} />
         {r.tag}
       </div>
-      <h3 className="bento-title">{r.name}</h3>
+      <h3 className="bento-title">{r.title || r.name}</h3>
       <p className="bento-desc">{r.desc}</p>
       <div className="bento-footer">
         <span className="bento-pill" style={{ color: '#e4e4e7', borderColor: 'rgba(255,255,255,0.16)' }}>{r.lang}</span>
@@ -139,6 +141,50 @@ function RepoCard({ r }) {
           </span>
         )}
       </div>
+    </a>
+  );
+}
+
+function HfCard({ h }) {
+  const [copied, setCopied] = useState(false);
+  const isModel = (h.type || '').toLowerCase() === 'model';
+  const copyCode = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!h.code) return;
+    navigator.clipboard.writeText(h.code);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+  return (
+    <a href={h.url} target="_blank" rel="noreferrer" className="hf-card">
+      <div
+        className="hf-type"
+        style={{
+          color: isModel ? '#93c5fd' : '#d89bb0',
+          background: isModel ? 'rgba(147,197,253,0.08)' : 'rgba(216,155,176,0.08)',
+          borderColor: isModel ? 'rgba(147,197,253,0.22)' : 'rgba(216,155,176,0.22)',
+        }}
+      >
+        <i className={isModel ? 'fas fa-cube' : 'fas fa-database'} /> {isModel ? 'MODEL' : 'DATASET'}
+      </div>
+      <div className="hf-id">{h.id}</div>
+      {(h.dls || h.likes || h.upd) && (
+        <div className="hf-meta">
+          {h.dls && <span><i className="fas fa-download" /> {h.dls}</span>}
+          {h.likes && <span><i className="fas fa-heart" /> {h.likes}</span>}
+          {h.upd && <span><i className="fas fa-clock" /> {h.upd}</span>}
+        </div>
+      )}
+      {h.code && (
+        <div className="hf-code-wrap">
+          <div className="hf-code">{h.code}</div>
+          <button type="button" className="hf-copy-btn" onClick={copyCode} aria-label="Copy snippet" title="Copy code">
+            <i className={copied ? 'fas fa-check' : 'fas fa-copy'} />
+          </button>
+        </div>
+      )}
+      <div className="hf-link">Open on Hugging Face <i className="fas fa-arrow-right" /></div>
     </a>
   );
 }
@@ -222,6 +268,7 @@ export default function ProjectsSection({
             <button className={`filter-btn ${filter === 'course' ? 'active' : ''}`} onClick={() => setFilter('course')}>University Courses ({counts.course})</button>
             <button className={`filter-btn ${filter === 'ai' ? 'active' : ''}`} onClick={() => setFilter('ai')}>ML &amp; Generative AI ({counts.ai})</button>
             <button className={`filter-btn ${filter === 'systems' ? 'active' : ''}`} onClick={() => setFilter('systems')}>Systems &amp; Architecture ({counts.systems})</button>
+            <button className={`filter-btn ${filter === 'web' ? 'active' : ''}`} onClick={() => setFilter('web')}>Software &amp; Web ({counts.web})</button>
           </div>
 
           <div className="bento">
@@ -245,30 +292,7 @@ export default function ProjectsSection({
             </a>
           </div>
           <div className="hf-grid">
-            {hfAssets.map((h, i) => (
-              <a key={h.id || i} href={h.url} target="_blank" rel="noreferrer" className="hf-card">
-                <div
-                  className="hf-type"
-                  style={{
-                    color: h.type === 'Model' ? '#60a5fa' : '#a78bfa',
-                    background: h.type === 'Model' ? 'rgba(96,165,250,0.08)' : 'rgba(167,139,250,0.08)',
-                    borderColor: h.type === 'Model' ? 'rgba(96,165,250,0.15)' : 'rgba(167,139,250,0.15)',
-                  }}
-                >
-                  <i className={h.type === 'Model' ? 'fas fa-cube' : 'fas fa-database'} /> {h.type}
-                </div>
-                <div className="hf-id">{h.id}</div>
-                {(h.dls || h.likes || h.upd) && (
-                  <div className="hf-meta">
-                    {h.dls && <span><i className="fas fa-download" /> {h.dls}</span>}
-                    {h.likes && <span><i className="fas fa-heart" /> {h.likes}</span>}
-                    {h.upd && <span><i className="fas fa-clock" /> {h.upd}</span>}
-                  </div>
-                )}
-                {h.code && <div className="hf-code">{h.code}</div>}
-                <div className="hf-link">Open on Hugging Face <i className="fas fa-arrow-right" /></div>
-              </a>
-            ))}
+            {hfAssets.map((h, i) => <HfCard key={h.id || i} h={h} />)}
           </div>
         </>
       )}

@@ -10,12 +10,12 @@ const EDGES = [
 ];
 
 const TYPE_COLORS = {
-  core:     '#00f0ff',
-  startup:  '#8a2be2',
-  academic: '#10b981',
-  system:   '#f59e0b',
-  science:  '#60a5fa',
-  research: '#f43f5e',
+  core:     '#a3be8c',
+  startup:  '#a78bfa',
+  academic: '#6ee7b7',
+  system:   '#fbbf24',
+  science:  '#93c5fd',
+  research: '#d89bb0',
 };
 
 export default function ConstellationSection({ beep }) {
@@ -65,8 +65,8 @@ export default function ConstellationSection({ beep }) {
             return (
               <line key={i}
                 x1={aPos.x} y1={aPos.y} x2={bPos.x} y2={bPos.y}
-                stroke={isActive ? '#00f0ff' : 'rgba(255,255,255,0.08)'}
-                strokeWidth={isActive ? 1.5 : 0.8}
+                stroke={isActive ? '#a3be8c' : 'rgba(255,255,255,0.16)'}
+                strokeWidth={isActive ? 1.8 : 1}
                 style={{ transition: 'all 0.3s' }}
               />
             );

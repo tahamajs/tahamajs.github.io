@@ -57,8 +57,20 @@ export default function App({ initialData }) {
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [selectedPaper, setSelectedPaper] = useState(null);
   const [bibtexPub, setBibtexPub] = useState(null);
+  const [showBackTop, setShowBackTop] = useState(false);
 
   const [toast, showToast] = useToast();
+
+  useEffect(() => {
+    const onScroll = () => setShowBackTop(window.scrollY > 400);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pageView]);
 
   const setPageView = useCallback((view) => {
     const next = VALID_VIEWS.includes(view) ? view : 'overview';
@@ -304,7 +316,7 @@ export default function App({ initialData }) {
       <Footer />
 
       <button
-        className="back-top-btn"
+        className={`back-top-btn ${showBackTop ? 'visible' : ''}`}
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Back to top"
       >

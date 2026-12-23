@@ -8,7 +8,7 @@
       "stars": 21,
       "desc": "Complete lecture slides, assignments, code notebooks, reports and reference papers for the Deep Generative Models course at University of Tehran. Covers VAEs, GANs, Diffusion Models, Flow Matching.",
       "cat": "course",
-      "tag": "🎓 UT: Deep Generative Models",
+      "tag": "UT: Deep Generative Models",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -21,7 +21,7 @@
       "stars": 8,
       "desc": "NLP projects completed as assignments for the NLP course at Sharif University of Technology. Includes text classification, seq2seq, transformers, BERT fine-tuning, and named entity recognition.",
       "cat": "course",
-      "tag": "🎓 Sharif: Natural Language Processing",
+      "tag": "Sharif: Natural Language Processing",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "Sharif"
@@ -34,7 +34,7 @@
       "stars": 3,
       "desc": "Comprehensive archive of Computer Networks course materials including socket programming, TCP/UDP simulations, HTTP server implementation, and routing algorithm experiments at University of Tehran.",
       "cat": "course",
-      "tag": "🎓 UT: Computer Networks",
+      "tag": "UT: Computer Networks",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -47,7 +47,7 @@
       "stars": 2,
       "desc": "Advanced deep learning concepts: CNNs, RNNs, LSTMs, attention mechanisms, transformers from scratch, batch normalization, regularization, and transfer learning. University of Tehran Neural Networks course.",
       "cat": "course",
-      "tag": "🎓 UT: Deep Learning",
+      "tag": "UT: Deep Learning",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -60,7 +60,7 @@
       "stars": 2,
       "desc": "Complete implementation of a pipelined ARM processor with hazard detection, data forwarding, branch prediction, and memory hierarchy. Full Verilog RTL design with ModelSim simulations.",
       "cat": "course",
-      "tag": "🎓 UT: Computer Architecture",
+      "tag": "UT: Computer Architecture",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -73,7 +73,7 @@
       "stars": 2,
       "desc": "Assignments for Trustworthy AI course: adversarial robustness, differential privacy, fairness metrics, model interpretability (SHAP, LIME), and certified defenses against adversarial attacks.",
       "cat": "course",
-      "tag": "🎓 UT: Trustworthy AI",
+      "tag": "UT: Trustworthy AI",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -86,7 +86,7 @@
       "stars": 1,
       "desc": "Final project for LLMs course at UT: fine-tuning Mistral-7B with QLoRA on Persian instruction data, implementing RLHF pipeline with reward model training and PPO alignment.",
       "cat": "course",
-      "tag": "🎓 UT: LLMs Final Project",
+      "tag": "UT: LLMs Final Project",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -99,7 +99,7 @@
       "stars": 2,
       "desc": "Complete coursework for Data Science at University of Tehran: exploratory analysis, feature engineering, scikit-learn pipelines, XGBoost, ensemble methods, and end-to-end ML projects.",
       "cat": "course",
-      "tag": "🎓 UT: Data Science",
+      "tag": "UT: Data Science",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -112,7 +112,7 @@
       "stars": 2,
       "desc": "Software Engineering course assignments covering design patterns, UML modeling, software testing (unit, integration, e2e), CI/CD pipelines, and agile methodology case studies.",
       "cat": "course",
-      "tag": "🎓 UT: Software Engineering II",
+      "tag": "UT: Software Engineering II",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -125,7 +125,7 @@
       "stars": 2,
       "desc": "Full set of AI Ethics course materials: bias auditing, fairness in ML systems, interpretability tools, GDPR compliance analysis, and case studies on autonomous systems ethics.",
       "cat": "course",
-      "tag": "🎓 UT: AI Ethics",
+      "tag": "UT: AI Ethics",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -138,7 +138,7 @@
       "stars": 6,
       "desc": "ML assignments and final project from University of Tehran: regression, classification, SVM, kernel methods, Gaussian processes, Bayesian ML, and ensemble learning with full theoretical derivations.",
       "cat": "course",
-      "tag": "🎓 UT: Machine Learning",
+      "tag": "UT: Machine Learning",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -151,7 +151,7 @@
       "stars": 1,
       "desc": "Comprehensive DRL assignments at Sharif University: DQN, PPO, SAC, multi-agent RL, reward shaping, model-based RL, and implementation of GRPO policy optimization from scratch.",
       "cat": "course",
-      "tag": "🎓 Sharif: Deep Reinforcement Learning",
+      "tag": "Sharif: Deep Reinforcement Learning",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "Sharif"
@@ -164,7 +164,7 @@
       "stars": 1,
       "desc": "Advanced hands-on assignments for Systems 2 in AI: distributed training (DDP, FSDP), GPU memory optimization, quantization, pruning, knowledge distillation, and inference serving.",
       "cat": "course",
-      "tag": "🎓 UT: Systems 2 in AI",
+      "tag": "UT: Systems 2 in AI",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -177,7 +177,7 @@
       "stars": 2,
       "desc": "Operating systems lab using xv6 Unix-like OS: process scheduling (CFS, MLFQ), virtual memory management, file system extensions, IPC mechanisms, and custom system call implementations.",
       "cat": "course",
-      "tag": "🎓 UT: Operating Systems Lab",
+      "tag": "UT: Operating Systems Lab",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -190,7 +190,7 @@
       "stars": 3,
       "desc": "C++ advanced programming assignments: STL internals, template meta-programming, RAII, smart pointers, concurrency (threads, mutexes, atomics), and custom allocator implementations.",
       "cat": "course",
-      "tag": "🎓 UT: Advanced Programming",
+      "tag": "UT: Advanced Programming",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -203,7 +203,7 @@
       "stars": 1,
       "desc": "Agents and search algorithms: BFS, DFS, A*, IDA*, adversarial search (minimax, alpha-beta), constraint satisfaction problems, and arc consistency (AC-3) with complete visualizations.",
       "cat": "course",
-      "tag": "🎓 UT: Artificial Intelligence",
+      "tag": "UT: Artificial Intelligence",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -216,7 +216,7 @@
       "stars": 1,
       "desc": "Probabilistic graphical models: Bayesian networks, inference (variable elimination, belief propagation), Hidden Markov Models, Viterbi decoding, and Baum-Welch parameter estimation.",
       "cat": "course",
-      "tag": "🎓 UT: Artificial Intelligence",
+      "tag": "UT: Artificial Intelligence",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -229,7 +229,7 @@
       "stars": 1,
       "desc": "Unsupervised learning: k-means, DBSCAN, hierarchical clustering, PCA, t-SNE, UMAP, dimensionality reduction, and feature engineering for high-dimensional data with full visualizations.",
       "cat": "course",
-      "tag": "🎓 UT: Artificial Intelligence",
+      "tag": "UT: Artificial Intelligence",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -242,7 +242,7 @@
       "stars": 1,
       "desc": "ML optimization and evaluation: gradient descent variants, learning rate schedules, cross-validation, bias-variance tradeoff, hyperparameter tuning, and ROC/AUC analysis.",
       "cat": "course",
-      "tag": "🎓 UT: Artificial Intelligence",
+      "tag": "UT: Artificial Intelligence",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -255,7 +255,7 @@
       "stars": 1,
       "desc": "Neural network fundamentals and NLP: backpropagation from scratch, word embeddings (Word2Vec, GloVe), RNNs, attention mechanisms, and text classification with transformer encoders.",
       "cat": "course",
-      "tag": "🎓 UT: Artificial Intelligence",
+      "tag": "UT: Artificial Intelligence",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -268,7 +268,7 @@
       "stars": 4,
       "desc": "Full 2D platformer game built in C++ with SFML: physics engine, collision detection, sprite animation, level editor, enemy AI with pathfinding, and complete game state management.",
       "cat": "course",
-      "tag": "🎓 UT: Advanced Programming Project",
+      "tag": "UT: Advanced Programming Project",
       "icon": "fa-graduation-cap",
       "isCourse": true,
       "uni": "UT"
@@ -741,14 +741,6 @@
       "downloads": 6,
       "url": "https://huggingface.co/tahamajs/LLaMA-3-2-LoRA-EmotionTune-Full",
       "code": "from peft import AutoPeftModelForCausalLM\nmodel = AutoPeftModelForCausalLM.from_pretrained(\"tahamajs/LLaMA-3-2-LoRA-EmotionTune-Full\")"
-    },
-    {
-      "id": "tahamajs/results",
-      "type": "model",
-      "likes": 2,
-      "downloads": 2,
-      "url": "https://huggingface.co/tahamajs/results",
-      "code": "from transformers import AutoModel\nmodel = AutoModel.from_pretrained(\"tahamajs/results\")"
     },
     {
       "id": "tahamajs/distilbert-base-uncased-sequence-classification-imdb-v1",

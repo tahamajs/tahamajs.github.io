@@ -83,7 +83,8 @@ jobs:
               clean_desc = html.unescape(clean_desc)
               clean_desc = re.sub(r'\s+', ' ', clean_desc).strip()
               if len(clean_desc) > 200:
-                  clean_desc = clean_desc[:197] + '...'
+                  trimmed = clean_desc[:200].rsplit(' ', 1)[0]
+                  clean_desc = (trimmed or clean_desc[:197]).rstrip('.,;:') + '...'
 
               articles.append({
                   'title': title,
