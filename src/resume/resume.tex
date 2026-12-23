@@ -1,11 +1,28 @@
 \documentclass[letterpaper,10pt]{article}
 
-\usepackage[top=0.34in,bottom=0.30in,left=0.42in,right=0.42in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=0.40in,bottom=0.38in,left=0.48in,right=0.48in]{geometry}
 \usepackage{titlesec}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
 \usepackage[english]{babel}
+
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{muted}{HTML}{4A4A4A}
+\definecolor{rulecol}{HTML}{C8C4BC}
+\definecolor{linkcol}{HTML}{2B4C3F}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkcol,
+  linkcolor=linkcol,
+  pdfauthor={Mohammad Taha Majlesi},
+  pdftitle={Mohammad Taha Majlesi — Resume},
+}
 
 \pagestyle{empty}
 \urlstyle{same}
@@ -14,57 +31,59 @@
 \setlength{\tabcolsep}{0in}
 
 \titleformat{\section}{
-  \vspace{-8pt}\scshape\raggedright\normalsize\bfseries
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+  \vspace{-6pt}\scshape\raggedright\large\color{ink}
+}{}{0em}{}[{\color{rulecol}\titlerule[0.5pt]}\vspace{-3.5pt}]
 
 \newcommand{\resumeItem}[1]{
-  \item\small{{#1 \vspace{-1pt}}}
+  \item\small{#1}
 }
 
 \newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.99\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & \small{#2} \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-6pt}
+  \vspace{0pt}\item
+    \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \small\color{muted}{#2} \\
+      \textit{\small\color{muted}{#3}} & \textit{\small\color{muted}{#4}} \\
+    \end{tabular*}\vspace{-3.5pt}
 }
 
 \newcommand{\resumeProjectHeading}[2]{
-  \vspace{-1pt}\item
-    \begin{tabular*}{0.99\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & \small#2 \\
-    \end{tabular*}\vspace{-6pt}
+  \vspace{0pt}\item
+    \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small\color{muted}{#2} \\
+    \end{tabular*}\vspace{-3.5pt}
 }
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.1in, label={}, itemsep=1.5pt, parsep=0pt, topsep=2pt]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-2pt}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in, itemsep=1pt, parsep=0pt, topsep=1.5pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.04in, label={}, itemsep=1.2pt, parsep=0pt, topsep=1.5pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-3pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in, label=\raisebox{0.15ex}{\tiny$\bullet$}, itemsep=0.6pt, parsep=0pt, topsep=1pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-3pt}}
 
 \begin{document}
+\color{ink}
 
 \begin{center}
-    {\LARGE \scshape Mohammad Taha Majlesi} \\[3pt]
+    {\LARGE \bfseries Mohammad Taha Majlesi} \\[2.5pt]
+    {\small\color{muted} ML Systems \;\textbar\; Attention Efficiency \;\textbar\; Post-Training (GRPO) \;\textbar\; Open-Source Research} \\[3pt]
     \small
     Tehran, Iran \;\textbar\;
     \href{mailto:tahamajlesi@ut.ac.ir}{tahamajlesi@ut.ac.ir} \;\textbar\;
     \href{https://tahamajlesi.me}{tahamajlesi.me} \;\textbar\;
     \href{https://tahamajlesi.me/ai-policy/}{AI Policy (TM-AIP v1.2)} \\[1.5pt]
     \href{https://github.com/tahamajs}{github.com/tahamajs} \;\textbar\;
-    \href{https://pypi.org/project/neuralops/}{pypi.org/project/neuralops} \;\textbar\;
+    \href{https://pypi.org/user/tahamajs/}{pypi.org/user/tahamajs} \;\textbar\;
     \href{https://linkedin.com/in/tahamajlesi}{linkedin.com/in/tahamajlesi} \;\textbar\;
     \href{https://huggingface.co/Hooshaai}{huggingface.co/Hooshaai} \;\textbar\;
     \href{https://hooshaai.substack.com}{hooshaai.substack.com}
 \end{center}
-\vspace{-6pt}
+\vspace{-7pt}
 
 \section{Education}
 \resumeSubHeadingListStart
   \resumeSubheading
     {University of Tehran}{Tehran, Iran}
-    {B.Sc. in Computer Engineering \textbar\ GPA: 18.0 / 20}{Sep 2022 -- Present (Expected 2026)}
+    {B.Sc. in Computer Engineering \;\textbar\; GPA: 18.0 / 20}{Sep 2022 -- Present}
     \resumeItemListStart
-      \resumeItem{\textbf{Coursework:} Deep Generative Models, Large Language Models, Deep RL, Distributed Optimization \& Learning, System 2 AI, Machine Learning, Computer Vision, Operating Systems, Compiler Theory.}
+      \resumeItem{\textbf{Relevant Coursework:} Deep Generative Models, Large Language Models, Deep RL, Distributed Optimization \& Learning, System 2 AI, Machine Learning, Computer Vision, Operating Systems, Compiler Theory.}
     \resumeItemListEnd
 \resumeSubHeadingListEnd
 
@@ -74,18 +93,18 @@
     {Tehran Institute for Advanced Studies (TeIAS)}{Tehran, Iran}
     {Research Assistant}{Jul 2025 -- Feb 2026}
     \resumeItemListStart
-      \resumeItem{Investigated LLM explainability via internal attention patterns and built time-series forecasting pipelines; curated and published the \href{https://huggingface.co/datasets/tahamajs/bitcoin-individual-news-dataset}{\texttt{bitcoin-individual-news-dataset}} benchmark on Hugging Face.}
+      \resumeItem{Investigated \textbf{LLM explainability} via internal attention patterns and built time-series forecasting pipelines; curated and released the \href{https://huggingface.co/datasets/tahamajs/bitcoin-individual-news-dataset}{\texttt{bitcoin-individual-news-dataset}} benchmark on Hugging Face.}
     \resumeItemListEnd
 
   \resumeSubheading
     {Robust \& Interpretable Machine Learning Lab (RIML)}{Tehran, Iran}
-    {Research Assistant (Supervised by Dr. Rohban \& Dr. Jafari)}{Jun 2025 -- Oct 2025}
+    {Research Assistant --- Advisors: Dr. M. H. Rohban \& Dr. Jafari}{Jun 2025 -- Oct 2025}
     \resumeItemListStart
-      \resumeItem{Studied spurious correlations and shortcut learning on \textbf{Waterbirds} using task-vector editing (\texttt{shortcut\_patcher}), PCA/CCA representation probing, gradient-alignment analysis, and worst-group accuracy evaluation (\href{https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic}{Code}).}
+      \resumeItem{Studied spurious correlations and shortcut learning on \textbf{Waterbirds} via task-vector editing (\texttt{shortcut\_patcher}), PCA/CCA representation probing, gradient-alignment diagnostics, and worst-group accuracy evaluation (\href{https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic}{Code}).}
     \resumeItemListEnd
 
   \resumeSubheading
-    {University of Tehran --- ECE Department}{Tehran, Iran}
+    {University of Tehran --- Department of Electrical \& Computer Engineering}{Tehran, Iran}
     {Teaching Assistant (5 Courses)}{Sep 2023 -- Present}
     \resumeItemListStart
       \resumeItem{\textbf{Graduate ML \& AI:} TA for Master's Machine Learning (Dr. Aboalghasemi, Dr. Arrabi) and Artificial Intelligence (Prof. Yaghoob Zadeh, Dr. Fadaei).}
@@ -96,35 +115,35 @@
     {Quera}{Tehran, Iran}
     {Django Software Engineer Intern}{Jul 2023 -- Dec 2023}
     \resumeItemListStart
-      \resumeItem{Built Django/DRF REST APIs with Celery/Redis async workers, PostgreSQL schemas, and Docker/Nginx deployments (\href{https://github.com/tahamajs/Course-Selection-System_Project}{Code}); mentored bootcamp learners in Python.}
+      \resumeItem{Built \textbf{Django/DRF REST APIs} with Celery/Redis async workers, PostgreSQL schemas, and Docker/Nginx deployments (\href{https://github.com/tahamajs/Course-Selection-System_Project}{Code}); mentored bootcamp learners in Python and backend engineering.}
     \resumeItemListEnd
 \resumeSubHeadingListEnd
 
 \section{Selected Systems \& Research Projects}
 \resumeSubHeadingListStart
   \resumeProjectHeading
-    {\textbf{NeuralOps} \textbar\ \emph{PyTorch, CUDA C++, Triton JIT} \;\textbar\; \href{https://github.com/tahamajs/NeuralOps}{GitHub} \textbar\ \href{https://pypi.org/project/neuralops/}{PyPI (v2.1.0)}}{2025 -- 2026}
+    {\textbf{NeuralOps} \;\textbar\; \emph{PyTorch, CUDA C++, Triton JIT} \;\textbar\; \href{https://github.com/tahamajs/NeuralOps}{GitHub} \textbar\ \href{https://pypi.org/project/neuralops/}{PyPI (v2.1.0)}}{2025 -- 2026}
     \resumeItemListStart
-      \resumeItem{Built an in-place attention surgery and compression library organizing \textbf{118} attention modules and \textbf{89} compression engines across a CUDA C++ $\rightarrow$ Triton JIT $\rightarrow$ PyTorch fallback hierarchy, with automated forward/gradient verification checks.}
-      \resumeItem{In-repo FP16 profiling ($B{=}1$, 125M/GPT-2, \texttt{max\_memory\_allocated}): \textbf{0.25\,GB} constant-state subquadratic VRAM vs. \textbf{12.34\,GB} quadratic at $T{=}16$K and \textbf{18.40\,GB} at $T{=}32$K.}
+      \resumeItem{Engineered an in-place attention surgery and compression library organizing \textbf{118} attention modules and \textbf{89} compression engines across a \textbf{CUDA C++ $\rightarrow$ Triton JIT $\rightarrow$ PyTorch} fallback hierarchy with automated forward/autograd verification checks.}
+      \resumeItem{In-repo FP16 profiling ($B{=}1$, 125M/GPT-2, \texttt{max\_memory\_allocated}): \textbf{0.25\,GB} constant-state subquadratic VRAM vs. \textbf{12.34\,GB} quadratic at $T{=}16\mathrm{K}$ and \textbf{18.40\,GB} at $T{=}32\mathrm{K}$.}
     \resumeItemListEnd
 
   \resumeProjectHeading
-    {\textbf{SVD \& PADRe Attention Compression} \textbar\ \emph{PyTorch, Hugging Face} \;\textbar\; \href{https://huggingface.co/Hooshaai}{Checkpoints}}{2025 -- 2026}
+    {\textbf{SVD \& PADRe Attention Compression} \;\textbar\; \emph{PyTorch, Hugging Face} \;\textbar\; \href{https://huggingface.co/Hooshaai}{Checkpoints}}{2025 -- 2026}
     \resumeItemListStart
-      \resumeItem{Evaluated activation-aware rank-adaptive SVD and PADRe attention surgery on a single 24\,GB RTX 3090: \textbf{LLaVA-Qwen-0.5B} achieved \textbf{66.88\%} (full) and \textbf{65.62\%} (PADRe) vs. \textbf{63.75\%} teacher on ScienceQA; adaptive-rank SVD \textbf{RoBERTa} reached \textbf{79.47\%} on SST-2.}
+      \resumeItem{Evaluated activation-aware rank-adaptive SVD and PADRe attention surgery on a single 24\,GB RTX 3090: \textbf{LLaVA-Qwen-0.5B} (ScienceQA, $18/24$ layers) reached \textbf{66.88\%} post-KD (full) and \textbf{65.62\%} (PADRe) vs. \textbf{63.75\%} teacher (\textbf{32.50\%} zero-shot); \textbf{RoBERTa-base} (\texttt{adaptive\_ranks}, SST-2) reached \textbf{79.47\%} at \textbf{1.19$\times$} param compression ($124.6\mathrm{M}\!\rightarrow\!105.1\mathrm{M}$, \textbf{69.11\%} FLOPs reduction).}
     \resumeItemListEnd
 
   \resumeProjectHeading
-    {\textbf{GSM8K Reasoning: QLoRA SFT vs. GRPO} \textbar\ \emph{PyTorch, TRL, Unsloth, PEFT} \;\textbar\; \href{https://github.com/tahamajs/FineTuning-4B-LLM-GSM8k-GRPO-SFT}{GitHub}}{2026}
+    {\textbf{GSM8K Reasoning: QLoRA SFT vs. GRPO} \;\textbar\; \emph{PyTorch, TRL, Unsloth, PEFT} \;\textbar\; \href{https://github.com/tahamajs/FineTuning-4B-LLM-GSM8k-GRPO-SFT}{GitHub}}{2026}
     \resumeItemListStart
-      \resumeItem{Implemented a two-stage post-training pipeline on \textbf{Qwen/Qwen3-4B} (4-bit QLoRA, LoRA rank \textbf{64}, cosine LR, bf16) comparing SFT against GRPO on \texttt{openai/gsm8k} with multi-signal formatting and answer-correctness rewards.}
+      \resumeItem{Built a reproducible two-stage post-training pipeline on \textbf{Qwen/Qwen3-4B} (4-bit QLoRA, rank \textbf{64}, cosine LR, bf16) comparing SFT against GRPO on \texttt{openai/gsm8k} with multi-signal formatting and answer-correctness rewards.}
     \resumeItemListEnd
 
   \resumeProjectHeading
-    {\textbf{Generative Models, Compilers \& Systems} \textbar\ \emph{PyTorch, Java, Verilog, C} \;\textbar\; \href{https://github.com/tahamajs?tab=repositories}{Repos}}{2023 -- 2026}
+    {\textbf{Generative Models, Compilers \& Systems} \;\textbar\; \emph{PyTorch, Java, Verilog, C} \;\textbar\; \href{https://github.com/tahamajs?tab=repositories}{Repos}}{2023 -- 2026}
     \resumeItemListStart
-      \resumeItem{Conditional Flow Matching, DDPM/RealNVP, and Selective Amnesia VAE unlearning; multi-phase SimpleLang compiler (Java), 5-stage pipelined ARM CPU (Verilog), modified \texttt{xv6} OS labs, and Persian Ganjoor/Ezafe NLP pipelines.}
+      \resumeItem{Implemented Conditional Flow Matching, DDPM/RealNVP, and Selective Amnesia VAE unlearning; multi-phase SimpleLang compiler (Java), 5-stage pipelined ARM CPU (Verilog), modified \texttt{xv6} OS labs, and Persian Ganjoor/Ezafe NLP pipelines.}
     \resumeItemListEnd
 \resumeSubHeadingListEnd
 
@@ -139,7 +158,7 @@
 \resumeSubHeadingListStart
   \resumeItem{\textbf{Languages:} Python, C++, C, Java, SQL, Verilog / SystemVerilog.}
   \resumeItem{\textbf{ML \& Post-Training:} PyTorch, Transformers, Hugging Face, PEFT/LoRA, TRL, Unsloth, Deep Generative Models, Deep RL.}
-  \resumeItem{\textbf{GPU \& Systems:} CUDA C++, OpenAI Triton, \texttt{torch.compile}, CUDA memory profiling, Docker, Linux, GitHub Actions, PostgreSQL, Django/DRF, Redis/Celery.}
+  \resumeItem{\textbf{GPU, Systems \& Backend:} CUDA C++, OpenAI Triton, \texttt{torch.compile}, CUDA profiling, Docker, Linux, GitHub Actions, PostgreSQL, Django/DRF, Redis/Celery.}
 \resumeSubHeadingListEnd
 
 \end{document}
