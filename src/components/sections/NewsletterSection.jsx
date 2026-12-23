@@ -5,7 +5,7 @@ export default function NewsletterSection() {
     <section id="newsletter" className="section fade-up" style={{ paddingTop: '2rem', paddingBottom: '2.5rem' }}>
       <div className="editorial-follow">
         <p className="editorial-follow-desc">
-          If you enjoy quiet notes on code, models, or a few frames from Tehran, you can find me here.
+          Elsewhere:
         </p>
 
         <div className="editorial-follow-links">
