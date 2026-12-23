@@ -36,32 +36,32 @@ export const SKILLS = [
 
 export const TIMELINE = [
   {
-    year: '2025 – present',
+    year: '2025 – Present',
     title: 'Hoosha AI (open-source collective)',
     desc: 'Built NeuralOps (PyPI) for attention surgery, trained SVD rank-adaptive linear attention and BlockDiffuse checkpoints, and published technical notes on Substack.',
   },
   {
-    year: 'jul 2025 – feb 2026',
+    year: 'Jul 2025 – Feb 2026',
     title: 'Research Assistant, TeIAS',
     desc: 'Studied transformer attention internals for LLM explainability and built time-series forecasting pipelines for crypto markets.',
   },
   {
-    year: 'jun 2025 – oct 2025',
+    year: 'Jun 2025 – Oct 2025',
     title: 'Research Assistant, RIML Lab',
     desc: 'Worked on deep learning robustness, interpretability, and shortcut mitigation under Dr. Rohban and Dr. Jafari.',
   },
   {
-    year: 'sep 2023 – present',
+    year: 'Sep 2023 – Present',
     title: 'Teaching Assistant, University of Tehran',
     desc: 'AI, Graduate ML, Lead TA for Advanced C++, Computing Systems, and Programming Fundamentals.',
   },
   {
-    year: 'jul 2023 – dec 2023',
+    year: 'Jul 2023 – Dec 2023',
     title: 'Backend Intern, Quera',
     desc: 'Built Django REST APIs, Celery/Redis workers, and Docker/Nginx deployments; wrote Python/Django bootcamp material.',
   },
   {
-    year: 'sep 2022 – present',
+    year: 'Sep 2022 – Present',
     title: 'B.Sc. Computer Engineering, University of Tehran',
     desc: 'GPA 18.0/20. Coursework in deep generative models, LLMs, reinforcement learning, systems, and computer vision.',
   },

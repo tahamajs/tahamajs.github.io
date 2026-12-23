@@ -3,15 +3,16 @@ import { PUBLICATIONS } from '../../data/publications.js';
 import SectionHead from '../ui/SectionHead.jsx';
 
 export default function PublicationsSection({ onCopyBib, onSelectPaper }) {
+  const sorted = [...PUBLICATIONS].sort((a, b) => String(b.year).localeCompare(String(a.year)));
   return (
     <section id="publications" className="section fade-up">
       <SectionHead
-        tag="writing &amp; notes"
-        title="Reports &amp; Drafts"
-        sub="Notes, course reports, and open-source writeups."
+        tag="Reports &amp; Writing"
+        title="Reports &amp; Writing"
+        sub="Technical reports, drafts, and open-source writeups."
       />
       <div className="pub-list">
-        {PUBLICATIONS.map((p, i) => (
+        {sorted.map((p, i) => (
           <div key={i} className="pub-card">
             <div className="pub-badge">{p.badge} &middot; {p.year}</div>
             <h3 className="pub-title"><a href={p.link} target="_blank" rel="noreferrer">{p.title}</a></h3>
@@ -19,7 +20,7 @@ export default function PublicationsSection({ onCopyBib, onSelectPaper }) {
             <p className="pub-abstract">{p.abstract}</p>
             <div className="pub-links">
               <button className="pub-btn" style={{ borderColor: 'var(--border)', color: 'var(--text)' }} onClick={() => onSelectPaper(p)}>
-                <i className="fas fa-book-open" /> Abstract &amp; Cite
+                <i className="fas fa-book-open" /> Abstract
               </button>
               <a href={p.link} target="_blank" rel="noreferrer" className="pub-btn">
                 <i className="fas fa-external-link-alt" /> Read Report

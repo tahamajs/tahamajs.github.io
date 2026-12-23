@@ -24,7 +24,7 @@ export const PUBLICATIONS = [
     title: 'Shortcut Learning Through the Lens of Task Arithmetic',
     authors: 'Mohammad Taha Majlesi',
     venue: 'Research Draft & Reproducible Patching Suite (shortcut_patcher)',
-    abstract: 'Applies task-vector negation and layer-selective weight-space editing (w_finetuned - w_pretrained) with PCA/CCA probing and worst-group accuracy evaluation to mitigate spurious correlations without retraining.',
+    abstract: 'Applies task-vector negation and layer-selective weight-space editing (w_finetuned − w_pretrained) with PCA/CCA probing and worst-group accuracy evaluation to mitigate spurious correlations without retraining.',
     link: 'https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic',
     code: 'https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic',
     bib: `@techreport{majlesi2025shortcut,

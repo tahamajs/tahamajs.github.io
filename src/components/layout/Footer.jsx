@@ -41,7 +41,7 @@ export default function Footer({ onCli }) {
             <i className="fab fa-github" /> GitHub
           </a>
           <a href="https://huggingface.co/Hooshaai" target="_blank" rel="noreferrer">
-            <i className="fas fa-robot" /> HuggingFace
+            <i className="fas fa-robot" /> Hugging Face
           </a>
           <a href="https://hooshaai.substack.com" target="_blank" rel="noreferrer">
             <i className="fas fa-newspaper" /> Substack

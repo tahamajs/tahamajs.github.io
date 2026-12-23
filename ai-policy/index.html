@@ -22,17 +22,35 @@
     :root {
       --bg: #f7f4ee;
       --surface: #fdfbf7;
+      --ink: #2c2825;
+      --ink-strong: #171513;
+      --muted: #5e5850;
+      --subtle: #787167;
+      --line: rgba(28, 26, 23, 0.12);
+      --line-strong: rgba(28, 26, 23, 0.24);
+      --topbar-bg: rgba(247, 244, 238, 0.92);
+      --code-bg: rgba(28, 26, 23, 0.06);
+      --accent: #4c6438;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f0e0c;
+      --surface: #161512;
       --ink: #e4e4e7;
       --ink-strong: #fafafa;
-      --muted: #686259;
+      --muted: #a1a1aa;
       --subtle: #71717a;
-      --line: rgba(255, 255, 255, 0.09);
-      --line-strong: rgba(255, 255, 255, 0.2);
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(255, 255, 255, 0.22);
+      --topbar-bg: rgba(15, 14, 12, 0.9);
+      --code-bg: rgba(255, 255, 255, 0.06);
+      --accent: #b4c79c;
+      color-scheme: dark;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); color-scheme: light; accent-color: #4c6438; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.2) transparent; }
-    * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.2) transparent; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); color-scheme: light; accent-color: var(--accent); scrollbar-width: thin; scrollbar-color: rgba(28,26,23,0.22) transparent; }
+    * { scrollbar-width: thin; scrollbar-color: rgba(28,26,23,0.22) transparent; }
+    html[data-theme="dark"], html[data-theme="dark"] * { scrollbar-color: rgba(255,255,255,0.22) transparent; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 15.5px;
@@ -42,21 +60,21 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a { color: var(--ink-strong); text-decoration: underline; text-decoration-color: rgba(255,255,255,0.28); text-underline-offset: 3px; transition: text-decoration-color .15s; }
-    a:hover { text-decoration-color: var(--ink-strong); }
+    a { color: var(--ink-strong); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color .15s; }
+    a:hover { text-decoration-color: var(--accent); color: var(--accent); }
 
     code {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 0.84em;
       color: var(--ink-strong);
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--code-bg);
       padding: 0.1em 0.34em;
       border-radius: 3px;
     }
 
     .topbar {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(9, 9, 11, 0.88);
+      background: var(--topbar-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }

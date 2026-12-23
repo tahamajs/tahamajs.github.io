@@ -291,7 +291,7 @@ export default function ProjectsSection({
                   <a
                     href={p.verifyUrl || `ai-policy/#${p.aiPolicy.toLowerCase()}`}
                     className="bento-pill"
-                    style={{ color: '#71717a', borderColor: 'rgba(255,255,255,0.08)' }}
+                    style={{ color: 'var(--muted)', borderColor: 'var(--border)' }}
                     title={`Verified disclosure (${p.aiPolicy})`}
                   >
                     {p.aiPolicy}
@@ -306,7 +306,7 @@ export default function ProjectsSection({
               Browse All Curated Projects &amp; HF Releases <i className="fas fa-arrow-right" />
             </button>
             <a href="https://github.com/tahamajs?tab=repositories" target="_blank" rel="noreferrer" className="btn-secondary">
-              <i className="fab fa-github" /> View All 46 Public Repositories
+              <i className="fab fa-github" /> View All {counts.all || 45} Public Repositories
             </a>
           </div>
         </>
@@ -317,7 +317,7 @@ export default function ProjectsSection({
               <i className="fas fa-search search-icon" />
               <input
                 type="text"
-                placeholder="Search repositories (e.g., 'NeuralOps', 'Task Arithmetic', 'CUDA')..."
+                placeholder="Search repositories..."
                 value={search}
                 onChange={e => setSearch(e.target.value)}
               />

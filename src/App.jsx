@@ -321,10 +321,7 @@ export default function App({ initialData }) {
         {pageView === 'photos' && <PhotosSection />}
 
         {pageView === 'contact' && (
-          <>
-            <ContactSection onHire={() => setHireOpen(true)} />
-            <NewsletterSection />
-          </>
+          <ContactSection onHire={() => setHireOpen(true)} />
         )}
       </main>
 
