@@ -755,6 +755,19 @@ a.stat-cell:hover{background:rgba(255,255,255,0.03);}
 .skill-bar-pct{font-size:.75rem;font-family:'JetBrains Mono',monospace;width:36px;text-align:right;flex-shrink:0;}
 
 /* ── Contact ── */
+/* ── Editorial Follow Card ── */
+.follow-card{position:relative;max-width:768px;margin:0 auto;padding:2rem 2.25rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;gap:1.35rem;}
+.follow-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--ed-olive),var(--ed-rose),transparent);opacity:.85;}
+.follow-card-top{display:flex;flex-direction:column;gap:.45rem;}
+.follow-kicker{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ed-olive);}
+.follow-heading{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:clamp(1.45rem,2.6vw,1.85rem);font-weight:400;line-height:1.25;letter-spacing:-0.02em;color:var(--text);}
+.follow-desc{font-size:.92rem;line-height:1.65;color:var(--muted);max-width:560px;}
+.follow-actions{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:.95rem;border-top:1px dotted var(--border);}
+.follow-channels{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted);}
+.follow-channels a{color:var(--text);text-decoration:underline;text-decoration-color:rgba(128,128,128,0.3);text-underline-offset:3px;transition:color .18s,text-decoration-color .18s;}
+.follow-channels a:hover{color:var(--ed-olive);text-decoration-color:var(--ed-olive);}
+@media(max-width:640px){.follow-card{padding:1.4rem 1.25rem;}.follow-actions{flex-direction:column;align-items:flex-start;}}
+
 /* ── Open Questions & Reading Shelf ── */
 .shelf-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:1.5rem;margin-top:1.5rem;}
 @media(max-width:860px){.shelf-grid{grid-template-columns:1fr;}}
