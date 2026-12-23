@@ -756,6 +756,15 @@ a.stat-cell:hover{background:rgba(255,255,255,0.03);}
 
 /* ── Contact ── */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;}
+.contact-wrap{max-width:720px;}
+.contact-sheet{padding:1.75rem 2rem;}
+.contact-direct-row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:1.1rem;border-bottom:1px dotted var(--border);}
+.contact-direct-email{font-family:'Newsreader',Georgia,serif;font-size:1.35rem;font-weight:400;color:var(--text);text-decoration:underline;text-decoration-color:rgba(128,128,128,0.35);text-underline-offset:4px;transition:color .18s,text-decoration-color .18s;}
+.contact-direct-email:hover{color:var(--ed-olive);text-decoration-color:var(--ed-olive);}
+.contact-direct-actions{display:flex;gap:.65rem;align-items:center;}
+.contact-inline-btn{background:none;border:none;font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted);cursor:pointer;padding:.15rem 0;transition:color .18s;}
+.contact-inline-btn:hover,.contact-inline-btn.accent{color:var(--ed-olive);}
+@media(max-width:640px){.contact-sheet{padding:1.25rem;}.contact-direct-email{font-size:1.15rem;}}
 @media(max-width:800px){.contact-grid{grid-template-columns:1fr;}}
 .contact-ctas{display:flex;flex-direction:column;gap:1rem;}
 .contact-cta-card{display:flex;align-items:center;gap:1.2rem;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.5rem;cursor:pointer;text-decoration:none;color:inherit;transition:all .25s;}

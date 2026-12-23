@@ -2,13 +2,13 @@
 import { useState } from 'react';
 import SectionHead from '../ui/SectionHead.jsx';
 
-const CONTACTS = [
-  { icon: 'fab fa-github',         href: 'https://github.com/tahamajs',         label: 'GitHub',       val: '@tahamajs',             color: 'var(--text)' },
-  { icon: 'fas fa-robot',          href: 'https://huggingface.co/Hooshaai',     label: 'HuggingFace',  val: '@Hooshaai & @tahamajs', color: '#ffd21e' },
-  { icon: 'fas fa-newspaper',      href: 'https://hooshaai.substack.com',       label: 'Substack',     val: 'hooshaai.substack.com', color: '#ff6719' },
-  { icon: 'fab fa-linkedin-in',    href: 'https://linkedin.com/in/tahamajlesi', label: 'LinkedIn',     val: '@tahamajlesi',          color: '#0a66c2' },
-  { icon: 'fab fa-telegram-plane', href: 'https://t.me/tahamajlesii',           label: 'Telegram',     val: '@tahamajlesii',         color: '#229ed9' },
-  { icon: 'fab fa-x-twitter',      href: 'https://x.com/TahaMajlesi',           label: 'X / Twitter',  val: '@TahaMajlesi',          color: 'var(--text)' },
+const LINKS = [
+  { label: 'GitHub',      handle: '@tahamajs',             href: 'https://github.com/tahamajs' },
+  { label: 'Hugging Face',handle: '@Hooshaai / @tahamajs', href: 'https://huggingface.co/Hooshaai' },
+  { label: 'Substack',    handle: 'hooshaai.substack.com', href: 'https://hooshaai.substack.com' },
+  { label: 'LinkedIn',    handle: 'in/tahamajlesi',        href: 'https://linkedin.com/in/tahamajlesi' },
+  { label: 'Telegram',    handle: '@tahamajlesii',         href: 'https://t.me/tahamajlesii' },
+  { label: 'X',           handle: '@TahaMajlesi',          href: 'https://x.com/TahaMajlesi' },
 ];
 
 export default function ContactSection({ onHire }) {
@@ -24,59 +24,45 @@ export default function ContactSection({ onHire }) {
     <section id="contact" className="section fade-up">
       <SectionHead
         tag="Contact"
-        title="Collaboration &amp; Inquiries"
-        sub="Direct academic email and public research profiles."
+        title="Say Hello"
+        sub="Always happy to hear from people working on interesting problems, or just to talk."
       />
 
-      <div className="contact-grid">
-        <div className="contact-ctas">
-          <div className="contact-cta-card primary-cta" onClick={onHire}>
-            <i className="fas fa-envelope-open-text" />
-            <div>
-              <h4>Send a Message or Inquiry</h4>
-              <p>Research collaboration, engineering roles, or academic mentoring</p>
-            </div>
-            <i className="fas fa-arrow-right" style={{ marginLeft: 'auto', opacity: .6 }} />
-          </div>
-
-          <a href="assets/resume.pdf" target="_blank" rel="noreferrer" className="contact-cta-card sponsor-cta">
-            <i className="fas fa-file-pdf" />
-            <div>
-              <h4>Download Curriculum Vitae (PDF)</h4>
-              <p>Sanitized public CV · University of Tehran &amp; Sharif TA records</p>
-            </div>
-            <i className="fas fa-arrow-right" style={{ marginLeft: 'auto', opacity: .6 }} />
-          </a>
-
-          <div className="contact-email-row">
-            <div className="contact-email-display">
-              <i className="fas fa-envelope" style={{ color: 'var(--accent)' }} />
-              <span>tahamajlesi@ut.ac.ir</span>
-            </div>
-            <button className="btn-secondary contact-copy" onClick={copyEmail}>
-              {copied ? <><i className="fas fa-check" style={{ color: 'var(--emerald)' }} /> Copied</> : <><i className="fas fa-copy" /> Copy</>}
-            </button>
-          </div>
-        </div>
-
-        <div className="contact-social-grid">
-          {CONTACTS.map((c) => (
-            <a
-              key={c.label}
-              href={c.href}
-              target={c.href.startsWith('http') ? '_blank' : '_self'}
-              rel="noreferrer"
-              className="contact-card"
-            >
-              <div className="contact-icon" style={{ color: c.color }}>
-                <i className={c.icon} />
-              </div>
-              <div className="contact-info">
-                <span className="contact-label">{c.label}</span>
-                <span className="contact-val">{c.val}</span>
-              </div>
+      <div className="editorial-wrap contact-wrap">
+        <div className="editorial-sheet contact-sheet">
+          <div className="contact-direct-row">
+            <a href="mailto:tahamajlesi@ut.ac.ir" className="contact-direct-email">
+              tahamajlesi@ut.ac.ir
             </a>
-          ))}
+            <div className="contact-direct-actions">
+              <button type="button" className="contact-inline-btn" onClick={copyEmail}>
+                {copied ? '[copied ✓]' : '[copy]'}
+              </button>
+              <button type="button" className="contact-inline-btn accent" onClick={onHire}>
+                [send note]
+              </button>
+            </div>
+          </div>
+
+          <div className="editorial-year" style={{ marginTop: '1.5rem' }}>elsewhere</div>
+          <ul className="essay-list">
+            {LINKS.map((l) => (
+              <li key={l.label} className="essay-row">
+                <a href={l.href} target="_blank" rel="noreferrer" className="essay-link">
+                  {l.label}
+                </a>
+                <span className="essay-dots" aria-hidden="true" />
+                <span className="essay-tag">{l.handle}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="editorial-footer">
+            <a href="assets/resume.pdf" target="_blank" rel="noreferrer" className="editorial-rss">
+              [CV · PDF]
+            </a>
+            <span style={{ color: 'var(--muted)' }}>Tehran, IR · UTC+3:30</span>
+          </div>
         </div>
       </div>
     </section>
