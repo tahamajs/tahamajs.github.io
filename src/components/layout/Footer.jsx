@@ -15,11 +15,11 @@ export default function Footer({ onCli }) {
             decoding="async"
           />
           <img
-            src="assets/brand-mark.png?v=157"
+            src="assets/brand-mark.webp?v=158"
             alt="TM monogram"
             className="site-signature"
-            width="35"
-            height="54"
+            width="52"
+            height="52"
             loading="lazy"
           />
           <p className="site-footer-copy">

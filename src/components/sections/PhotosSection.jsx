@@ -5,132 +5,121 @@ import Modal from '../ui/Modal.jsx';
 
 const PHOTOS = [
   {
-    id: '01-hero-stylish-warm',
-    src: 'assets/photos/01-hero-stylish-warm.webp?v=148',
-    file: '01-hero-stylish-warm.webp',
-    title: 'Hero Portrait',
+    id: '01-hero-smart-casual',
+    src: 'assets/photos/01-hero-smart-casual.webp?v=158',
+    file: '01-hero-smart-casual.webp',
+    title: 'Smart Casual Portrait',
     category: 'studio',
-    tag: 'studio',
+    tag: 'portrait',
     location: 'Tehran, Iran',
     specs: '800 × 800 · 1:1',
-    desc: 'Primary editorial profile portrait — Computer Engineering at University of Tehran.',
+    desc: 'Primary profile portrait — Computer Engineering student at University of Tehran.',
   },
   {
-    id: '02-warm-smile-window',
-    src: 'assets/photos/02-warm-smile-window.webp?v=148',
-    file: '02-warm-smile-window.webp',
-    title: 'Warm Smile by the Window',
-    category: 'window',
-    tag: 'window',
+    id: '02-academic-bookshelf',
+    src: 'assets/photos/02-academic-bookshelf.webp?v=158',
+    file: '02-academic-bookshelf.webp',
+    title: 'Bookshelf Study',
+    category: 'indoor',
+    tag: 'indoor',
     location: 'Tehran, Iran',
     specs: '960 × 1200 · 4:5',
-    desc: 'Close-up portrait bathed in natural window light with softened background.',
+    desc: 'Quiet portrait beside the bookshelf in natural daylight.',
   },
   {
-    id: '03-friendly-smile-direct',
-    src: 'assets/photos/03-friendly-smile-direct.webp?v=148',
-    file: '03-friendly-smile-direct.webp',
-    title: 'Direct Portrait',
-    category: 'window',
-    tag: 'window',
-    location: 'Tehran, Iran',
-    specs: '960 × 1200 · 4:5',
-    desc: 'Direct, approachable portrait with balanced highlights and soft ambient falloff.',
-  },
-  {
-    id: '04-candid-warm-laugh',
-    src: 'assets/photos/04-candid-warm-laugh.webp?v=148',
-    file: '04-candid-warm-laugh.webp',
-    title: 'Candid Moment',
-    category: 'window',
-    tag: 'window',
-    location: 'Tehran, Iran',
-    specs: '960 × 1200 · 4:5',
-    desc: 'Candid natural laugh captured in warm golden indoor lighting.',
-  },
-  {
-    id: '05-editorial-horizon',
-    src: 'assets/photos/05-editorial-horizon.webp?v=148',
-    file: '05-editorial-horizon.webp',
-    title: 'Editorial Horizon',
-    category: 'editorial',
-    tag: 'editorial',
-    location: 'Tehran, Iran',
-    specs: '960 × 1200 · 4:5',
-    desc: 'Side-lit editorial portrait looking past the frame with subtle vignette.',
-  },
-  {
-    id: '05-editorial-horizon-bw',
-    src: 'assets/photos/05-editorial-horizon-bw.webp?v=148',
-    file: '05-editorial-horizon-bw.webp',
-    title: 'Editorial Horizon (B&W)',
-    category: 'editorial',
-    tag: 'monochrome',
-    location: 'Tehran, Iran',
-    specs: '960 × 1200 · 4:5',
-    desc: 'Monochrome silver-gelatin edition of the horizon study with fine film grain.',
-  },
-  {
-    id: '06-clean-composed',
-    src: 'assets/photos/06-clean-composed.webp?v=148',
-    file: '06-clean-composed.webp',
+    id: '03-clean-composed',
+    src: 'assets/photos/03-clean-composed.webp?v=158',
+    file: '03-clean-composed.webp',
     title: 'Composed Study',
     category: 'editorial',
     tag: 'editorial',
     location: 'Tehran, Iran',
     specs: '960 × 1200 · 4:5',
-    desc: 'Clean, composed portrait study with warm skin tones and muted backdrop.',
+    desc: 'Clean, composed portrait with balanced natural lighting.',
   },
   {
-    id: '07-relaxed-portrait',
-    src: 'assets/photos/07-relaxed-portrait.webp?v=148',
-    file: '07-relaxed-portrait.webp',
-    title: 'Relaxed Portrait',
+    id: '04-editorial-horizon',
+    src: 'assets/photos/04-editorial-horizon.webp?v=158',
+    file: '04-editorial-horizon.webp',
+    title: 'Editorial Horizon',
     category: 'editorial',
     tag: 'editorial',
     location: 'Tehran, Iran',
     specs: '960 × 1200 · 4:5',
-    desc: 'Relaxed portrait session with gentle contrast lift and soft background blur.',
+    desc: 'Side-lit profile portrait looking past the frame.',
   },
   {
-    id: '08-minimal-side-gaze',
-    src: 'assets/photos/08-minimal-side-gaze.webp?v=148',
-    file: '08-minimal-side-gaze.webp',
-    title: 'Minimal Side Gaze',
-    category: 'editorial',
-    tag: 'editorial',
+    id: '05-warm-smile-window',
+    src: 'assets/photos/05-warm-smile-window.webp?v=158',
+    file: '05-warm-smile-window.webp',
+    title: 'Warm Smile by the Window',
+    category: 'indoor',
+    tag: 'indoor',
     location: 'Tehran, Iran',
     specs: '960 × 1200 · 4:5',
-    desc: 'Minimalist three-quarter portrait with opened shadows and restrained backdrop.',
+    desc: 'Close-up portrait bathed in soft window light.',
   },
   {
-    id: '09-daylight-confident',
-    src: 'assets/photos/09-daylight-confident.webp?v=148',
-    file: '09-daylight-confident.webp',
+    id: '06-daylight-confident',
+    src: 'assets/photos/06-daylight-confident.webp?v=158',
+    file: '06-daylight-confident.webp',
     title: 'Daylight Portrait',
     category: 'outdoor',
     tag: 'outdoor',
     location: 'Tehran, Iran',
     specs: '960 × 1200 · 4:5',
-    desc: 'Crisp outdoor daylight portrait with desaturated, softened stone backdrop.',
+    desc: 'Crisp outdoor portrait in even daylight.',
   },
   {
-    id: '10-smart-glasses',
-    src: 'assets/photos/10-smart-glasses.webp?v=148',
-    file: '10-smart-glasses.webp',
+    id: '07-glasses-natural',
+    src: 'assets/photos/07-glasses-natural.webp?v=158',
+    file: '07-glasses-natural.webp',
     title: 'Glasses Portrait',
     category: 'studio',
-    tag: 'studio',
+    tag: 'portrait',
     location: 'Tehran, Iran',
     specs: '960 × 1200 · 4:5',
-    desc: 'Portrait with glasses — softened stone wall and controlled lens highlights.',
+    desc: 'Natural portrait with glasses against clean marble stone.',
+  },
+  {
+    id: '08-candid-laugh',
+    src: 'assets/photos/08-candid-laugh.webp?v=158',
+    file: '08-candid-laugh.webp',
+    title: 'Candid Moment',
+    category: 'indoor',
+    tag: 'indoor',
+    location: 'Tehran, Iran',
+    specs: '960 × 1200 · 4:5',
+    desc: 'Candid natural laugh captured in warm indoor lighting.',
+  },
+  {
+    id: '09-wide-arms-crossed',
+    src: 'assets/photos/09-wide-arms-crossed.webp?v=158',
+    file: '09-wide-arms-crossed.webp',
+    title: 'Wide Frame Portrait',
+    category: 'outdoor',
+    tag: 'outdoor',
+    location: 'Tehran, Iran',
+    specs: '960 × 1200 · 4:5',
+    desc: 'Relaxed wider portrait with arms crossed in soft daylight.',
+  },
+  {
+    id: '10-casual-smile',
+    src: 'assets/photos/10-casual-smile.webp?v=158',
+    file: '10-casual-smile.webp',
+    title: 'Casual Smile',
+    category: 'outdoor',
+    tag: 'outdoor',
+    location: 'Tehran, Iran',
+    specs: '960 × 1200 · 4:5',
+    desc: 'Warm, relaxed outdoor smile.',
   },
 ];
 
 const CATEGORIES = [
   { id: 'all',       label: 'all' },
   { id: 'studio',    label: 'studio' },
-  { id: 'window',    label: 'window' },
+  { id: 'indoor',    label: 'indoor' },
   { id: 'editorial', label: 'editorial' },
   { id: 'outdoor',   label: 'outdoor' },
 ];
@@ -168,11 +157,10 @@ export default function PhotosSection() {
       <SectionHead
         tag="Contact Sheet"
         title="Portraits &amp; Photo Album"
-        sub="A few quiet frames and portraits from Tehran."
+        sub="Curated portrait archive — upright, 4:5 framed, and optimized in WebP."
       />
 
       <div className="editorial-wrap album-wrap">
-        {/* Folder Tabs */}
         <div className="editorial-tabs" role="tablist" aria-label="Photo categories">
           {CATEGORIES.map(c => {
             const count = c.id === 'all' ? PHOTOS.length : PHOTOS.filter(p => p.category === c.id).length;
@@ -190,7 +178,6 @@ export default function PhotosSection() {
           })}
         </div>
 
-        {/* Bordered Editorial Sheet */}
         <div className="editorial-sheet album-sheet">
           <div className="photo-gallery-grid">
             {filtered.map((p, index) => (
@@ -222,9 +209,7 @@ export default function PhotosSection() {
           </div>
 
           <div className="editorial-footer">
-            <span style={{ color: 'var(--muted)' }}>
-              press ← / → in lightbox
-            </span>
+            <span style={{ color: 'var(--muted)' }}>press ← / → in lightbox</span>
             <span style={{ color: 'var(--muted)' }}>
               {filtered.length} {filtered.length === 1 ? 'plate' : 'plates'}
             </span>
@@ -232,16 +217,11 @@ export default function PhotosSection() {
         </div>
       </div>
 
-      {/* Editorial Lightbox */}
       {currentPhoto && (
         <Modal open={!!currentPhoto} onClose={() => setSelectedIndex(null)}>
           <div className="photo-lightbox-content">
             <div className="lightbox-img-wrap">
-              <img
-                src={currentPhoto.src}
-                alt={currentPhoto.title}
-                className="lightbox-img"
-              />
+              <img src={currentPhoto.src} alt={currentPhoto.title} className="lightbox-img" />
               {filtered.length > 1 && (
                 <>
                   <button type="button" className="lightbox-nav-btn prev" onClick={handlePrev} aria-label="Previous Photo">

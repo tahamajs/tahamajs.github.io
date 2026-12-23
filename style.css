@@ -82,8 +82,8 @@ h3,h4{font-family:'Inter',sans-serif;font-weight:500;line-height:1.3;letter-spac
 .site-footer{border-top:1px solid var(--border);background:var(--bg);padding:2.5rem 1.5rem;}
 .site-footer-inner{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;}
 .site-footer-copy{color:var(--muted);font-size:.82rem;}
-.site-signature{display:block;height:54px;width:auto;margin-bottom:.65rem;opacity:.85;transform:rotate(-8deg);transform-origin:left center;transition:opacity .2s,transform .2s;}
-.site-signature:hover{opacity:1;transform:rotate(-4deg) scale(1.04);}
+.site-signature{display:block;width:52px;height:52px;border-radius:7px;object-fit:cover;margin-bottom:.75rem;border:1px solid var(--border);box-shadow:0 4px 14px rgba(0,0,0,0.22);transition:transform .25s,box-shadow .25s;}
+.site-signature:hover{transform:scale(1.04);}
 .site-footer-links{display:flex;flex-wrap:wrap;gap:1.15rem;font-size:.82rem;}
 .site-footer-links a{color:var(--muted);transition:color .2s;display:inline-flex;align-items:center;gap:.35rem;}
 .site-footer-links a:hover{color:#fff;}
@@ -1198,10 +1198,9 @@ html:not([data-theme="dark"]) .cmd-search input {
   color: var(--text);
 }
 html:not([data-theme="dark"]) .site-signature {
-  filter: invert(1);
+  box-shadow: 0 4px 14px rgba(28, 26, 23, 0.14);
 }
 
 /* ── Personal Monogram Brand Mark ── */
-.nav-brand-mark{height:25px;width:auto;display:block;opacity:.92;transition:opacity .2s,transform .25s;}
-.logo:hover .nav-brand-mark{opacity:1;transform:rotate(-4deg) scale(1.05);}
-html:not([data-theme="dark"]) .nav-brand-mark{filter:invert(1);}
+.nav-brand-mark{width:28px;height:28px;border-radius:5px;object-fit:cover;display:block;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,0.16);transition:transform .25s,box-shadow .25s;}
+.logo:hover .nav-brand-mark{transform:scale(1.06);box-shadow:0 4px 12px rgba(0,0,0,0.22);}

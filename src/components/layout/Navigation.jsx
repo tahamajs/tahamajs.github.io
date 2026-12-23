@@ -37,11 +37,11 @@ export default function Navigation({
       <div className="nav-container">
         <a href="#overview" className="logo" onClick={selectView('overview')}>
           <img
-            src="assets/brand-mark.png?v=157"
+            src="assets/brand-mark.webp?v=158"
             alt=""
             className="nav-brand-mark"
-            width="16"
-            height="25"
+            width="28"
+            height="28"
             aria-hidden="true"
           />
           <span>Taha Majlesi</span>
