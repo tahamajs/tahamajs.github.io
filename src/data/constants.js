@@ -39,7 +39,7 @@ export const TIMELINE = [
     year: '2025 – Present',
     icon: 'fa-microchip',
     color: '#93c5fd',
-    title: 'Co-Founder & AI Systems Researcher — Hoosha AI',
+    title: 'Open-Source ML Research (Hoosha AI collective)',
     desc: 'Building open-source foundation model tooling including NeuralOps (PyPI) attention surgery, SVD rank-adaptive linear attention checkpoints, BlockDiffuse, and technical essays on Substack.',
   },
   {
@@ -87,7 +87,7 @@ export const TIMELINE = [
 ];
 
 export const CONSTELLATION = [
-  { id: 'core',     label: 'Taha Majlesi',   type: 'core',     x: 50, y: 50, desc: 'B.Sc. Computer Engineering @ University of Tehran · Co-Founder @ Hoosha AI' },
+  { id: 'core',     label: 'Taha Majlesi',   type: 'core',     x: 50, y: 50, desc: 'B.Sc. Computer Engineering @ University of Tehran · Open-source ML systems' },
   { id: 'hoosha',   label: 'Hoosha AI',      type: 'startup',  x: 24, y: 28, desc: 'Open-source attention surgery, SVD linear attention checkpoints, and BlockDiffuse on Hugging Face.' },
   { id: 'ut',       label: 'Univ. of Tehran',type: 'academic', x: 75, y: 28, desc: 'B.Sc. Computer Engineering (Sep 2022–Present, GPA 18.0/20) & multi-course TA since Sep 2023.' },
   { id: 'sharif',   label: 'Sharif Univ.',   type: 'academic', x: 78, y: 72, desc: 'Teaching Assistant for Compiler Programming and Python under Dr. Zarei (Oct 2025–Present).' },
@@ -116,7 +116,7 @@ export const CMD_ITEMS = [
 
 export const HIGHLIGHTS = [
   'UNIVERSITY OF TEHRAN CE',
-  'HOOSHA AI RESEARCH',
+  'OPEN-SOURCE ML',
   'NEURALOPS (PYPI)',
   'SVD LINEAR ATTENTION',
   'UT & SHARIF TA',

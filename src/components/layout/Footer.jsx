@@ -1,6 +1,6 @@
 // src/components/layout/Footer.jsx
 
-export default function Footer() {
+export default function Footer({ onCli }) {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
@@ -28,7 +28,11 @@ export default function Footer() {
             </span>
           </p>
           <p className="footer-shortcut-hint">
-            Tip: press <kbd>⌘K</kbd> to search &middot; <kbd>⌘J</kbd> for interactive shell &middot; <kbd>?</kbd> for shortcuts
+            <kbd>⌘K</kbd> search &middot;{' '}
+            <button type="button" className="footer-cli-trigger" onClick={onCli}>
+              <kbd>⌘J</kbd> interactive shell
+            </button>{' '}
+            &middot; <kbd>?</kbd> shortcuts
           </p>
           <p style={{ color: '#71717a', fontSize: '.72rem', marginTop: '.35rem', maxWidth: '520px', lineHeight: 1.45 }}>
             Hoosha AI is an independent open-source ML research collective (

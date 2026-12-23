@@ -55,10 +55,10 @@ export default function TerminalModal({ open, onClose, beep }) {
         break;
       case 'about':
       case 'whoami':
-        newHist.push({ type: 'res', text: 'Mohammad Taha Majlesi — CE @ University of Tehran · Co-Founder @ Hoosha AI.' });
+        newHist.push({ type: 'res', text: 'Mohammad Taha Majlesi — Computer Engineering student at University of Tehran, writing code and notes.' });
         break;
       case 'now':
-        newHist.push({ type: 'res', text: 'Building: NeuralOps gates & RTX 3090 benchmarks\nWriting:  Hoosha AI Substack essays\nTeaching: Sharif (Compilers/Python) & UT (AI/ML/Systems)' });
+        newHist.push({ type: 'res', text: 'Building: NeuralOps gates & RTX 3090 benchmarks\nWriting:  Technical essays on Substack\nTeaching: Sharif (Compilers/Python) & UT (AI/ML/Systems)' });
         break;
       case 'neuralops':
         newHist.push({ type: 'res', text: 'pip install neuralops  # v2.4.0\nCorrectness-gated in-place softmax -> linear/SVD/Mamba attention surgery.\nRepo: https://github.com/tahamajs/NeuralOps' });
@@ -89,7 +89,7 @@ export default function TerminalModal({ open, onClose, beep }) {
         break;
       case 'hire':
       case 'contact':
-        newHist.push({ type: 'res', text: 'Email: tahamajlesi@ut.ac.ir | Telegram: @tahamajlesii | Open to high-impact AI Research & Systems Engineering roles.' });
+        newHist.push({ type: 'res', text: 'Email: tahamajlesi@ut.ac.ir | Telegram: @tahamajlesii — always happy to chat about research or projects.' });
         break;
       case 'date': {
         const now = new Date().toLocaleString('en-US', { timeZone: 'Asia/Tehran', dateStyle: 'medium', timeStyle: 'medium' });

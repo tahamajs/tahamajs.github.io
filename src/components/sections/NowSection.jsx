@@ -1,35 +1,20 @@
 // src/components/sections/NowSection.jsx
-const NOW_ITEMS = [
-  {
-    label: 'building',
-    text: 'NeuralOps attention surgery gates & hardware-aware benchmarking on RTX 3090',
-  },
-  {
-    label: 'writing',
-    text: 'Deep-dive essays on linear attention, GRPO variants, and causal verification at Hoosha AI Substack',
-  },
-  {
-    label: 'teaching',
-    text: 'Compiler Programming & Python (Sharif) and AI / ML / Systems courses (University of Tehran)',
-  },
+const LATELY = [
+  'building open-source attention-surgery tooling and benchmarking compact models',
+  'writing technical notes on model efficiency, alignment, and GPU kernels',
+  'open to ML engineering, research, and backend roles (remote or relocation)',
 ];
 
 export default function NowSection() {
   return (
-    <section className="now-strip" aria-label="What I am working on now">
+    <section className="now-strip" aria-label="Lately">
       <div className="now-inner">
-        <div className="now-header">
-          <span className="now-status">
-            <span className="now-dot" aria-hidden="true" />
-            NOW
-          </span>
-          <span className="now-updated">updated Dec 2026</span>
-        </div>
+        <span className="now-heading">lately</span>
         <ul className="now-list">
-          {NOW_ITEMS.map((item) => (
-            <li key={item.label} className="now-row">
-              <span className="now-label">{item.label}</span>
-              <span className="now-text">{item.text}</span>
+          {LATELY.map((line) => (
+            <li key={line} className="now-line">
+              <span className="now-dash" aria-hidden="true">&mdash;</span>
+              <span>{line}</span>
             </li>
           ))}
         </ul>

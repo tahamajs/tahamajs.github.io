@@ -13,7 +13,7 @@ const PHOTOS = [
     tag: 'studio',
     location: 'Tehran, Iran',
     specs: '800 × 800 · 1:1',
-    desc: 'Primary editorial profile portrait — Computer Engineering at University of Tehran & Co-Founder at Hoosha AI.',
+    desc: 'Primary editorial profile portrait — Computer Engineering at University of Tehran.',
   },
   {
     id: '02-warm-smile-window',
@@ -168,7 +168,7 @@ export default function PhotosSection() {
       <SectionHead
         tag="Contact Sheet"
         title="Portraits &amp; Photo Album"
-        sub="Curated 4:5 portrait archive — individually graded with subtle analog grain in WebP."
+        sub="A few quiet frames and portraits from Tehran."
       />
 
       <div className="editorial-wrap album-wrap">

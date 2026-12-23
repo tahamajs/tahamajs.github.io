@@ -941,15 +941,21 @@ a.stat-cell:hover{background:rgba(255,255,255,0.03);}
   .lightbox-img-wrap{max-height:45vh;}
 }
 
-/* ── Hero Status Pill, Community Hub & Footer Hints ── */
-.hero-status-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.3rem .8rem;margin-bottom:1.1rem;border-radius:999px;background:rgba(163,190,140,0.08);border:1px solid rgba(163,190,140,0.24);color:#d4d4d8;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.01em;}
-.hero-status-dot{width:7px;height:7px;border-radius:50%;background:var(--ed-olive);box-shadow:0 0 8px rgba(163,190,140,0.7);animation:blink 2.4s ease-in-out infinite;}
-.cli-nav-btn{margin-right:.15rem;}
-@media(max-width: 640px){.cli-nav-btn{display:none;}}
-.community-card{max-width:760px;margin:0 auto;padding:1.75rem 1.5rem;background:var(--bg2);border:1px solid var(--border);border-radius:12px;text-align:center;display:flex;flex-direction:column;gap:1.25rem;}
-.community-perks{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem 1.35rem;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted);}
-.community-perks span{display:inline-flex;align-items:center;gap:.4rem;}
-.community-perks i{color:var(--ed-olive);}
-.community-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;}
+/* ── Minimal Editorial Signature: Hairline Progress, Quiet Lately Strip & Follow ── */
+.scroll-progress{position:fixed;top:0;left:0;height:1.5px;background:var(--ed-olive);z-index:1100;transition:width .08s linear;pointer-events:none;opacity:.75;}
+.section-tag{text-transform:lowercase;letter-spacing:.04em;opacity:.7;font-size:.72rem;}
+.now-strip{max-width:620px;margin:.5rem auto 1.5rem;padding:0 1.25rem;}
+.now-inner{border-top:1px solid var(--border);padding:1.25rem 0 0;}
+.now-heading{display:block;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);margin-bottom:.7rem;letter-spacing:.04em;}
+.now-list{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+.now-line{display:flex;gap:.65rem;font-family:'Newsreader',Georgia,serif;font-size:1rem;color:rgba(244,244,245,0.82);line-height:1.55;}
+.now-dash{color:var(--ed-olive);user-select:none;}
+.editorial-follow{max-width:620px;margin:0 auto;padding:1.5rem 0;border-top:1px solid var(--border);text-align:center;}
+.editorial-follow-desc{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:1.05rem;color:rgba(244,244,245,0.8);line-height:1.6;margin-bottom:.9rem;}
+.editorial-follow-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.45rem .65rem;font-family:'JetBrains Mono',monospace;font-size:.76rem;color:rgba(255,255,255,0.22);}
+.editorial-follow-links a{color:var(--muted);transition:color .18s;}
+.editorial-follow-links a:hover{color:var(--ed-olive);}
 .footer-shortcut-hint{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.71rem;margin-top:.4rem;}
 .footer-shortcut-hint kbd{background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:4px;padding:.08rem .35rem;font-size:.68rem;color:#e4e4e7;}
+.footer-cli-trigger{background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;transition:color .18s;}
+.footer-cli-trigger:hover{color:var(--ed-olive);}

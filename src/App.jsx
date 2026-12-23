@@ -59,11 +59,17 @@ export default function App({ initialData }) {
   const [selectedPaper, setSelectedPaper] = useState(null);
   const [bibtexPub, setBibtexPub] = useState(null);
   const [showBackTop, setShowBackTop] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
 
   const [toast, showToast] = useToast();
 
   useEffect(() => {
-    const onScroll = () => setShowBackTop(window.scrollY > 400);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setShowBackTop(y > 400);
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollPct(docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -223,6 +229,7 @@ export default function App({ initialData }) {
 
   return (
     <>
+      <div className="scroll-progress" style={{ width: `${scrollPct}%` }} aria-hidden="true" />
       <Navigation
         pageView={pageView}
         setPageView={setPageView}
@@ -324,7 +331,7 @@ export default function App({ initialData }) {
         )}
       </main>
 
-      <Footer />
+      <Footer onCli={() => setCliOpen(true)} />
 
       <button
         className={`back-top-btn ${showBackTop ? 'visible' : ''}`}
