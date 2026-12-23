@@ -40,7 +40,7 @@ const TEACHING_ROLES = [
     term: 'Sep 2023 – Present',
     role: 'Teaching Assistant (5 Courses)',
     courses: [
-      { name: 'Artificial Intelligence', meta: 'Prof. Yaghoob Zadeh & Dr. Fadaei (Oct 2025 – Present)' },
+      { name: 'Artificial Intelligence', meta: 'Prof. Yaghoob Zadeh & Dr. Fadaei (Oct 2025 – Present)', href: 'https://github.com/tahamajs/Artificial_Intelligence_Projects' },
       { name: 'Machine Learning (Graduate)', meta: 'Dr. Aboalghasemi & Dr. Arrabi (Sep 2025 – Oct 2025)', href: 'https://github.com/tahamajs/machine_learning_course' },
       { name: 'Advanced Programming (C++) — Lead TA', meta: 'Prof. Ramtin Khosravi · Designed assignments & automated Python test-case grader', href: 'https://ap-ece-ut.github.io/ta' },
       { name: 'Introduction to Computing Systems & Programming', meta: 'Prof. Hadi Moradi & Prof. Mahmoud Reza Hashemi' },
@@ -54,6 +54,21 @@ const COURSE_PORTALS = [
   { code: 'DOL',  title: 'Distributed Optimization & Learning',    href: 'https://tahamajlesi.me/DOL/',  note: 'UT · Graduate' },
   { code: 'ACM',  title: 'Advanced Computer Mathematics',          href: 'https://tahamajlesi.me/ACM/',  note: 'UT · Fall 1404' },
   { code: 'ACN',  title: 'Advanced Computer Networks',             href: 'https://tahamajlesi.me/ACN/',  note: 'UT · Graduate' },
+];
+
+const COURSEWORK_REPOS = [
+  { code: 'LLM',   title: 'Large Language Models — Final Project & Course', href: 'https://github.com/tahamajs/LLM_UT_FINAL_PROJECT',                             note: 'UT' },
+  { code: 'DGM',   title: 'Deep Generative Models',                          href: 'https://github.com/tahamajs/Deep_Generative_models_course',                      note: 'UT · Graduate' },
+  { code: 'NLP',   title: 'Natural Language Processing Projects',            href: 'https://github.com/tahamajs/Natural-Language-Processing-Projects',               note: 'UT' },
+  { code: 'DL',    title: 'Deep Learning Assignments',                       href: 'https://github.com/tahamajs/DeepLearning_Assignments',                           note: 'UT' },
+  { code: 'TAI',   title: 'Trustworthy AI Course Assignments',               href: 'https://github.com/tahamajs/Trustworthy_AI_Course_Assignments',                  note: 'UT' },
+  { code: 'S2AI',  title: 'System 2 in AI Assignments',                      href: 'https://github.com/tahamajs/Systems_2_in_AI__Course_Assignments',                note: 'UT' },
+  { code: 'ML',    title: 'Machine Learning Course',                         href: 'https://github.com/tahamajs/machine_learning_course',                            note: 'UT · Graduate' },
+  { code: 'OS',    title: 'Operating Systems Lab (Modified xv6)',            href: 'https://github.com/tahamajs/xv6-Modified_OS_Lab_Projects',                       note: 'UT' },
+  { code: 'CA',    title: 'Computer Architecture Projects (Verilog)',        href: 'https://github.com/tahamajs/Computer_Architecture_Projects',                     note: 'UT' },
+  { code: 'COMP',  title: 'Programming Languages & Compiler Theory',         href: 'https://github.com/tahamajs/Programming_Languages_and_Compiler_Theory_course',   note: 'UT' },
+  { code: 'SE2',   title: 'Software Engineering II',                         href: 'https://github.com/tahamajs/SE2_UT',                                             note: 'UT' },
+  { code: 'AP',    title: 'Advanced Programming Projects (C++)',             href: 'https://github.com/tahamajs/Advanced_programming_Projects',                      note: 'UT' },
 ];
 
 export default function TeachingSection() {
@@ -126,6 +141,20 @@ export default function TeachingSection() {
         <div className="editorial-year" style={{ marginTop: 0, marginBottom: '0.6rem' }}>Course Portals &amp; Notes</div>
         <ul className="essay-list">
           {COURSE_PORTALS.map((c) => (
+            <li key={c.code} className="essay-row">
+              <a href={c.href} target="_blank" rel="noreferrer" className="essay-link">
+                {c.title}
+              </a>
+              <span className="essay-tag">{c.code}</span>
+              <span className="essay-dots" aria-hidden="true" />
+              <span className="essay-date">{c.note}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="editorial-year" style={{ marginTop: '1.4rem', marginBottom: '0.6rem' }}>Selected University Coursework &amp; Lab Repos</div>
+        <ul className="essay-list">
+          {COURSEWORK_REPOS.map((c) => (
             <li key={c.code} className="essay-row">
               <a href={c.href} target="_blank" rel="noreferrer" className="essay-link">
                 {c.title}

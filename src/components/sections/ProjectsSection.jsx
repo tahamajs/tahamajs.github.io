@@ -90,6 +90,7 @@ const FEATURED_SYSTEMS = [
     lang: 'Python / LaTeX Draft',
     links: [
       { label: 'GitHub & Draft', href: 'https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic', icon: 'fab fa-github' },
+      { label: 'Large-Scale Study', href: 'https://github.com/tahamajs/Shortcut_Learning_in_Large-Scale_Models', icon: 'fab fa-github' },
     ],
     aiPolicy: 'AIP-2',
     caseStudy: {
