@@ -1,86 +1,155 @@
 // src/components/sections/SubstackSection.jsx
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import SectionHead from '../ui/SectionHead.jsx';
+
+const CATEGORIES = [
+  { id: 'all',       label: 'all' },
+  { id: 'attention', label: 'attention' },
+  { id: 'alignment', label: 'grpo & eval' },
+  { id: 'kernels',   label: 'kernels' },
+];
+
+function getArticleTag(article) {
+  const txt = `${article.title || ''} ${article.desc || ''}`.toLowerCase();
+  if (txt.includes('helion') || txt.includes('gpu') || txt.includes('gguf') || txt.includes('kernel')) return 'kernels';
+  if (txt.includes('grpo') || txt.includes('epistemic') || txt.includes('judge') || txt.includes('reasoning')) return 'alignment';
+  if (txt.includes('attention') || txt.includes('svd') || txt.includes('transformer') || txt.includes('tokenizer')) return 'attention';
+  return 'essay';
+}
+
+function formatShortDate(dateStr) {
+  if (!dateStr) return '';
+  const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return dateStr;
+  return `${m[1]} ${parseInt(m[2], 10)} ${parseInt(m[3], 10)}`;
+}
 
 export default function SubstackSection({ articles, subSearch, setSubSearch, onSelectPaper }) {
   const [activeCategory, setActiveCategory] = useState('all');
 
-  const categories = [
-    { id: 'all',       label: 'All Essays' },
-    { id: 'attention', label: 'Attention & Compression' },
-    { id: 'alignment', label: 'GRPO & Verification' },
-    { id: 'kernels',   label: 'GPU Kernels & Local AI' },
-  ];
+  const filtered = useMemo(() => {
+    return (articles || []).filter(a => {
+      if (activeCategory === 'all') return true;
+      return getArticleTag(a) === activeCategory;
+    });
+  }, [articles, activeCategory]);
 
-  const filteredArticles = articles.filter(a => {
-    if (activeCategory === 'all') return true;
-    const txt = `${a.title || ''} ${a.desc || ''}`.toLowerCase();
-    if (activeCategory === 'attention') return txt.includes('attention') || txt.includes('svd') || txt.includes('transformer') || txt.includes('tokenizer');
-    if (activeCategory === 'alignment') return txt.includes('grpo') || txt.includes('epistemic') || txt.includes('judge') || txt.includes('reasoning');
-    if (activeCategory === 'kernels') return txt.includes('helion') || txt.includes('gpu') || txt.includes('gguf') || txt.includes('kernel');
-    return true;
-  });
+  const groupedByYear = useMemo(() => {
+    const groups = {};
+    for (const a of filtered) {
+      const year = String(a.date || '').slice(0, 4) || 'Other';
+      if (!groups[year]) groups[year] = [];
+      groups[year].push(a);
+    }
+    return Object.entries(groups).sort((a, b) => b[0].localeCompare(a[0]));
+  }, [filtered]);
 
   return (
     <section id="substack" className="section fade-up" style={{ borderTop: '1px solid var(--border)' }}>
       <SectionHead
         tag="Technical Writing"
-        title="Essays &amp; Deep Dives (Substack)"
-        sub={`All ${articles.length} technical notes and architectural breakdowns published at hooshaai.substack.com.`}
+        title="Essays &amp; Deep Dives"
+        sub={`Index of ${articles.length} technical notes published at hooshaai.substack.com.`}
       />
 
-      <div className="filter-chips" style={{ justifyContent: 'center', marginBottom: '1.5rem' }}>
-        {categories.map(c => (
-          <button
-            key={c.id}
-            className={`chip ${activeCategory === c.id ? 'active' : ''}`}
-            onClick={() => setActiveCategory(c.id)}
+      <div className="editorial-wrap">
+        {/* Folder Tabs */}
+        <div className="editorial-tabs" role="tablist" aria-label="Essay categories">
+          {CATEGORIES.map(c => (
+            <button
+              key={c.id}
+              role="tab"
+              aria-selected={activeCategory === c.id}
+              className={`editorial-tab ${activeCategory === c.id ? 'active' : ''}`}
+              onClick={() => setActiveCategory(c.id)}
+            >
+              {c.label}
+              {c.id === 'all' ? ` (${articles.length})` : ''}
+            </button>
+          ))}
+          <a
+            href="https://hooshaai.substack.com"
+            target="_blank"
+            rel="noreferrer"
+            className="editorial-tab"
+            style={{ marginLeft: 'auto' }}
           >
-            {c.label}
-          </button>
-        ))}
-      </div>
-
-      <div style={{ maxWidth: 680, margin: '0 auto 2rem' }}>
-        <div className="search-wrap" style={{ margin: 0 }}>
-          <i className="fas fa-search search-icon" />
-          <input
-            type="text"
-            placeholder={`Filter ${articles.length} Substack essays...`}
-            value={subSearch}
-            onChange={e => setSubSearch(e.target.value)}
-          />
+            substack <i className="fas fa-arrow-up-right-from-square" style={{ fontSize: '0.62rem' }} />
+          </a>
         </div>
-      </div>
 
-      <div className="articles-grid">
-        {filteredArticles.map((a, i) => (
-          <div key={a.url || i} className="article-card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '.5rem' }}>
-              <span className="article-date">{a.date}</span>
-              {(a.read || a.words) && (
-                <span className="article-read-time" style={{ fontSize: '.75rem', color: 'var(--muted)', fontFamily: "'JetBrains Mono', monospace" }}>
-                  {[a.read, a.words].filter(Boolean).join(' · ')}
-                </span>
-              )}
-            </div>
-
-            <h3 style={{ fontSize: '1.05rem', color: '#fff', marginBottom: '.5rem', lineHeight: '1.4' }}>{a.title}</h3>
-            {a.desc && <p style={{ fontSize: '.86rem', color: 'var(--muted)', lineHeight: '1.6', flex: 1 }}>{a.desc}</p>}
-
-            <div className="article-actions" style={{ display: 'flex', gap: '.6rem', marginTop: '1rem', flexWrap: 'wrap' }}>
-              <a href={a.url || a.link} target="_blank" rel="noreferrer" className="btn-secondary" style={{ padding: '.38rem .78rem', fontSize: '.78rem' }}>
-                Read Essay <i className="fas fa-external-link-alt" />
-              </a>
+        {/* Bordered Editorial Sheet */}
+        <div className="editorial-sheet">
+          <div className="editorial-search-row">
+            <i className="fas fa-search" />
+            <input
+              type="text"
+              className="editorial-search-input"
+              placeholder={`filter ${filtered.length} essays...`}
+              value={subSearch}
+              onChange={e => setSubSearch(e.target.value)}
+            />
+            {subSearch && (
               <button
-                className="pub-btn"
-                onClick={() => onSelectPaper?.(a)}
+                type="button"
+                onClick={() => setSubSearch('')}
+                style={{ background: 'none', border: 'none', color: 'var(--muted)', fontSize: '0.72rem', fontFamily: "'JetBrains Mono', monospace" }}
               >
-                Summary &amp; BibTeX
+                [clear]
               </button>
-            </div>
+            )}
           </div>
-        ))}
+
+          {groupedByYear.length === 0 ? (
+            <p style={{ color: 'var(--muted)', fontFamily: "'JetBrains Mono', monospace", fontSize: '0.8rem', padding: '1rem 0' }}>
+              No essays match this filter.
+            </p>
+          ) : (
+            groupedByYear.map(([year, items]) => (
+              <div key={year}>
+                <div className="editorial-year">{year}</div>
+                <ul className="essay-list">
+                  {items.map((a, i) => {
+                    const tag = getArticleTag(a);
+                    const href = a.link || a.url;
+                    return (
+                      <li key={href || i} className="essay-row">
+                        <a href={href} target="_blank" rel="noreferrer" className="essay-link">
+                          {a.title}
+                        </a>
+                        <span className="essay-tag">{tag}</span>
+                        <span className="essay-dots" aria-hidden="true" />
+                        <button
+                          type="button"
+                          className="essay-bib-btn"
+                          onClick={() => onSelectPaper?.(a)}
+                          title="Summary & BibTeX"
+                        >
+                          [bib]
+                        </button>
+                        <span className="essay-date">{formatShortDate(a.date)}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))
+          )}
+
+          <div className="editorial-footer">
+            <a
+              href="https://hooshaai.substack.com/feed"
+              target="_blank"
+              rel="noreferrer"
+              className="editorial-rss"
+            >
+              [RSS]
+            </a>
+            <span style={{ color: 'var(--muted)' }}>
+              {filtered.length} {filtered.length === 1 ? 'entry' : 'entries'}
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );

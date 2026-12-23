@@ -7,15 +7,18 @@ export default function HeroSection({ onHire, onOpenProjects }) {
       <section id="about" className="hero">
         <div className="hero-inner fade-up">
           <div className="avatar-wrap">
-            <img
-              src="assets/avatar.webp?v=142"
-              alt="Mohammad Taha Majlesi"
-              className="avatar-img"
-              width="96"
-              height="96"
-              loading="eager"
-              decoding="async"
-            />
+            <picture>
+              <source srcSet="assets/avatar.webp?v=142" type="image/webp" />
+              <img
+                src="assets/avatar.jpg?v=142"
+                alt="Mohammad Taha Majlesi"
+                className="avatar-img"
+                width="96"
+                height="96"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
           </div>
 
           <h1 className="hero-title">Mohammad Taha Majlesi</h1>

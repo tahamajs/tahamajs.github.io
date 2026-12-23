@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths-ignore:
       - '**.md'
-      - '.github/workflows/auto-sync-substack.yml'
+      - '.github/workflows/sync-substack.yml'
   workflow_dispatch:
 
 concurrency:
@@ -35,7 +35,8 @@ jobs:
               data = json.load(f)
           with open('ai-policy/policy.json', 'r') as f:
               policy = json.load(f)
-          assert len(policy.get('levels', [])) == 5
+          assert len(policy.get('levels', [])) == 4
+          assert policy.get('syntheticModifier', {}).get('code') == '+S'
           print(f'Validated data.json: {len(data.get(\"repos\", []))} repos, {len(data.get(\"articles\", []))} articles, {len(data.get(\"hf\", []))} HF assets; policy {policy.get(\"standard\")} v{policy.get(\"version\")}.')
           "
           test -f index.html
@@ -52,13 +53,22 @@ jobs:
           npm install --no-audit --no-fund
           npm run build
 
+      - name: Run package validation
+        run: npm run validate
+
+      - name: Stage public site files
+        run: |
+          rm -rf dist && mkdir -p dist
+          cp index.html app.js style.css style.min.css data.json ai-policy.json CNAME robots.txt sitemap.xml .nojekyll dist/
+          cp -r assets ai-policy dist/
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: 'dist'
 
       - name: Deploy to GitHub Pages
         id: deployment

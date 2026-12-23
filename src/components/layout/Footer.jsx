@@ -11,7 +11,7 @@ export default function Footer() {
           <p style={{ color: '#71717a', fontSize: '.74rem', marginTop: '.2rem' }}>
             AI usage disclosure standard:{' '}
             <a href="ai-policy/" style={{ color: 'var(--muted)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
-              TM-AIP v1.1
+              TM-AIP v1.2
             </a>
           </p>
           <p style={{ color: '#71717a', fontSize: '.72rem', marginTop: '.35rem', maxWidth: '520px', lineHeight: 1.45 }}>

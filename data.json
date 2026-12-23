@@ -592,13 +592,13 @@
       "title": "Why Testo-3B Matters Far More Than Your Average 3B Model: Gated DeltaNet, Pure Synthetic Data, and the Agentic Prefix-Caching Paradox",
       "link": "https://hooshaai.substack.com/p/why-testo-3b-matters-far-more-than",
       "date": "2026-12-19",
-      "desc": "Dissecting Pleias&#8217;s early 3B hybrid checkpoint, its connection to Ali Hatamizadeh&#8217;s linear-attention research at NVIDIA, and five serving realities every engineer should know before dep..."
+      "desc": "Dissecting Pleias’s early 3B hybrid checkpoint, its connection to Ali Hatamizadeh’s linear-attention research at NVIDIA, and five serving realities every engineer should know before dep..."
     },
     {
       "title": "Downloading a GGUF Is Easy. Understanding Local AI Means Knowing These 10 Things.",
       "link": "https://hooshaai.substack.com/p/downloading-a-gguf-is-easy-understanding",
       "date": "2026-11-23",
-      "desc": "From roofline bottlenecks and discrete router collapse to why perplexity lies&#8212;a systems-level field guide to what actually happens when you run modern LLMs on your own silicon."
+      "desc": "From roofline bottlenecks and discrete router collapse to why perplexity lies—a systems-level field guide to what actually happens when you run modern LLMs on your own silicon."
     },
     {
       "title": "Helion Explained: The Future of GPU Kernel Programming Is About Searching, Not Handwriting",
@@ -616,25 +616,25 @@
       "title": "The Evolution of Attention: From Quadratic Bottlenecks to Infinite Context and Hardware Co-Design",
       "link": "https://hooshaai.substack.com/p/the-evolution-of-attention-from-quadratic",
       "date": "2026-09-01",
-      "desc": "The fundamental bottleneck of modern deep learning is not compute; it is the physical movement of electrons. The &#8220;Memory Wall&#8221; dictates the absolute limits of neural network performance."
+      "desc": "The fundamental bottleneck of modern deep learning is not compute; it is the physical movement of electrons. The “Memory Wall” dictates the absolute limits of neural network performance."
     },
     {
       "title": "Adaptive Transformer Compressor: Energy‑Thresholded SVD for Automatic Rank Selection in Attention and Linear Layers",
       "link": "https://hooshaai.substack.com/p/adaptive-transformer-compressor-energythresholde",
       "date": "2026-08-28",
-      "desc": "Compress transformers with per&#8209;layer adaptive low&#8209;rank factorization, preserving 95% singular energy by default"
+      "desc": "Compress transformers with per‑layer adaptive low‑rank factorization, preserving 95% singular energy by default"
     },
     {
       "title": "A3 Compressor: Activation‑Aware Factorized SVD Compression with Fisher Weighting for Attention Module",
       "link": "https://hooshaai.substack.com/p/a3-compressor-activationaware-factorized",
       "date": "2026-08-28",
-      "desc": "Low&#8209;rank compression tailored for attention layers in transformer models"
+      "desc": "Low‑rank compression tailored for attention layers in transformer models"
     },
     {
       "title": "Beyond Tokenizers: How “Latent Causal Attention” Lets AI Models Write Multiple Bytes at Once",
       "link": "https://hooshaai.substack.com/p/beyond-tokenizers-how-latent-causal",
       "date": "2026-08-27",
-      "desc": "A complete, plain-English walkthrough of the paper &#8220;Dynamic Multi-Byte Prediction With Hierarchical Language Models&#8221; (arXiv:2608.15454, August 2026)"
+      "desc": "A complete, plain-English walkthrough of the paper “Dynamic Multi-Byte Prediction With Hierarchical Language Models” (arXiv:2608.15454, August 2026)"
     },
     {
       "title": "Systemic Architecture and Scaling Dynamics of Latent Causal Attention (LCA) in Hierarchical Byte-Level Language Models",
@@ -670,13 +670,13 @@
       "title": "The Cognitive Scaling Paradigm: How Inference-Time Compute, Post-Training RL, and Open-Ended Search Are Redefining AI",
       "link": "https://hooshaai.substack.com/p/the-cognitive-scaling-paradigm-how",
       "date": "2026-08-14",
-      "desc": "From static pre-training to self-improving systems &#8212; a complete technical map of the four research threads reshaping the frontier."
+      "desc": "From static pre-training to self-improving systems — a complete technical map of the four research threads reshaping the frontier."
     },
     {
       "title": "The GRPO Variant Explosion: From Imitating Narrated Reasoning to Experiential Verification",
       "link": "https://hooshaai.substack.com/p/the-grpo-variant-explosion-from-imitating",
       "date": "2026-08-12",
-      "desc": "Why complex optimization algorithms aren&#8217;t enough, and why verification substrates are the true frontier of AI reasoning."
+      "desc": "Why complex optimization algorithms aren’t enough, and why verification substrates are the true frontier of AI reasoning."
     },
     {
       "title": "The Imitation vs. Experience Paradigm in Large Language Model Optimization: Analyzing the Proliferation of GRPO Variants and the Need for a Verification Substrate",

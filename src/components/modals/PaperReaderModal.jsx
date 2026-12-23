@@ -1,6 +1,13 @@
 // src/components/modals/PaperReaderModal.jsx
 import { useState, useEffect, useRef } from 'react';
 
+function formatShortDate(dateStr) {
+  if (!dateStr) return '2026';
+  const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return String(dateStr);
+  return `${m[1]} ${parseInt(m[2], 10)} ${parseInt(m[3], 10)}`;
+}
+
 let katexLoadPromise = null;
 
 function loadKatex() {
@@ -74,10 +81,12 @@ export default function PaperReaderModal({ paper, onClose, onCopyBib }) {
         <div className="paper-reader-header">
           <div className="paper-tag-badge">{paper.badge || paper.tag || 'Technical Essay'}</div>
           <h2 className="paper-title">{paper.title}</h2>
-          <div className="paper-meta">
-            <span><i className="fas fa-user-edit" /> {paper.authors || 'Mohammad Taha Majlesi'}</span>
-            <span><i className="fas fa-calendar-alt" /> {paper.date || paper.year || '2026'}</span>
-            <span><i className="fas fa-book" /> {paper.venue || 'Technical Research Series'}</span>
+          <div className="paper-meta" style={{ fontFamily: "'JetBrains Mono', monospace", display: 'flex', flexWrap: 'wrap', gap: '.45rem', alignItems: 'center' }}>
+            <span>{formatShortDate(paper.date || paper.year)}</span>
+            <span style={{ color: 'var(--ed-olive)' }}>&amp;&amp;</span>
+            <span style={{ color: 'var(--ed-rose)' }}>{paper.tag || paper.badge || 'research'}</span>
+            <span style={{ color: 'var(--ed-olive)' }}>&amp;&amp;</span>
+            <span>{paper.authors || 'Mohammad Taha Majlesi'}</span>
           </div>
           <button className="modal-close" onClick={onClose} aria-label="Close"><i className="fas fa-times" /></button>
         </div>

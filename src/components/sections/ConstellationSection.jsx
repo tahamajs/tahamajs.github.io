@@ -93,7 +93,7 @@ export default function ConstellationSection({ beep }) {
                 <text x={x} y={y + r + 16} textAnchor="middle"
                   fill={isActive ? color : '#9ca3af'}
                   fontSize={isCore ? 12 : 10}
-                  fontFamily="'Space Grotesk', sans-serif"
+                  fontFamily="'JetBrains Mono', monospace"
                   fontWeight={isCore ? 700 : 500}
                   style={{ transition: 'all 0.3s' }}>
                   {node.label}

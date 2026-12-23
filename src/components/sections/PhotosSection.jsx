@@ -1,186 +1,193 @@
 // src/components/sections/PhotosSection.jsx
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import SectionHead from '../ui/SectionHead.jsx';
 import Modal from '../ui/Modal.jsx';
 
 const PHOTOS = [
   {
     id: 'portrait',
-    src: 'assets/photos/photo_portrait.webp',
-    title: 'Mohammad Taha Majlesi',
-    category: 'Portraits',
+    src: 'assets/photos/photo_portrait.webp?v=144',
+    file: 'photo_portrait.webp',
+    title: 'Studio Portrait',
+    category: 'studio',
+    tag: 'studio',
     location: 'Tehran, Iran',
-    tag: 'Profile & AI Architect',
-    specs: 'Studio Portrait · AI Systems',
-    desc: 'Computer Engineering at University of Tehran — Flow Matching, GRPO alignment, and distributed GPU systems.',
-    aspect: 'tall'
-  },
-  {
-    id: 'photo_7980',
-    src: 'assets/photos/photo_7980.webp',
-    title: 'GPU Cluster & Systems Lab',
-    category: 'Research & Lab',
-    location: 'AI Systems Lab',
-    tag: 'Research & Engineering',
-    specs: 'Computer Engineering · Systems & ML',
-    desc: 'Profiling attention compression, CUDA/Triton kernels, and linear-attention training topologies.',
-    aspect: 'wide'
-  },
-  {
-    id: 'photo_8006',
-    src: 'assets/photos/photo_8006.webp',
-    title: 'Academic & Mentorship Sessions',
-    category: 'Academic & Talks',
-    location: 'University of Tehran & Sharif',
-    tag: 'Teaching & Mentoring',
-    specs: 'Compiler Lab & Graduate ML',
-    desc: 'Teaching Assistant mentoring students across Compiler Construction, Advanced C++, Machine Learning, and AI.',
-    aspect: 'standard'
+    specs: '800 × 800 · profile',
+    desc: 'Primary profile portrait — Computer Engineering at University of Tehran & Co-Founder at Hoosha AI.',
   },
   {
     id: 'photo_8008',
-    src: 'assets/photos/photo_8008.webp',
-    title: 'Technical Discussions & Research Dispatches',
-    category: 'Research & Lab',
-    location: 'Tehran Research Lab',
-    tag: 'Research & Architecture',
-    specs: 'Generative Models · IIT Theory',
-    desc: 'Brainstorming session on continuous normalizing flows, sample efficiency, and synthetic consciousness representations.',
-    aspect: 'wide'
+    src: 'assets/photos/photo_8008.webp?v=144',
+    file: 'photo_8008.webp',
+    title: 'Study Portrait I',
+    category: 'indoor',
+    tag: 'indoor',
+    location: 'Tehran, Iran',
+    specs: '800 × 1200 · natural light',
+    desc: 'Indoor portrait beside the bookshelf in soft daylight.',
+  },
+  {
+    id: 'photo_8006',
+    src: 'assets/photos/photo_8006.webp?v=144',
+    file: 'photo_8006.webp',
+    title: 'Study Portrait II',
+    category: 'indoor',
+    tag: 'indoor',
+    location: 'Tehran, Iran',
+    specs: '800 × 1200 · neutral',
+    desc: 'Direct indoor headshot taken alongside the bookshelf.',
+  },
+  {
+    id: 'photo_7980',
+    src: 'assets/photos/photo_7980.webp?v=144',
+    file: 'photo_7980.webp',
+    title: 'Daylight Close-Up',
+    category: 'indoor',
+    tag: 'indoor',
+    location: 'Tehran, Iran',
+    specs: '800 × 1200 · close-up',
+    desc: 'Warm close-up portrait in soft ambient light.',
   },
   {
     id: 'photo_0080',
-    src: 'assets/photos/photo_0080.webp',
-    title: 'Engineering & Exploration',
-    category: 'Portraits',
-    location: 'Tehran Campus',
-    tag: 'Engineering Focus',
-    specs: 'Campus Field Notes · Research',
-    desc: 'Moments between research sprints, open-source repository releases, and distributed systems benchmarking.',
-    aspect: 'standard'
+    src: 'assets/photos/photo_0080.webp?v=144',
+    file: 'photo_0080.webp',
+    title: 'Stone Wall I',
+    category: 'outdoor',
+    tag: 'outdoor',
+    location: 'Tehran, Iran',
+    specs: '900 × 1200 · overcast',
+    desc: 'Outdoor portrait against a marble stone facade in even overcast light.',
   },
   {
     id: 'photo_0088',
-    src: 'assets/photos/photo_0088.webp',
-    title: 'Campus & Scientific Journey',
-    category: 'Academic & Talks',
-    location: 'Sharif University & UT',
-    tag: 'Academic Journey',
-    specs: 'Research Collaboration',
-    desc: 'Collaborating with fellow researchers, students, and engineers across top universities and AI research labs.',
-    aspect: 'standard'
+    src: 'assets/photos/photo_0088.webp?v=144',
+    file: 'photo_0088.webp',
+    title: 'Stone Wall II',
+    category: 'outdoor',
+    tag: 'outdoor',
+    location: 'Tehran, Iran',
+    specs: '900 × 1200 · direct sun',
+    desc: 'Outdoor portrait in direct afternoon sunlight.',
   },
   {
     id: 'photo_0106',
-    src: 'assets/photos/photo_0106.webp',
-    title: 'Deep Focus & Innovation',
-    category: 'Research & Lab',
-    location: 'AI Research Terminal',
-    tag: 'Deep Work',
-    specs: 'NeuralOps · SVD Linear Attention',
-    desc: 'Building correctness-gated attention surgery pipelines, synthetic evaluation suites, and rank-adaptive linear attention.',
-    aspect: 'wide'
-  }
+    src: 'assets/photos/photo_0106.webp?v=144',
+    file: 'photo_0106.webp',
+    title: 'Stone Wall III',
+    category: 'outdoor',
+    tag: 'outdoor',
+    location: 'Tehran, Iran',
+    specs: '900 × 1200 · high contrast',
+    desc: 'High-contrast sunlit portrait outdoors.',
+  },
 ];
 
-const CATEGORIES = ['All', 'Portraits', 'Research & Lab', 'Academic & Talks'];
+const CATEGORIES = [
+  { id: 'all',     label: 'all' },
+  { id: 'studio',  label: 'studio' },
+  { id: 'indoor',  label: 'indoor' },
+  { id: 'outdoor', label: 'outdoor' },
+];
 
-export default function PhotosSection({ beep }) {
-  const [activeCat, setActiveCat] = useState('All');
+export default function PhotosSection() {
+  const [activeCat, setActiveCat] = useState('all');
   const [selectedIndex, setSelectedIndex] = useState(null);
 
-  const filtered = activeCat === 'All' ? PHOTOS : PHOTOS.filter(p => p.category === activeCat);
-
+  const filtered = activeCat === 'all' ? PHOTOS : PHOTOS.filter(p => p.category === activeCat);
   const currentPhoto = selectedIndex !== null ? filtered[selectedIndex] : null;
 
-  const handleNext = (e) => {
+  const handleNext = useCallback((e) => {
     e?.stopPropagation();
-    if (selectedIndex !== null) {
-      const next = (selectedIndex + 1) % filtered.length;
-      setSelectedIndex(next);
-      beep?.(880, 'sine');
-    }
-  };
+    setSelectedIndex(prev => (prev === null ? null : (prev + 1) % filtered.length));
+  }, [filtered.length]);
 
-  const handlePrev = (e) => {
+  const handlePrev = useCallback((e) => {
     e?.stopPropagation();
-    if (selectedIndex !== null) {
-      const prev = (selectedIndex - 1 + filtered.length) % filtered.length;
-      setSelectedIndex(prev);
-      beep?.(700, 'sine');
-    }
-  };
+    setSelectedIndex(prev => (prev === null ? null : (prev - 1 + filtered.length) % filtered.length));
+  }, [filtered.length]);
 
-  // Keyboard navigation for lightbox
   useEffect(() => {
+    if (selectedIndex === null) return;
     const handleKeyDown = (e) => {
-      if (selectedIndex === null) return;
       if (e.key === 'ArrowRight') handleNext();
       if (e.key === 'ArrowLeft') handlePrev();
       if (e.key === 'Escape') setSelectedIndex(null);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedIndex, filtered.length]);
+  }, [selectedIndex, handleNext, handlePrev]);
 
   return (
     <section id="photos" className="section fade-up">
       <SectionHead
-        tag="Moments &amp; Visual Journal"
-        title="Field Notes &amp; Photo Gallery"
-        sub="A visual glimpse into AI systems engineering, academic lectures, GPU labs, and research journeys."
+        tag="Contact Sheet"
+        title="Portraits &amp; Photo Album"
+        sub="Clean portrait archive — rotated upright, color-balanced, and optimized in WebP."
       />
 
-      {/* Category Filter Pills */}
-      <div className="photo-filters">
-        {CATEGORIES.map(cat => (
-          <button
-            key={cat}
-            className={`photo-filter-btn ${activeCat === cat ? 'active' : ''}`}
-            onClick={() => { setActiveCat(cat); setSelectedIndex(null); beep?.(750); }}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
+      <div className="editorial-wrap album-wrap">
+        {/* Folder Tabs */}
+        <div className="editorial-tabs" role="tablist" aria-label="Photo categories">
+          {CATEGORIES.map(c => {
+            const count = c.id === 'all' ? PHOTOS.length : PHOTOS.filter(p => p.category === c.id).length;
+            return (
+              <button
+                key={c.id}
+                role="tab"
+                aria-selected={activeCat === c.id}
+                className={`editorial-tab ${activeCat === c.id ? 'active' : ''}`}
+                onClick={() => { setActiveCat(c.id); setSelectedIndex(null); }}
+              >
+                {c.label} ({count})
+              </button>
+            );
+          })}
+        </div>
 
-      {/* Gallery Grid */}
-      <div className="photo-gallery-grid">
-        {filtered.map((p, index) => (
-          <div
-            key={p.id}
-            className={`photo-card ${p.aspect}`}
-            onClick={() => { setSelectedIndex(index); beep?.(840); }}
-          >
-            <div className="photo-img-wrap">
-              <img
-                src={p.src}
-                alt={p.title}
-                className="photo-img"
-                loading="lazy"
-                decoding="async"
-                onError={e => {
-                  if (p.fallback && !e.target.dataset.triedFallback) {
-                    e.target.dataset.triedFallback = 'true';
-                    e.target.src = p.fallback;
-                  }
-                }}
-              />
-              <div className="photo-overlay">
-                <div className="photo-header-row">
-                  <span className="photo-tag-badge">{p.tag}</span>
-                  <span className="photo-specs-badge"><i className="fas fa-camera" /> {p.specs}</span>
+        {/* Bordered Editorial Sheet */}
+        <div className="editorial-sheet album-sheet">
+          <div className="photo-gallery-grid">
+            {filtered.map((p, index) => (
+              <button
+                key={p.id}
+                type="button"
+                className="photo-card"
+                onClick={() => setSelectedIndex(index)}
+                aria-label={`Open ${p.title}`}
+              >
+                <div className="photo-img-wrap">
+                  <img
+                    src={p.src}
+                    alt={p.title}
+                    className="photo-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
-                <h3 className="photo-card-title">{p.title}</h3>
-                <div className="photo-location"><i className="fas fa-map-marker-alt" /> {p.location}</div>
-                <div className="photo-zoom-hint"><i className="fas fa-search-plus" /> View High-Res ({index + 1}/{filtered.length})</div>
-              </div>
-            </div>
+                <div className="photo-caption">
+                  <span className="photo-card-title">{p.title}</span>
+                  <span className="photo-caption-meta">
+                    <span className="essay-tag">{p.tag}</span>
+                    <span className="photo-index">{String(index + 1).padStart(2, '0')}</span>
+                  </span>
+                </div>
+              </button>
+            ))}
           </div>
-        ))}
+
+          <div className="editorial-footer">
+            <span style={{ color: 'var(--muted)' }}>
+              press ← / → in lightbox
+            </span>
+            <span style={{ color: 'var(--muted)' }}>
+              {filtered.length} {filtered.length === 1 ? 'plate' : 'plates'}
+            </span>
+          </div>
+        </div>
       </div>
 
-      {/* Lightbox Modal with Next/Prev and Full Controls */}
+      {/* Editorial Lightbox */}
       {currentPhoto && (
         <Modal open={!!currentPhoto} onClose={() => setSelectedIndex(null)}>
           <div className="photo-lightbox-content">
@@ -189,19 +196,13 @@ export default function PhotosSection({ beep }) {
                 src={currentPhoto.src}
                 alt={currentPhoto.title}
                 className="lightbox-img"
-                onError={e => {
-                  if (currentPhoto.fallback && !e.target.dataset.triedFallback) {
-                    e.target.dataset.triedFallback = 'true';
-                    e.target.src = currentPhoto.fallback;
-                  }
-                }}
               />
               {filtered.length > 1 && (
                 <>
-                  <button className="lightbox-nav-btn prev" onClick={handlePrev} aria-label="Previous Photo">
+                  <button type="button" className="lightbox-nav-btn prev" onClick={handlePrev} aria-label="Previous Photo">
                     <i className="fas fa-chevron-left" />
                   </button>
-                  <button className="lightbox-nav-btn next" onClick={handleNext} aria-label="Next Photo">
+                  <button type="button" className="lightbox-nav-btn next" onClick={handleNext} aria-label="Next Photo">
                     <i className="fas fa-chevron-right" />
                   </button>
                 </>
@@ -209,23 +210,25 @@ export default function PhotosSection({ beep }) {
             </div>
 
             <div className="lightbox-details">
-              <div className="lightbox-meta">
-                <div style={{ display: 'flex', gap: '.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-                  <span className="photo-tag-badge">{currentPhoto.tag}</span>
-                  <span className="photo-specs-badge"><i className="fas fa-camera" /> {currentPhoto.specs}</span>
+              <div className="lightbox-meta" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                <div style={{ display: 'flex', gap: '.45rem', alignItems: 'center', flexWrap: 'wrap', fontSize: '.74rem' }}>
+                  <span style={{ color: 'var(--ed-rose)' }}>{currentPhoto.tag}</span>
+                  <span style={{ color: 'var(--ed-olive)' }}>&amp;&amp;</span>
+                  <span style={{ color: 'var(--muted)' }}>{currentPhoto.location}</span>
+                  <span style={{ color: 'var(--ed-olive)' }}>&amp;&amp;</span>
+                  <span style={{ color: 'var(--muted)' }}>{currentPhoto.specs}</span>
                 </div>
-                <span className="lightbox-counter">Photo {selectedIndex + 1} of {filtered.length}</span>
+                <span className="lightbox-counter">
+                  {String(selectedIndex + 1).padStart(2, '0')} / {String(filtered.length).padStart(2, '0')}
+                </span>
               </div>
               <h2 className="lightbox-title">{currentPhoto.title}</h2>
-              <div className="photo-location" style={{ marginBottom: '.4rem' }}>
-                <i className="fas fa-map-marker-alt" /> {currentPhoto.location}
-              </div>
               <p className="lightbox-desc">{currentPhoto.desc}</p>
               <div className="lightbox-actions">
-                <a href={currentPhoto.src} download className="btn-secondary" style={{ fontSize: '.82rem', padding: '.4rem 1.1rem' }}>
-                  <i className="fas fa-download" /> Download Original (High-Res)
+                <a href={currentPhoto.src} download={currentPhoto.file} className="btn-secondary" style={{ fontSize: '.8rem', padding: '.4rem 1rem' }}>
+                  <i className="fas fa-download" /> Download WebP
                 </a>
-                <button className="btn-primary" onClick={() => setSelectedIndex(null)} style={{ fontSize: '.82rem', padding: '.4rem 1.4rem' }}>
+                <button type="button" className="btn-primary" onClick={() => setSelectedIndex(null)} style={{ fontSize: '.8rem', padding: '.4rem 1.25rem' }}>
                   Close
                 </button>
               </div>

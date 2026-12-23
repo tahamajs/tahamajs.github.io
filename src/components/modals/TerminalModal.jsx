@@ -5,14 +5,15 @@ const HELP_TEXT = `
 Available commands:
   help        - Show this help menu
   about       - Overview of Mohammad Taha Majlesi
+  projects    - Show selected systems & open-source projects
   skills      - List core technical capabilities & stack
   papers      - List published technical reports & papers
   repos       - Show featured GitHub repositories
-  policy      - View AI Usage & Transparency Policy (TM-AIP v1.1)
-  sponsor     - Open GitHub Sponsors page
+  policy      - View AI Usage & Transparency Policy (TM-AIP v1.2)
+  hire        - Collaboration & role inquiries
   contact     - Display contact information
-  clear       - Clear terminal history
   date        - Output current time in Tehran (UTC+3:30)
+  clear       - Clear terminal history
 `;
 
 export default function TerminalModal({ open, onClose, beep }) {
@@ -48,16 +49,28 @@ export default function TerminalModal({ open, onClose, beep }) {
       case 'projects':
         newHist.push({ type: 'res', text: 'Selected Systems: NeuralOps (neuralops on PyPI), SVD & Multimodal Surgery, Task Arithmetic Shortcut Patcher, BlockDiffuse.' });
         break;
+      case 'skills':
+        newHist.push({ type: 'res', text: 'Core Stack: Python, PyTorch, CUDA/Triton, C++, Java, Verilog, Hugging Face, PEFT/LoRA, TRL, Django/DRF, Docker, Linux.' });
+        break;
+      case 'repos':
+        newHist.push({ type: 'res', text: 'Featured Repos: NeuralOps, Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic, FineTuning-4B-LLM-GSM8k-GRPO-SFT -> https://github.com/tahamajs?tab=repositories' });
+        break;
       case 'policy':
       case 'ai-policy':
-        newHist.push({ type: 'res', text: 'TM-AIP v1.1 (AIP-0..AIP-4) — Human-authored core, validation boundaries & oral defensibility -> https://tahamajlesi.me/ai-policy/' });
+        newHist.push({ type: 'res', text: 'TM-AIP v1.2 (AIP-0..AIP-3, +S) — Human-authored core, validation boundaries & oral defensibility -> https://tahamajlesi.me/ai-policy/' });
         break;
       case 'papers':
         newHist.push({ type: 'res', text: 'Reports & Essays: NeuralOps Technical Report, Shortcut Learning via Task Arithmetic, GRPO vs SFT, Grounded Causal Verification.' });
         break;
       case 'hire':
+      case 'contact':
         newHist.push({ type: 'res', text: 'Email: tahamajlesi@ut.ac.ir | Telegram: @tahamajlesii | Open to high-impact AI Research & Systems Engineering roles.' });
         break;
+      case 'date': {
+        const now = new Date().toLocaleString('en-US', { timeZone: 'Asia/Tehran', dateStyle: 'medium', timeStyle: 'medium' });
+        newHist.push({ type: 'res', text: `Tehran (IRST, UTC+3:30): ${now}` });
+        break;
+      }
       case 'clear':
         setHistory([]);
         setInput('');

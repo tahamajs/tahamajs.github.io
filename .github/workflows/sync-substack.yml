@@ -24,6 +24,7 @@ jobs:
           python3 - <<'PY'
           import urllib.request
           import xml.etree.ElementTree as ET
+          import html
           import json
           import re
           import sys
@@ -73,12 +74,13 @@ jobs:
 
           articles = []
           for item in items:
-              title = (item.findtext('title') or '').strip()
+              title = html.unescape((item.findtext('title') or '').strip())
               link = (item.findtext('link') or '').strip()
               pub_date = (item.findtext('pubDate') or '').strip()
               desc = (item.findtext('description') or '').strip()
 
               clean_desc = re.sub(r'<[^>]+>', '', desc)
+              clean_desc = html.unescape(clean_desc)
               clean_desc = re.sub(r'\s+', ' ', clean_desc).strip()
               if len(clean_desc) > 200:
                   clean_desc = clean_desc[:197] + '...'
