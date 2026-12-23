@@ -1,35 +1,59 @@
 // src/components/sections/HeroSection.jsx
 
-export default function HeroSection({ onHire, onOpenProjects }) {
+const PRESENCE_LINKS = [
+  { icon: 'fab fa-github',         href: 'https://github.com/tahamajs',          label: 'GitHub' },
+  { icon: 'fas fa-robot',          href: 'https://huggingface.co/Hooshaai',      label: 'Hugging Face' },
+  { icon: 'fas fa-newspaper',      href: 'https://hooshaai.substack.com',        label: 'Substack' },
+  { icon: 'fab fa-x-twitter',      href: 'https://x.com/TahaMajlesi',            label: 'X' },
+  { icon: 'fab fa-telegram-plane', href: 'https://t.me/tahamajlesii',            label: 'Telegram' },
+  { icon: 'fab fa-linkedin-in',    href: 'https://linkedin.com/in/tahamajlesi',  label: 'LinkedIn' },
+];
+
+export default function HeroSection({ onHire, onOpenProjects, onOpenPapers }) {
   return (
-    <section id="about" className="hero">
+    <section id="about" className="hero hero-editorial">
       <div className="hero-inner fade-up">
-        <div className="avatar-wrap">
-          <picture>
-            <source srcSet="assets/avatar.webp?v=145" type="image/webp" />
-            <img
-              src="assets/avatar.jpg?v=142"
-              alt="Mohammad Taha Majlesi"
-              className="avatar-img"
-              width="96"
-              height="96"
-              loading="eager"
-              decoding="async"
-            />
-          </picture>
+        <div className="hero-masthead">
+          <div className="avatar-wrap">
+            <picture>
+              <source srcSet="assets/avatar.webp?v=145" type="image/webp" />
+              <img
+                src="assets/avatar.jpg?v=142"
+                alt="Mohammad Taha Majlesi"
+                className="avatar-img"
+                width="104"
+                height="104"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </div>
+          <div className="hero-identity">
+            <h1 className="hero-title">Mohammad Taha Majlesi</h1>
+            <p className="hero-byline">
+              Founder, <a href="https://hooshaai.substack.com" target="_blank" rel="noreferrer">Hoosha AI</a>
+              <span aria-hidden="true">&middot;</span>
+              University of Tehran
+            </p>
+          </div>
         </div>
 
-        <h1 className="hero-title">Mohammad Taha Majlesi</h1>
+        <p className="hero-lead">
+          I build machine learning systems, open-source model tooling, and compact
+          architectures&mdash;and write deeply about how they actually work.
+        </p>
 
         <p className="hero-subtitle">
-          Computer engineering student in Tehran focused on machine learning systems, model
-          efficiency, and clean software. Open to ML systems, research engineering, or backend roles
-          where careful work matters.
+          Focused on model efficiency, alignment, and low-level systems engineering. Selectively
+          open to ML systems and research engineering roles.
         </p>
 
         <div className="hero-actions">
           <button className="btn-primary" onClick={onOpenProjects}>
-            Projects
+            Selected Work
+          </button>
+          <button className="btn-secondary" onClick={onOpenPapers}>
+            Writing &amp; Papers
           </button>
           <a href="assets/resume.pdf" target="_blank" rel="noreferrer" className="btn-secondary">
             Resume (PDF)
@@ -39,26 +63,17 @@ export default function HeroSection({ onHire, onOpenProjects }) {
           </button>
         </div>
 
-        <div className="social-row">
-          {[
-            ['fab fa-github',    'https://github.com/tahamajs',          'GitHub'],
-            ['fas fa-robot',     'https://huggingface.co/Hooshaai',      'Hugging Face'],
-            ['fas fa-newspaper', 'https://hooshaai.substack.com',        'Substack'],
-            ['fab fa-linkedin-in','https://linkedin.com/in/tahamajlesi', 'LinkedIn'],
-            ['fab fa-x-twitter', 'https://x.com/TahaMajlesi',            'X'],
-            ['fab fa-telegram-plane','https://t.me/tahamajlesii',        'Telegram'],
-            ['fas fa-envelope',  'mailto:tahamajlesi@ut.ac.ir',          'Email'],
-          ].map(([ic, href, lbl]) => (
+        <div className="hero-presence" aria-label="Public profiles">
+          {PRESENCE_LINKS.map(({ icon, href, label }) => (
             <a
-              key={lbl}
+              key={label}
               href={href}
-              target={href.startsWith('mailto') ? '_self' : '_blank'}
+              target="_blank"
               rel="noreferrer"
-              className="social-btn"
-              aria-label={lbl}
-              title={lbl}
+              className="presence-link"
             >
-              <i className={ic} />
+              <i className={icon} aria-hidden="true" />
+              <span>{label}</span>
             </a>
           ))}
         </div>
