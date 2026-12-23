@@ -382,7 +382,7 @@ export default function ProjectsSection({
             <button className={`filter-btn ${hfFilter === 'model' ? 'active' : ''}`} onClick={() => setHfFilter('model')}>Models ({counts.hfModel ?? ''})</button>
             <button className={`filter-btn ${hfFilter === 'dataset' ? 'active' : ''}`} onClick={() => setHfFilter('dataset')}>Datasets ({counts.hfDataset ?? ''})</button>
             <a href="https://huggingface.co/Hooshaai" target="_blank" rel="noreferrer" className="filter-btn" style={{ color: 'var(--text)' }}>
-              @Hooshaai Org (100+ Models) <i className="fas fa-external-link-alt" />
+              @Hooshaai on Hugging Face <i className="fas fa-external-link-alt" />
             </a>
           </div>
           <div className="hf-grid">

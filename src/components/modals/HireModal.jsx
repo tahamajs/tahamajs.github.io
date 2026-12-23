@@ -3,10 +3,10 @@ import { useState } from 'react';
 import Modal from '../ui/Modal.jsx';
 
 const TEMPLATES = [
-  { icon:'fa-building',       label:'Senior AI / Systems Engineer Role',   subj:'Senior AI Engineering Role' },
-  { icon:'fa-graduation-cap', label:'Ph.D. & Academic Research Collaboration', subj:'PhD Research Collaboration' },
-  { icon:'fa-lightbulb',      label:'AI Advisory & Consulting',             subj:'AI Advisory Inquiry' },
-  { icon:'fa-heart',          label:'Sponsor Open-Source AI Work',          subj:'GitHub Sponsor Inquiry', href:'https://github.com/sponsors/tahamajs' },
+  { icon:'fa-code',           label:'ML / Backend Engineering Role', subj:'Engineering Role Inquiry' },
+  { icon:'fa-graduation-cap', label:'Research Collaboration',        subj:'Research Collaboration' },
+  { icon:'fa-book-open',      label:'Teaching or Project Question',  subj:'Project / Teaching Question' },
+  { icon:'fa-envelope',       label:'Just Saying Hello',             subj:'Hello' },
 ];
 
 export default function HireModal({ open, onClose, showToast, beep }) {
@@ -34,12 +34,10 @@ export default function HireModal({ open, onClose, showToast, beep }) {
 
   return (
     <Modal open={open} onClose={onClose}>
-      <div className="section-tag">Direct Contact &amp; Recruitment</div>
-      <h2 style={{ color:'#fff', marginBottom:'.5rem' }}>Contact / Collaborate with Taha Majlesi</h2>
+      <div className="section-tag">Contact</div>
+      <h2 style={{ color:'var(--text)', marginBottom:'.5rem' }}>Send a Message</h2>
       <p style={{ color:'var(--muted)', fontSize:'.88rem', marginBottom:'1.2rem' }}>
-        Taha is open to <b style={{color:'var(--accent)'}}>Senior AI Engineer</b>,{' '}
-        <b style={{color:'var(--cyan)'}}>Research Scientist</b>, and{' '}
-        <b style={{color:'var(--emerald)'}}>Ph.D.</b> opportunities, plus AI consulting, teaching, and open-source partnerships.
+        Feel free to reach out about research collaborations, engineering roles, internships, or any project here.
       </p>
 
       {/* 1-Click Template Row */}
