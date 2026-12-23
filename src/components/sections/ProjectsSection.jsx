@@ -21,7 +21,8 @@ const FEATURED_SYSTEMS = [
     name: 'NeuralOps',
     tag: 'Systems & Compression',
     status: 'Released Package',
-    desc: 'A PyTorch library for swapping standard softmax attention with linear and state-space alternatives, with automated numerical checks.',
+    desc: 'A PyTorch library for swapping standard softmax attention with linear and state-space alternatives behind automated numerical verification gates.',
+    evidence: 'PyPI neuralops v2.1.0 · forward & autograd verification checks',
     lang: 'Python / PyTorch',
     links: [
       { label: 'GitHub', href: 'https://github.com/tahamajs/NeuralOps', icon: 'fab fa-github' },
@@ -53,7 +54,8 @@ const FEATURED_SYSTEMS = [
     name: 'SVD & Attention Compression',
     tag: 'Efficiency / VLM',
     status: 'Empirical Study',
-    desc: 'Experiments in compressing transformer and vision-language attention layers using rank-adaptive SVD on a single 24GB GPU.',
+    desc: 'Compressing transformer and vision-language attention layers via activation-aware rank-adaptive SVD and PADRe surgery on a single 24GB GPU.',
+    evidence: 'ScienceQA: 66.88% Full / 65.62% PADRe (vs. 63.75% teacher) · SST-2: 79.47%',
     lang: 'Python / NeuralOps',
     links: [
       { label: 'GitHub (NeuralOps)', href: 'https://github.com/tahamajs/NeuralOps', icon: 'fab fa-github' },
@@ -86,7 +88,8 @@ const FEATURED_SYSTEMS = [
     name: 'Shortcut Learning via Task Arithmetic',
     tag: 'Interpretability / Robustness',
     status: 'Preprint Draft',
-    desc: 'Exploring whether weight-space task vectors (w_ft − w_0) can reduce spurious shortcuts in classifiers without full retraining.',
+    desc: 'Investigating layer-selective task-vector negation in weight space to mitigate spurious correlations without full retraining.',
+    evidence: 'PCA/CCA probing · worst-group evaluation suite + LaTeX draft',
     lang: 'Python / LaTeX Draft',
     links: [
       { label: 'GitHub & Draft', href: 'https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic', icon: 'fab fa-github' },
@@ -119,6 +122,7 @@ const FEATURED_SYSTEMS = [
     tag: 'Generative Modeling',
     status: 'Research Prototype',
     desc: 'Open-weight parallel block diffusion checkpoints exploring non-autoregressive token generation.',
+    evidence: '10-layer, 14-head backbone · 5,000-step public HF checkpoints',
     lang: 'PyTorch / Hugging Face',
     links: [
       { label: 'BlockDiffuse (HF)', href: 'https://huggingface.co/Hooshaai/BlockDiffuse', icon: 'fas fa-robot' },
@@ -148,7 +152,8 @@ const FEATURED_SYSTEMS = [
     name: 'GSM8K Reasoning — GRPO vs. SFT',
     tag: 'Post-Training / RL',
     status: 'Completed Experiment',
-    desc: 'A reproducible two-stage PyTorch/TRL pipeline comparing SFT and GRPO post-training on Qwen3-4B for GSM8K.',
+    desc: 'A reproducible two-stage PyTorch/TRL pipeline comparing SFT and GRPO post-training on Qwen3-4B for verifiable math reasoning.',
+    evidence: 'Two-stage SFT → GRPO on Qwen3-4B · GSM8K reward verification',
     lang: 'PyTorch / TRL',
     links: [
       { label: 'GitHub Pipeline', href: 'https://github.com/tahamajs/FineTuning-4B-LLM-GSM8k-GRPO-SFT', icon: 'fab fa-github' },
@@ -302,7 +307,7 @@ export default function ProjectsSection({
         tag={previewOnly ? 'selected work' : 'archive'}
         title={previewOnly ? 'Selected Work' : 'Projects & Open Weights'}
         sub={previewOnly
-          ? 'A few open-source projects and experiments.'
+          ? 'Open-source ML systems, compression studies, and reproducible research prototypes.'
           : 'Public repositories and open-weight models on GitHub and Hugging Face.'}
       />
 
@@ -319,6 +324,7 @@ export default function ProjectsSection({
                 </div>
                 <h3 className="bento-title">{p.name}</h3>
                 <p className="bento-desc">{p.desc}</p>
+                {p.evidence && <p className="bento-evidence">{p.evidence}</p>}
                 <div className="bento-meta-row">
                   <span className="bento-meta-lang">{p.lang}</span>
                   <span className="bento-meta-dot" aria-hidden="true">&middot;</span>

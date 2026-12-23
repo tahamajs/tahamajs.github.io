@@ -2,15 +2,15 @@
 const NOW_ITEMS = [
   {
     label: 'building',
-    text: 'NeuralOps and small model-efficiency experiments.',
+    text: 'NeuralOps (PyPI) — correctness-gated attention surgery and rank-adaptive SVD compression.',
   },
   {
     label: 'writing',
-    text: 'Notes on ML systems, alignment, and GPU kernels.',
+    text: 'Technical essays on linear attention, GRPO post-training, and GPU kernels.',
   },
   {
     label: 'teaching',
-    text: 'TA for courses at University of Tehran.',
+    text: 'Teaching Assistant for AI, Graduate ML, and Systems at University of Tehran.',
   },
 ];
 

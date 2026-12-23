@@ -37,7 +37,7 @@ export default function Navigation({
       <div className="nav-container">
         <a href="#overview" className="logo" onClick={selectView('overview')}>
           <img
-            src="assets/brand-mark.webp?v=159"
+            src="assets/brand-mark.webp?v=163"
             alt=""
             className="nav-brand-mark"
             width="28"

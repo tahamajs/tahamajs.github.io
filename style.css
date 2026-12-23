@@ -1082,8 +1082,18 @@ a.stat-cell:hover{background:rgba(255,255,255,0.03);}
 .bento-pill{border-color:transparent !important;background:rgba(128,128,128,0.08);font-size:.66rem;}
 
 html:not([data-theme="dark"]) {
-  --ed-olive: #4a6734;
-  --ed-rose: #9b4564;
+  --bg:        #f7f4ee;
+  --bg2:       #efeae0;
+  --bg3:       #e7e0d3;
+  --glass:     rgba(247, 244, 238, 0.86);
+  --glass2:    rgba(28, 26, 23, 0.03);
+  --border:    rgba(28, 26, 23, 0.11);
+  --text:      #1c1a17;
+  --muted:     #5f5950;
+  --accent:    #2c2924;
+  --ed-olive:  #4a6734;
+  --ed-rose:   #9b4564;
+  color-scheme: light;
   scrollbar-color: rgba(28, 26, 23, 0.22) transparent;
 }
 html:not([data-theme="dark"]) body {
@@ -1491,4 +1501,103 @@ html:not([data-theme="dark"]) .contact-inline-btn {
 }
 html:not([data-theme="dark"]) .contact-inline-btn.accent {
   color: #3f5a2b;
+}
+
+/* ── Editorial Grid Alignment & Evidence Polish (v162) ── */
+.hero.hero-editorial,
+.now-strip {
+  max-width: 860px;
+}
+.hero-editorial .hero-inner {
+  max-width: 860px;
+}
+.hero-lead {
+  max-width: 720px;
+}
+.hero-editorial .hero-subtitle {
+  max-width: 680px;
+}
+.bento-featured .bento-lead {
+  border-top: 2px solid var(--ed-olive);
+}
+.bento-evidence {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--text);
+  opacity: 0.84;
+  padding: 0.32rem 0 0.32rem 0.65rem;
+  border-left: 2px solid var(--ed-olive);
+  margin: 0.25rem 0 0.15rem;
+}
+.follow-card,
+.k-timeline {
+  max-width: 860px;
+}
+
+/* ── Experience & Teaching Balanced Grid + Inline Proof Links (v163) ── */
+.teaching-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.teaching-grid-2 {
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+@media (max-width: 780px) {
+  .teaching-grid-3,
+  .teaching-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+.inline-proof-link {
+  display: inline-block;
+  margin-left: 0.45rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--ed-olive);
+  text-decoration: none;
+  vertical-align: middle;
+  transition: opacity 0.18s;
+}
+.inline-proof-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+html:not([data-theme="dark"]) .teaching-card,
+html:not([data-theme="dark"]) .talk-card {
+  background: #fdfbf7;
+  border-color: rgba(28, 26, 23, 0.12);
+  box-shadow: 0 1px 2px rgba(28, 26, 23, 0.03);
+}
+html:not([data-theme="dark"]) .teaching-card:hover,
+html:not([data-theme="dark"]) .talk-card:hover {
+  background: #ffffff;
+  border-color: rgba(28, 26, 23, 0.24);
+  box-shadow: 0 6px 18px rgba(28, 26, 23, 0.05);
+}
+html:not([data-theme="dark"]) .teaching-title,
+html:not([data-theme="dark"]) .talk-title {
+  color: #1c1a17;
+}
+html:not([data-theme="dark"]) .teaching-inst,
+html:not([data-theme="dark"]) .talk-event,
+html:not([data-theme="dark"]) .teaching-role {
+  color: #5f5950;
+}
+html:not([data-theme="dark"]) .teaching-desc,
+html:not([data-theme="dark"]) .talk-desc {
+  color: #3f3a34;
+}
+html:not([data-theme="dark"]) .teaching-code {
+  color: #3f5a2b;
+  background: #eef1ea;
+  border-color: rgba(74, 103, 52, 0.24);
+}
+html:not([data-theme="dark"]) .teaching-tag {
+  background: #f5f1e8;
+  border-color: rgba(28, 26, 23, 0.14);
+  color: #2c2924;
 }

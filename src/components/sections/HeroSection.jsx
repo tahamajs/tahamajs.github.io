@@ -2,6 +2,7 @@
 
 const PRESENCE_LINKS = [
   { icon: 'fab fa-github',         href: 'https://github.com/tahamajs',          label: 'GitHub' },
+  { icon: 'fas fa-cube',           href: 'https://pypi.org/user/tahamajs/',      label: 'PyPI' },
   { icon: 'fas fa-robot',          href: 'https://huggingface.co/Hooshaai',      label: 'Hugging Face' },
   { icon: 'fas fa-newspaper',      href: 'https://hooshaai.substack.com',        label: 'Substack' },
   { icon: 'fab fa-x-twitter',      href: 'https://x.com/TahaMajlesi',            label: 'X' },
@@ -31,17 +32,17 @@ export default function HeroSection({ onHire, onOpenProjects, onOpenPapers }) {
           <div className="hero-identity">
             <h1 className="hero-title">Mohammad Taha Majlesi</h1>
             <p className="hero-byline">
-              University of Tehran
+              Computer Engineering &middot; University of Tehran
             </p>
           </div>
         </div>
 
         <p className="hero-lead">
-          I work on machine learning systems, open-source tools, and notes on how models work.
+          I build efficient machine learning systems, attention-compression tooling, and reproducible open-source research.
         </p>
 
         <p className="hero-subtitle">
-          Computer engineering student in Tehran.
+          Focused on subquadratic attention, model compression, post-training (GRPO), and low-level GPU systems. Open to ML systems and research engineering roles.
         </p>
 
         <div className="hero-actions">

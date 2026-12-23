@@ -44,9 +44,9 @@ export default function ShelfSection({ onOpenPapers }) {
   return (
     <section id="shelf" className="section fade-up">
       <SectionHead
-        tag="Notes &amp; Curiosity"
-        title="Open Questions &amp; Reading Shelf"
-        sub="A few questions I keep returning to, and papers I still enjoy rereading."
+        tag="Research Interests"
+        title="Open Questions &amp; Reading List"
+        sub="Recurring technical questions and foundational papers I revisit."
       />
 
       <div className="shelf-grid">

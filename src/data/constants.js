@@ -37,7 +37,7 @@ export const SKILLS = [
 export const TIMELINE = [
   {
     year: '2025 – Present',
-    title: 'Hoosha AI (open-source collective)',
+    title: 'Independent Open-Source ML Systems & Notes',
     desc: 'Built NeuralOps (PyPI) for attention surgery, trained SVD rank-adaptive linear attention and BlockDiffuse checkpoints, and published technical notes on Substack.',
   },
   {
@@ -69,7 +69,7 @@ export const TIMELINE = [
 
 export const CONSTELLATION = [
   { id: 'core',     label: 'Taha Majlesi',   type: 'core',     x: 50, y: 50, desc: 'B.Sc. Computer Engineering @ University of Tehran · Open-source ML systems' },
-  { id: 'hoosha',   label: 'Hoosha AI',      type: 'startup',  x: 24, y: 28, desc: 'Open-source attention surgery, SVD linear attention checkpoints, and BlockDiffuse on Hugging Face.' },
+  { id: 'hoosha',   label: 'Open-Source ML', type: 'system',   x: 24, y: 28, desc: 'Open-source attention surgery, SVD linear attention checkpoints, and BlockDiffuse on Hugging Face.' },
   { id: 'ut',       label: 'Univ. of Tehran',type: 'academic', x: 75, y: 28, desc: 'B.Sc. Computer Engineering (Sep 2022–Present, GPA 18.0/20) & multi-course TA since Sep 2023.' },
   { id: 'teias',    label: 'TeIAS & RIML',   type: 'science',  x: 22, y: 72, desc: 'Research Assistant in LLM explainability (TeIAS) and robust/interpretable ML (RIML Lab, Dr. Rohban & Dr. Jafari).' },
   { id: 'neural',   label: 'NeuralOps',      type: 'system',   x: 50, y: 16, desc: 'Correctness-gated platform for in-place attention surgery, compression, and hardware benchmarking (PyPI).' },
@@ -87,6 +87,7 @@ export const CMD_ITEMS = [
   { text: 'AI Usage Policy (TM-AIP v1.2)',        icon: 'fas fa-shield-alt',   id: 'aiPolicy' },
   { text: 'Download Resume PDF',                  icon: 'fas fa-file-pdf',     id: 'resume' },
   { text: 'Open GitHub (@tahamajs)',              icon: 'fab fa-github',       id: 'github' },
+  { text: 'Open PyPI (@tahamajs)',                icon: 'fas fa-cube',         id: 'pypi' },
   { text: 'View HuggingFace (@Hooshaai)',         icon: 'fas fa-robot',        id: 'hf' },
   { text: 'Read Substack Technical Essays',       icon: 'fas fa-newspaper',    id: 'substack' },
   { text: 'Open LinkedIn (@tahamajlesi)',         icon: 'fab fa-linkedin',     id: 'linkedin' },

@@ -4,6 +4,7 @@ import SectionHead from '../ui/SectionHead.jsx';
 
 const LINKS = [
   { label: 'GitHub',      handle: '@tahamajs',             href: 'https://github.com/tahamajs' },
+  { label: 'PyPI',        handle: '@tahamajs',             href: 'https://pypi.org/user/tahamajs/' },
   { label: 'Hugging Face',handle: '@Hooshaai / @tahamajs', href: 'https://huggingface.co/Hooshaai' },
   { label: 'Substack',    handle: 'hooshaai.substack.com', href: 'https://hooshaai.substack.com' },
   { label: 'LinkedIn',    handle: 'in/tahamajlesi',        href: 'https://linkedin.com/in/tahamajlesi' },
@@ -24,8 +25,8 @@ export default function ContactSection({ onHire }) {
     <section id="contact" className="section fade-up">
       <SectionHead
         tag="Contact"
-        title="Say Hello"
-        sub="Always happy to hear from people working on interesting problems, or just to talk."
+        title="Get in Touch"
+        sub="Open to ML systems roles, research collaborations, and technical discussions."
       />
 
       <div className="editorial-wrap contact-wrap">

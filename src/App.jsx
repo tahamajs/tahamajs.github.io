@@ -226,6 +226,7 @@ export default function App({ initialData }) {
       aiPolicy: () => { window.location.href = 'ai-policy/'; },
       resume: () => window.open('assets/resume.pdf', '_blank', 'noopener'),
       github: () => window.open('https://github.com/tahamajs', '_blank', 'noopener'),
+      pypi: () => window.open('https://pypi.org/user/tahamajs/', '_blank', 'noopener'),
       hf: () => window.open('https://huggingface.co/Hooshaai', '_blank', 'noopener'),
       linkedin: () => window.open('https://linkedin.com/in/tahamajlesi', '_blank', 'noopener'),
       substack: () => window.open('https://hooshaai.substack.com', '_blank', 'noopener'),
@@ -290,7 +291,6 @@ export default function App({ initialData }) {
               }}
             />
             <TeachingSection />
-            <TimelineSection />
             <NewsletterSection />
           </>
         )}

@@ -85,7 +85,7 @@ export default function TeachingSection() {
         sub="Verified roles across TeIAS, RIML Lab, University of Tehran, and Quera."
       />
 
-      <div className="teaching-grid">
+      <div className="teaching-grid teaching-grid-3">
         {RESEARCH_AND_ENGINEERING.map((item) => (
           <div key={item.title} className="teaching-card">
             <div className="teaching-header">
@@ -99,9 +99,9 @@ export default function TeachingSection() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ marginLeft: '.55rem', fontSize: '.76rem', fontWeight: 400, color: 'var(--muted)', textDecoration: 'underline' }}
+                  className="inline-proof-link"
                 >
-                  {item.hrefLabel || 'Link'}
+                  [{item.hrefLabel || 'Link'} ↗]
                 </a>
               )}
             </h3>
@@ -116,7 +116,7 @@ export default function TeachingSection() {
         ))}
       </div>
 
-      <div className="teaching-grid" style={{ marginTop: '1.5rem' }}>
+      <div className="teaching-grid teaching-grid-2" style={{ marginTop: '1.25rem' }}>
         {TEACHING_ROLES.map((group) => (
           <div key={group.inst} className="teaching-card">
             <div className="teaching-header">
@@ -124,14 +124,14 @@ export default function TeachingSection() {
               <span className="teaching-role">{group.term}</span>
             </div>
             <h3 className="teaching-title">{group.inst}</h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '.75rem', marginTop: '.25rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '.7rem', marginTop: '.25rem' }}>
               {group.courses.map((c) => (
                 <div key={c.name} style={{ borderLeft: '2px solid var(--border)', paddingLeft: '.75rem' }}>
                   <div style={{ fontSize: '.9rem', color: 'var(--text)', fontWeight: 500 }}>
                     {c.name}
                     {c.href && (
-                      <a href={c.href} target="_blank" rel="noreferrer" style={{ marginLeft: '.5rem', fontSize: '.76rem', color: 'var(--muted)', textDecoration: 'underline' }}>
-                        Repo
+                      <a href={c.href} target="_blank" rel="noreferrer" className="inline-proof-link">
+                        [repo ↗]
                       </a>
                     )}
                   </div>
@@ -141,6 +141,24 @@ export default function TeachingSection() {
             </div>
           </div>
         ))}
+
+        <div className="teaching-card">
+          <div className="teaching-header">
+            <span className="teaching-code">Education</span>
+            <span className="teaching-role">Sep 2022 – Present</span>
+          </div>
+          <h3 className="teaching-title">B.Sc. Computer Engineering</h3>
+          <div className="teaching-inst">University of Tehran &middot; GPA 18.0 / 20</div>
+          <p className="teaching-desc">
+            Focus in machine learning systems, deep generative models, large language models, reinforcement learning, computer architecture, and distributed optimization.
+          </p>
+          <div className="teaching-topics">
+            <span className="teaching-tag">Deep Generative Models</span>
+            <span className="teaching-tag">LLMs &amp; RL</span>
+            <span className="teaching-tag">Systems &amp; Compilers</span>
+            <span className="teaching-tag">Computer Vision</span>
+          </div>
+        </div>
       </div>
       <div className="editorial-sheet" style={{ marginTop: '1.5rem', maxWidth: '100%', padding: '1.35rem 1.6rem' }}>
         <div className="editorial-year" style={{ marginTop: 0, marginBottom: '0.6rem' }}>Course Portals &amp; Notes</div>
