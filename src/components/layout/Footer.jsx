@@ -6,21 +6,13 @@ export default function Footer({ onCli }) {
       <div className="site-footer-inner">
         <div>
           <img
-            src="assets/signature.webp?v=151"
+            src="assets/signature.webp?v=160"
             alt="Mohammad Taha Majlesi signature"
             className="site-signature"
-            width="36"
-            height="54"
+            width="37"
+            height="56"
             loading="lazy"
             decoding="async"
-          />
-          <img
-            src="assets/brand-mark.webp?v=159"
-            alt="TM monogram"
-            className="site-signature"
-            width="52"
-            height="52"
-            loading="lazy"
           />
           <p className="site-footer-copy">
             &copy; {new Date().getFullYear()} Mohammad Taha Majlesi
