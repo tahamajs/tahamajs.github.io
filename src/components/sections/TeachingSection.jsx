@@ -65,6 +65,13 @@ const TEACHING_ROLES = [
   },
 ];
 
+const COURSE_PORTALS = [
+  { code: 'ACAD', title: 'Advanced Real-Time & Embedded Systems', href: 'https://tahamajlesi.me/ACAD/', note: 'UT · CPS' },
+  { code: 'DOL',  title: 'Distributed Optimization & Learning',    href: 'https://tahamajlesi.me/DOL/',  note: 'UT · Graduate' },
+  { code: 'ACM',  title: 'Advanced Computer Mathematics',          href: 'https://tahamajlesi.me/ACM/',  note: 'UT · Fall 1404' },
+  { code: 'ACN',  title: 'Advanced Computer Networks',             href: 'https://tahamajlesi.me/ACN/',  note: 'UT · Graduate' },
+];
+
 export default function TeachingSection() {
   return (
     <section id="teaching" className="section fade-up">
@@ -130,6 +137,21 @@ export default function TeachingSection() {
             </div>
           </div>
         ))}
+      </div>
+      <div className="editorial-sheet" style={{ marginTop: '1.5rem', maxWidth: '100%', padding: '1.35rem 1.6rem' }}>
+        <div className="editorial-year" style={{ marginTop: 0, marginBottom: '0.6rem' }}>Course Portals &amp; Notes</div>
+        <ul className="essay-list">
+          {COURSE_PORTALS.map((c) => (
+            <li key={c.code} className="essay-row">
+              <a href={c.href} target="_blank" rel="noreferrer" className="essay-link">
+                {c.title}
+              </a>
+              <span className="essay-tag">{c.code}</span>
+              <span className="essay-dots" aria-hidden="true" />
+              <span className="essay-date">{c.note}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
