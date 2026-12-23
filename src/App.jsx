@@ -8,6 +8,7 @@ import Footer from './components/layout/Footer.jsx';
 import HeroSection from './components/sections/HeroSection.jsx';
 import NowSection from './components/sections/NowSection.jsx';
 import ShelfSection from './components/sections/ShelfSection.jsx';
+import TeachingSection from './components/sections/TeachingSection.jsx';
 import TimelineSection from './components/sections/TimelineSection.jsx';
 import ConstellationSection from './components/sections/ConstellationSection.jsx';
 import ProjectsSection from './components/sections/ProjectsSection.jsx';
@@ -284,6 +285,7 @@ export default function App({ initialData }) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
+            <TeachingSection />
             <TimelineSection />
             <NewsletterSection />
           </>
