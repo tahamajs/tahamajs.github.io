@@ -31,7 +31,7 @@ export default function PublicationsSection({ onCopyBib, onSelectPaper }) {
                 </a>
               )}
               <button className="pub-btn" onClick={() => onCopyBib(p.bib)}>
-                <i className="fas fa-quote-right" /> Cite (BibTeX)
+                <i className="fas fa-quote-right" /> BibTeX
               </button>
             </div>
           </div>

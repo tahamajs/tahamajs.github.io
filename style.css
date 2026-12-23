@@ -1066,12 +1066,19 @@ a.stat-cell:hover{background:rgba(255,255,255,0.03);}
 
 /* Paper-mode refined surface & ink overrides */
 /* ── Hero Masthead & Social Presence Spacing ── */
-.hero-byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.45rem;font-size:.9rem;color:var(--muted);margin-top:.35rem;}
+.hero-byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.45rem;font-size:.9rem;color:var(--muted);margin-top:.35rem;}
 .hero-byline a{color:var(--text);text-decoration:underline;text-decoration-color:rgba(128,128,128,0.32);text-underline-offset:3px;}
 .hero-byline a:hover{color:var(--ed-olive);text-decoration-color:var(--ed-olive);}
-.hero-presence{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.65rem 1.15rem;margin-top:1.5rem;}
+.hero-presence{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.65rem 1.25rem;margin-top:1.35rem;}
 .presence-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--muted);text-decoration:none;transition:color .18s;}
 .presence-link:hover{color:var(--ed-olive);}
+.hero-editorial .hero-inner{text-align:left;max-width:740px;margin:0 auto;}
+.hero-editorial .hero-masthead{display:flex;align-items:center;gap:1.25rem;margin-bottom:1.35rem;flex-wrap:wrap;}
+.hero-editorial .hero-actions{justify-content:flex-start;}
+.hero-editorial .hero-lead{font-family:'Newsreader',Georgia,serif;font-size:clamp(1.22rem,2.3vw,1.48rem);line-height:1.45;color:var(--text);margin-bottom:.75rem;max-width:660px;}
+.hero-editorial .hero-subtitle{margin-left:0;margin-right:0;max-width:620px;}
+.bento-card .bento-footer{margin-top:auto;}
+.bento-pill{border-color:transparent !important;background:rgba(128,128,128,0.08);font-size:.66rem;}
 
 html:not([data-theme="dark"]) {
   --ed-olive: #4a6734;
@@ -1245,3 +1252,149 @@ html:not([data-theme="dark"]) .site-signature {
 /* ── Personal Monogram Brand Mark ── */
 .nav-brand-mark{width:28px;height:28px;border-radius:5px;object-fit:cover;display:block;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,0.16);transition:transform .25s,box-shadow .25s;}
 .logo:hover .nav-brand-mark{transform:scale(1.06);box-shadow:0 4px 12px rgba(0,0,0,0.22);}
+
+
+/* ── Editorial Hero Upgrade (v161) ── */
+.hero.hero-editorial {
+  align-items: flex-start;
+  text-align: left;
+  padding: 5.2rem 1.5rem 2.6rem;
+  max-width: 768px;
+}
+.hero-editorial .hero-inner {
+  width: 100%;
+}
+.hero-masthead {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.6rem;
+}
+.hero-editorial .avatar-wrap {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+.hero-editorial .avatar-img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+}
+.hero-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.hero-editorial h1.hero-title {
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  line-height: 1.1;
+  margin-bottom: 0;
+  letter-spacing: -0.028em;
+}
+.hero-editorial .hero-byline {
+  justify-content: flex-start;
+  margin-top: 0;
+  font-size: 0.9rem;
+}
+.hero-lead {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.22rem, 2.3vw, 1.48rem);
+  line-height: 1.48;
+  color: var(--text);
+  max-width: 660px;
+  margin: 0 0 0.85rem;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+.hero-editorial .hero-subtitle {
+  margin: 0 0 1.65rem;
+  max-width: 620px;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--muted);
+}
+.hero-editorial .hero-actions {
+  justify-content: flex-start;
+  margin-bottom: 1.4rem;
+  gap: 0.55rem;
+}
+.hero-editorial .hero-presence {
+  justify-content: flex-start;
+  margin-top: 0;
+  gap: 0.55rem 1.2rem;
+  padding-top: 1.15rem;
+  border-top: 1px dotted var(--border);
+}
+@media (max-width: 560px) {
+  .hero.hero-editorial {
+    padding: 4.2rem 1.25rem 2.2rem;
+  }
+  .hero-masthead {
+    gap: 1rem;
+  }
+  .hero-editorial .avatar-img {
+    width: 68px;
+    height: 68px;
+  }
+  .hero-editorial .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* Balanced NOW strip padding & alignment */
+.now-strip {
+  max-width: 768px;
+  margin: 0 auto 2rem;
+  padding: 0 1.5rem;
+}
+.now-inner {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg2);
+}
+html:not([data-theme="dark"]) .now-inner {
+  background: #fdfbf7;
+}
+
+/* Card footer bottom alignment */
+.bento-card .bento-footer {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  align-items: center;
+}
+/* Subtle distinction for non-clickable metadata pill vs clickable buttons */
+.bento-footer > span.bento-pill {
+  background: transparent;
+  border-style: dotted;
+}
+/* Better contrast for AIP badges in dark & light mode */
+.bento-footer a.bento-pill {
+  color: var(--muted) !important;
+  border-color: var(--border) !important;
+}
+.bento-footer a.bento-pill:hover {
+  color: var(--ed-olive) !important;
+  border-color: var(--ed-olive) !important;
+}
+
+/* Ensure shelf card footer doesn't wrap awkwardly */
+.shelf-sheet .editorial-footer {
+  gap: 0.75rem;
+  flex-wrap: nowrap;
+}
+.shelf-sheet .contact-inline-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+/* Stronger contrast for Contact inline handles in light mode */
+html:not([data-theme="dark"]) .essay-tag {
+  color: #7c354f;
+}
+html:not([data-theme="dark"]) .contact-inline-btn {
+  color: #544f48;
+}
+html:not([data-theme="dark"]) .contact-inline-btn.accent {
+  color: #3f5a2b;
+}

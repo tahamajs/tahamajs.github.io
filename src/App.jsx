@@ -256,6 +256,10 @@ export default function App({ initialData }) {
                 setPageView('projects');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
+              onOpenPapers={() => {
+                setPageView('papers');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
             />
             <NowSection />
             <ProjectsSection

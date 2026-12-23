@@ -177,7 +177,7 @@ export default function PhotosSection() {
                     src={p.src}
                     alt={p.title}
                     className="photo-img"
-                    loading="lazy"
+                    loading={index < 3 ? 'eager' : 'lazy'}
                     decoding="async"
                   />
                 </div>

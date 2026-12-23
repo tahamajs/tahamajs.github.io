@@ -58,13 +58,13 @@ export default function ShelfSection({ onOpenPapers }) {
             ))}
           </ol>
           <div className="editorial-footer">
-            <span style={{ color: 'var(--muted)' }}>have a thought? say hello.</span>
+            <span style={{ color: 'var(--muted)' }}>Working on something similar?</span>
             <button
               type="button"
               className="contact-inline-btn accent"
               onClick={onOpenPapers}
             >
-              [read notes →]
+              [read essays →]
             </button>
           </div>
         </div>
@@ -83,8 +83,8 @@ export default function ShelfSection({ onOpenPapers }) {
             ))}
           </ul>
           <div className="editorial-footer">
-            <span style={{ color: 'var(--muted)' }}>annotated mentally</span>
-            <span style={{ color: 'var(--muted)' }}>{READING_SHELF.length} links</span>
+            <span style={{ color: 'var(--muted)' }}>essential reading</span>
+            <span style={{ color: 'var(--muted)' }}>{READING_SHELF.length} papers</span>
           </div>
         </div>
       </div>

@@ -83,8 +83,10 @@
       display: flex; align-items: center; justify-content: space-between; gap: 1rem;
       font-size: 0.84rem;
     }
-    .topbar-brand { color: var(--ink-strong); text-decoration: none; font-weight: 500; }
-    .topbar-nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+    .topbar-brand { color: var(--ink-strong); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .topbar-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem; }
+    .topbar-theme-btn { background: none; border: 1px solid var(--line); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; padding: 0.22rem 0.55rem; border-radius: 5px; cursor: pointer; }
+    .topbar-theme-btn:hover { color: var(--ink-strong); border-color: var(--line-strong); }
     .topbar-nav a { color: var(--muted); text-decoration: none; }
     .topbar-nav a:hover { color: var(--ink-strong); }
 
@@ -297,9 +299,11 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="../" class="topbar-brand">&larr; Taha Majlesi</a>
+      <a href="../" class="topbar-brand"><img src="../assets/signature.webp" alt="" width="16" height="24" style="height:22px;width:auto;filter:invert(1) brightness(0.15);" id="tm-mark" aria-hidden="true" /> Taha Majlesi</a>
       <nav class="topbar-nav" aria-label="Policy navigation">
         <a href="#levels">Levels</a>
+        <a href="#verify">Verify</a>
+        <button type="button" class="topbar-theme-btn" id="policy-theme-btn" aria-label="Toggle color theme">dark</button>
         <a href="#template">Quick Copy</a>
         <a href="#commitments">Commitments</a>
         <a href="./spec.html">For Developers</a>
@@ -458,5 +462,26 @@
   </footer>
 
   <script defer src="./policy.js?v=5"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('policy-theme-btn');
+      var mark = document.getElementById('tm-mark');
+      function apply(t) {
+        document.documentElement.dataset.theme = t;
+        if (btn) btn.textContent = t === 'dark' ? 'light' : 'dark';
+        if (mark) mark.style.filter = t === 'dark' ? 'none' : 'invert(1) brightness(0.15)';
+      }
+      var cur = 'paper';
+      try { cur = localStorage.getItem('tm_theme') || 'paper'; } catch (e) {}
+      apply(cur);
+      if (btn) {
+        btn.addEventListener('click', function () {
+          cur = cur === 'dark' ? 'paper' : 'dark';
+          try { localStorage.setItem('tm_theme', cur); } catch (e) {}
+          apply(cur);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

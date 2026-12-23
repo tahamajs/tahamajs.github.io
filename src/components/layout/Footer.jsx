@@ -46,6 +46,9 @@ export default function Footer({ onCli }) {
           <a href="https://hooshaai.substack.com" target="_blank" rel="noreferrer">
             <i className="fas fa-newspaper" /> Substack
           </a>
+          <a href="https://t.me/tahamajlesii" target="_blank" rel="noreferrer">
+            <i className="fab fa-telegram-plane" /> Telegram
+          </a>
           <a href="https://linkedin.com/in/tahamajlesi" target="_blank" rel="noreferrer">
             <i className="fab fa-linkedin" /> LinkedIn
           </a>

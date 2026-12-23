@@ -24,7 +24,7 @@ const FEATURED_SYSTEMS = [
     lang: 'Python / PyTorch',
     links: [
       { label: 'GitHub', href: 'https://github.com/tahamajs/NeuralOps', icon: 'fab fa-github' },
-      { label: 'Hooshaai HF', href: 'https://huggingface.co/Hooshaai', icon: 'fas fa-robot' },
+      { label: 'Hugging Face', href: 'https://huggingface.co/Hooshaai', icon: 'fas fa-robot' },
     ],
     aiPolicy: 'AIP-3',
     caseStudy: {
@@ -303,7 +303,7 @@ export default function ProjectsSection({
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '.75rem', flexWrap: 'wrap', marginTop: '2rem' }}>
             <button className="btn-secondary" onClick={onViewAllProjects}>
-              Browse All Curated Projects &amp; HF Releases <i className="fas fa-arrow-right" />
+              Browse All Projects &amp; Releases <i className="fas fa-arrow-right" />
             </button>
             <a href="https://github.com/tahamajs?tab=repositories" target="_blank" rel="noreferrer" className="btn-secondary">
               <i className="fab fa-github" /> View All {counts.all || 45} Public Repositories

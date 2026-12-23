@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 const NAV_VIEWS = [
   { id: 'overview', label: 'Overview' },
   { id: 'projects', label: 'Projects' },
-  { id: 'papers',   label: 'Reports & Writing' },
+  { id: 'papers',   label: 'Writing' },
   { id: 'photos',   label: 'Photos' },
   { id: 'contact',  label: 'Contact' },
 ];

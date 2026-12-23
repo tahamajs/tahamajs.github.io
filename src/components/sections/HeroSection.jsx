@@ -53,7 +53,7 @@ export default function HeroSection({ onHire, onOpenProjects, onOpenPapers }) {
             Selected Work
           </button>
           <button className="btn-secondary" onClick={onOpenPapers}>
-            Reports &amp; Writing
+            Writing
           </button>
           <a href="assets/resume.pdf" target="_blank" rel="noreferrer" className="btn-secondary">
             Resume (PDF)
