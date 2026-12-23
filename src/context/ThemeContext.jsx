@@ -11,7 +11,7 @@ const ThemeContext = createContext({
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
     try {
-      return localStorage.getItem('tahamajs-theme') || 'dark';
+      return localStorage.getItem('tm_theme') || 'paper';
     } catch {
       return 'dark';
     }
@@ -28,7 +28,7 @@ export function ThemeProvider({ children }) {
   const setTheme = (t) => {
     setThemeState(t);
     try {
-      localStorage.setItem('tahamajs-theme', t);
+      localStorage.setItem('tm_theme', t);
     } catch {}
   };
 
