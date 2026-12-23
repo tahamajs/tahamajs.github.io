@@ -5,16 +5,26 @@ const HELP_TEXT = `
 Available commands:
   help        - Show this help menu
   about       - Overview of Mohammad Taha Majlesi
+  now         - What I am currently building & writing
   projects    - Show selected systems & open-source projects
+  neuralops   - Inspect NeuralOps attention surgery quick info
   skills      - List core technical capabilities & stack
   papers      - List published technical reports & papers
   repos       - Show featured GitHub repositories
   policy      - View AI Usage & Transparency Policy (TM-AIP v1.2)
   hire        - Collaboration & role inquiries
   contact     - Display contact information
+  quote       - Random systems/ML engineering note
+  coffee      - Brew a virtual espresso
   date        - Output current time in Tehran (UTC+3:30)
   clear       - Clear terminal history
 `;
+
+const QUOTES = [
+  '"Premature optimization is fine if you measure peak VRAM first."',
+  '"Sub-quadratic attention is a marathon of correctness gates, not a sprint."',
+  '"If you cannot defend every line orally, you do not own the abstraction."',
+];
 
 export default function TerminalModal({ open, onClose, beep }) {
   const [history, setHistory] = useState([
@@ -44,7 +54,22 @@ export default function TerminalModal({ open, onClose, beep }) {
         newHist.push({ type: 'res', text: HELP_TEXT });
         break;
       case 'about':
+      case 'whoami':
         newHist.push({ type: 'res', text: 'Mohammad Taha Majlesi — CE @ University of Tehran · Co-Founder @ Hoosha AI.' });
+        break;
+      case 'now':
+        newHist.push({ type: 'res', text: 'Building: NeuralOps gates & RTX 3090 benchmarks\nWriting:  Hoosha AI Substack essays\nTeaching: Sharif (Compilers/Python) & UT (AI/ML/Systems)' });
+        break;
+      case 'neuralops':
+        newHist.push({ type: 'res', text: 'pip install neuralops  # v2.4.0\nCorrectness-gated in-place softmax -> linear/SVD/Mamba attention surgery.\nRepo: https://github.com/tahamajs/NeuralOps' });
+        break;
+      case 'quote': {
+        const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+        newHist.push({ type: 'res', text: q });
+        break;
+      }
+      case 'coffee':
+        newHist.push({ type: 'res', text: '☕ Brewing espresso... done. Ready to profile CUDA kernels.' });
         break;
       case 'projects':
         newHist.push({ type: 'res', text: 'Selected Systems: NeuralOps (neuralops on PyPI), SVD & Multimodal Surgery, Task Arithmetic Shortcut Patcher, BlockDiffuse.' });

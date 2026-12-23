@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | Mohammad Taha Majlesi</title>
+  <link rel="icon" href="/assets/avatar.jpg?v=140" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg2: #101013;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --olive: #a3be8c;
+      --rose: #d89bb0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { color-scheme: dark; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .sheet {
+      max-width: 580px;
+      width: 100%;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 2.5rem 2.25rem;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--rose);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--olive);
+      display: inline-block;
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+    .term {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .term span { color: var(--olive); }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+    .links a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.25);
+      text-underline-offset: 4px;
+      transition: color 0.18s, text-decoration-color 0.18s;
+    }
+    .links a:hover {
+      color: var(--olive);
+      text-decoration-color: var(--olive);
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="kicker"><span class="dot"></span> HTTP 404 · route not found</div>
+    <h1>This page wandered off the attention map.</h1>
+    <p>The URL you requested doesn&rsquo;t exist or may have moved. Head back to the main index to continue exploring projects, essays, and simulations.</p>
+    <div class="term"><span>$</span> lookup --path &lt;missing&gt; → softmax returned 0.000</div>
+    <nav class="links" aria-label="Quick navigation">
+      <a href="/">← home</a>
+      <a href="/#projects">projects</a>
+      <a href="/#papers">essays</a>
+      <a href="/#lab">simulations</a>
+      <a href="/ai-policy/">ai policy</a>
+    </nav>
+  </main>
+</body>
+</html>

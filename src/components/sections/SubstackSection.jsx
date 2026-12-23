@@ -136,6 +136,20 @@ export default function SubstackSection({ articles, subSearch, setSubSearch, onS
             ))
           )}
 
+          <div className="editorial-subscribe-bar">
+            <span>
+              Occasional deep dives on attention surgery, GRPO, and GPU kernels — no spam.
+            </span>
+            <a
+              href="https://hooshaai.substack.com/subscribe"
+              target="_blank"
+              rel="noreferrer"
+              className="editorial-subscribe-link"
+            >
+              subscribe ↗
+            </a>
+          </div>
+
           <div className="editorial-footer">
             <a
               href="https://hooshaai.substack.com/feed"

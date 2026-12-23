@@ -5,6 +5,15 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div>
+          <img
+            src="assets/signature.webp?v=151"
+            alt="Mohammad Taha Majlesi signature"
+            className="site-signature"
+            width="36"
+            height="54"
+            loading="lazy"
+            decoding="async"
+          />
           <p className="site-footer-copy">
             &copy; {new Date().getFullYear()} Mohammad Taha Majlesi
           </p>
@@ -13,6 +22,13 @@ export default function Footer() {
             <a href="ai-policy/" style={{ color: 'var(--muted)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
               TM-AIP v1.2
             </a>
+            {' · '}
+            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '.68rem', opacity: 0.8 }}>
+              press ? for shortcuts · ⌘J shell
+            </span>
+          </p>
+          <p className="footer-shortcut-hint">
+            Tip: press <kbd>⌘K</kbd> to search &middot; <kbd>⌘J</kbd> for interactive shell &middot; <kbd>?</kbd> for shortcuts
           </p>
           <p style={{ color: '#71717a', fontSize: '.72rem', marginTop: '.35rem', maxWidth: '520px', lineHeight: 1.45 }}>
             Hoosha AI is an independent open-source ML research collective (
@@ -34,6 +50,9 @@ export default function Footer() {
           </a>
           <a href="https://linkedin.com/in/tahamajlesi" target="_blank" rel="noreferrer">
             <i className="fab fa-linkedin" /> LinkedIn
+          </a>
+          <a href="https://x.com/TahaMajlesi" target="_blank" rel="noreferrer">
+            <i className="fab fa-x-twitter" /> X
           </a>
           <a href="assets/resume.pdf" target="_blank" rel="noreferrer">
             <i className="fas fa-file-pdf" /> CV

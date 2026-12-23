@@ -6,6 +6,7 @@ import Navigation from './components/layout/Navigation.jsx';
 import Footer from './components/layout/Footer.jsx';
 
 import HeroSection from './components/sections/HeroSection.jsx';
+import NowSection from './components/sections/NowSection.jsx';
 import TimelineSection from './components/sections/TimelineSection.jsx';
 import SkillsSection from './components/sections/SkillsSection.jsx';
 import CodeSandboxSection from './components/sections/CodeSandboxSection.jsx';
@@ -228,6 +229,7 @@ export default function App({ initialData }) {
         mobileNav={mobileNav}
         setMobileNav={setMobileNav}
         onCmd={() => setCmdOpen(true)}
+        onCli={() => setCliOpen(true)}
       />
 
       <main className="site-main">
@@ -240,6 +242,7 @@ export default function App({ initialData }) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
+            <NowSection />
             <ProjectsSection
               repos={featuredRepos}
               search={search}
@@ -295,6 +298,7 @@ export default function App({ initialData }) {
               setSubSearch={setSubSearch}
               onSelectPaper={setSelectedPaper}
             />
+            <NewsletterSection />
           </>
         )}
 

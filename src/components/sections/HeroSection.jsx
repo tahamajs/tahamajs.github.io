@@ -21,6 +21,11 @@ export default function HeroSection({ onHire, onOpenProjects }) {
             </picture>
           </div>
 
+          <div className="hero-status-pill">
+            <span className="hero-status-dot" aria-hidden="true" />
+            <span>Building NeuralOps &amp; Open-Weight Research &middot; Open to Collaborations</span>
+          </div>
+
           <h1 className="hero-title">Mohammad Taha Majlesi</h1>
 
           <p style={{ color: '#e4e4e7', fontSize: '.92rem', fontWeight: 500, marginBottom: '.55rem', letterSpacing: '-0.01em' }}>
@@ -50,6 +55,8 @@ export default function HeroSection({ onHire, onOpenProjects }) {
               ['fas fa-robot',     'https://huggingface.co/Hooshaai',      'Hugging Face (@Hooshaai)'],
               ['fas fa-newspaper', 'https://hooshaai.substack.com',        'Substack'],
               ['fab fa-linkedin-in','https://linkedin.com/in/tahamajlesi', 'LinkedIn'],
+              ['fab fa-x-twitter', 'https://x.com/TahaMajlesi',            'X (@TahaMajlesi)'],
+              ['fab fa-telegram-plane','https://t.me/tahamajlesii',        'Telegram (@tahamajlesii)'],
               ['fas fa-envelope',  'mailto:tahamajlesi@ut.ac.ir',          'Email (tahamajlesi@ut.ac.ir)'],
             ].map(([ic, href, lbl]) => (
               <a

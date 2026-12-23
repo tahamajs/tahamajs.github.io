@@ -59,7 +59,7 @@ jobs:
       - name: Stage public site files
         run: |
           rm -rf dist && mkdir -p dist
-          cp index.html app.js style.css style.min.css data.json ai-policy.json CNAME robots.txt sitemap.xml .nojekyll dist/
+          cp index.html 404.html app.js style.css style.min.css data.json ai-policy.json CNAME robots.txt sitemap.xml .nojekyll dist/
           cp -r assets ai-policy dist/
 
       - name: Setup Pages

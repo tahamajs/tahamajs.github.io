@@ -16,6 +16,7 @@ export default function Navigation({
   mobileNav,
   setMobileNav,
   onCmd,
+  onCli,
 }) {
   useEffect(() => {
     const close = () => setMobileNav(false);
@@ -52,6 +53,11 @@ export default function Navigation({
         </div>
 
         <div className="nav-tools">
+          {onCli && (
+            <button className="cmd-k-btn cli-nav-btn" onClick={onCli} title="Interactive Terminal (⌘J)" aria-label="Open Interactive Terminal">
+              <i className="fas fa-terminal" /> <span className="cmd-k-key">⌘J</span>
+            </button>
+          )}
           <button className="cmd-k-btn" onClick={onCmd} title="Command Palette (⌘K)">
             <i className="fas fa-search" /> <span className="cmd-k-key">⌘K</span>
           </button>

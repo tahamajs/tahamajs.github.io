@@ -92,6 +92,17 @@ export default function PaperReaderModal({ paper, onClose, onCopyBib }) {
           <a href={paperUrl} target="_blank" rel="noreferrer" className="btn-primary">
             <i className="fas fa-external-link-alt" /> Read Full Document
           </a>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => {
+              navigator.clipboard?.writeText(paperUrl);
+              onCopyBib?.(paperUrl);
+            }}
+            title="Copy article link"
+          >
+            <i className="fas fa-link" /> Share Link
+          </button>
           <button className="btn-secondary" onClick={onClose}>Close</button>
         </div>
       </div>

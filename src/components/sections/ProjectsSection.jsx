@@ -1,6 +1,7 @@
 // src/components/sections/ProjectsSection.jsx
 import { useState, useMemo } from 'react';
 import SectionHead from '../ui/SectionHead.jsx';
+import Modal from '../ui/Modal.jsx';
 
 const POLICY_COLORS = {
   'AIP-0': '#10b981',
@@ -26,6 +27,16 @@ const FEATURED_SYSTEMS = [
       { label: 'Hooshaai HF', href: 'https://huggingface.co/Hooshaai', icon: 'fas fa-robot' },
     ],
     aiPolicy: 'AIP-3',
+    caseStudy: {
+      subtitle: 'Correctness-Gated Attention Surgery Platform (PyPI: neuralops)',
+      problem: 'Standard transformer self-attention scales quadratically O(N²) in memory and compute. Naive drop-in replacements silently degrade accuracy or break autograd correctness.',
+      approach: 'Built a modular surgery engine that replaces softmax attention in-place with factorized linear, Cosformer, and Mamba/SSM blocks behind automated numerical & gradient verification gates.',
+      highlights: [
+        'Published as pip-installable package: neuralops (v2.4.0)',
+        'Hardware-aware latency & peak-VRAM benchmarking harness',
+        'Correctness gates checking forward outputs, gradients, and regression bounds',
+      ],
+    },
     verifyUrl: buildVerifyUrl({
       project: 'NeuralOps (Attention Surgery Engine)',
       tier: 'AIP-3',
@@ -47,6 +58,16 @@ const FEATURED_SYSTEMS = [
       { label: 'RoBERTa SVD', href: 'https://huggingface.co/Hooshaai/svd-linear-attention-roberta-adaptive-ranks', icon: 'fas fa-robot' },
     ],
     aiPolicy: 'AIP-3',
+    caseStudy: {
+      subtitle: 'Rank-Adaptive SVD & PADRe Attention Surgery Checkpoints (RTX 3090)',
+      problem: 'Compressing vision-language and encoder models on a single 24GB GPU requires preserving high-energy attention subspaces without expensive full-scale pretraining.',
+      approach: 'Applied activation-aware rank-adaptive SVD factorization and PADRe surgery across transformer layers, fine-tuned and evaluated against full-attention teachers.',
+      highlights: [
+        'LLaVA-Qwen-0.5B Full Attention on ScienceQA: 66.88% (vs 63.75% teacher)',
+        'LLaVA-Qwen-0.5B PADRe surgery on ScienceQA: 65.62%',
+        'Adaptive-rank SVD RoBERTa on SST-2: 79.47%',
+      ],
+    },
     verifyUrl: buildVerifyUrl({
       project: 'SVD Linear Attention',
       tier: 'AIP-3',
@@ -212,6 +233,7 @@ export default function ProjectsSection({
 }) {
   const [sortBy, setSortBy] = useState('stars');
   const [langFilter, setLangFilter] = useState('all');
+  const [caseStudy, setCaseStudy] = useState(null);
 
   const languages = useMemo(() => {
     const set = new Set((repos || []).map(r => r.lang).filter(Boolean));
@@ -258,6 +280,16 @@ export default function ProjectsSection({
                       <i className={l.icon} /> {l.label}
                     </a>
                   ))}
+                  {p.caseStudy && (
+                    <button
+                      type="button"
+                      className="pub-btn"
+                      style={{ borderColor: 'rgba(163,190,140,0.35)', color: 'var(--ed-olive)' }}
+                      onClick={() => setCaseStudy(p)}
+                    >
+                      <i className="fas fa-diagram-project" /> Case Study
+                    </button>
+                  )}
                   <a
                     href={p.verifyUrl || `ai-policy/#${p.aiPolicy.toLowerCase()}`}
                     className="bento-pill"
@@ -359,6 +391,48 @@ export default function ProjectsSection({
             {hfAssets.map((h, i) => <HfCard key={h.id || i} h={h} />)}
           </div>
         </>
+      )}
+
+      {caseStudy && (
+        <Modal open={!!caseStudy} onClose={() => setCaseStudy(null)}>
+          <div className="case-study-modal">
+            <div className="case-study-kicker">
+              <span style={{ color: 'var(--ed-rose)' }}>{caseStudy.tag}</span>
+              <span style={{ color: 'var(--muted)' }}>&middot;</span>
+              <span style={{ color: 'var(--muted)' }}>{caseStudy.lang}</span>
+            </div>
+            <h2 className="case-study-title">{caseStudy.name}</h2>
+            <p className="case-study-sub">{caseStudy.caseStudy.subtitle}</p>
+
+            <div className="case-study-block">
+              <h4>Problem</h4>
+              <p>{caseStudy.caseStudy.problem}</p>
+            </div>
+            <div className="case-study-block">
+              <h4>Approach</h4>
+              <p>{caseStudy.caseStudy.approach}</p>
+            </div>
+            <div className="case-study-block">
+              <h4>Verified Highlights</h4>
+              <ul>
+                {caseStudy.caseStudy.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="case-study-actions">
+              {caseStudy.links.map((l) => (
+                <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="btn-secondary" style={{ fontSize: '.8rem', padding: '.42rem .95rem' }}>
+                  <i className={l.icon} /> {l.label}
+                </a>
+              ))}
+              <button type="button" className="btn-primary" onClick={() => setCaseStudy(null)} style={{ fontSize: '.8rem', padding: '.42rem 1.2rem' }}>
+                Close
+              </button>
+            </div>
+          </div>
+        </Modal>
       )}
     </section>
   );
