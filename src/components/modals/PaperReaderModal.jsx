@@ -1,6 +1,6 @@
 // src/components/modals/PaperReaderModal.jsx
 import { useState, useEffect, useRef } from 'react';
-import { renderMathIn } from '../../utils/katex.js';
+import { renderMath } from '../../utils/katex.js';
 
 function formatShortDate(dateStr) {
   if (!dateStr) return '2026';
@@ -21,7 +21,7 @@ export default function PaperReaderModal({ paper, onClose, onCopyBib }) {
     if (!paper || !mathRef.current) return;
     const text = (paper.abstract || '') + (paper.desc || '');
     if (!/\$|\\\(|\\\[/.test(text)) return;
-    renderMathIn(mathRef.current);
+    renderMath(mathRef.current);
   }, [paper, tab]);
 
   if (!paper) return null;

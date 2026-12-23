@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from 'react';
 import SectionHead from '../ui/SectionHead.jsx';
 import { CODE_TABS } from '../../data/codeSnippets.js';
-import { renderMathIn } from '../../utils/katex.js';
+import { renderMath } from '../../utils/katex.js';
 
 /* --- Interactive Canvas Visualizers with Full Controls --- */
 
@@ -443,7 +443,7 @@ export default function CodeSandboxSection({ activeTab, setActiveTab, runOutput,
             )}
           </div>
 
-          <div className="sandbox-tutorial" ref={el => { if (el) renderMathIn(el); }} key={activeTab}>
+          <div className="sandbox-tutorial" ref={el => { if (el) renderMath(el); }} key={activeTab}>
             <h4><i className="fas fa-graduation-cap" /> Deep Dive Learning &amp; Mathematical Rigor</h4>
             {activeTab === 'flow' && (
               <div>

@@ -1,4 +1,6 @@
 // src/utils/katex.js
+// Shared lazy loader and renderer for KaTeX equations.
+
 let katexLoadPromise = null;
 
 export function loadKatex() {
@@ -7,10 +9,12 @@ export function loadKatex() {
   if (katexLoadPromise) return katexLoadPromise;
 
   katexLoadPromise = new Promise((resolve) => {
-    const css = document.createElement('link');
-    css.rel = 'stylesheet';
-    css.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css';
-    document.head.appendChild(css);
+    if (!document.querySelector('link[href*="katex.min.css"]')) {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css';
+      document.head.appendChild(css);
+    }
 
     const script = document.createElement('script');
     script.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js';
@@ -28,9 +32,9 @@ export function loadKatex() {
   return katexLoadPromise;
 }
 
-export function renderMathIn(el) {
-  if (!el || typeof window === 'undefined') return;
-  loadKatex().then(() => {
+export function renderMath(el) {
+  if (!el || typeof window === 'undefined') return Promise.resolve();
+  return loadKatex().then(() => {
     if (window.renderMathInElement && el.isConnected) {
       window.renderMathInElement(el, {
         delimiters: [
@@ -39,6 +43,7 @@ export function renderMathIn(el) {
           { left: '\\[', right: '\\]', display: true },
           { left: '\\(', right: '\\)', display: false },
         ],
+        throwOnError: false,
       });
     }
   });

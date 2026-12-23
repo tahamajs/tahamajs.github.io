@@ -151,10 +151,8 @@ export default function App({ initialData }) {
   }), [data.repos, filter, search]);
 
   const featuredRepos = useMemo(() => {
-    const all = data.repos || [];
-    const starred = all.filter(r => r.star);
-    const rest = all.filter(r => !r.star);
-    return [...starred, ...rest];
+    const all = [...(data.repos || [])];
+    return all.sort((a, b) => (b.stars || 0) - (a.stars || 0));
   }, [data.repos]);
 
   const articles = useMemo(() => {
@@ -174,15 +172,20 @@ export default function App({ initialData }) {
 
   const counts = useMemo(() => {
     const all = data.repos || [];
+    const hfAll = data.hf || [];
     const byCat = (c) => all.filter(r => r.cat === c).length;
+    const hfByType = (t) => hfAll.filter(h => (h.type || '').toLowerCase() === t).length;
     return {
       all: all.length,
       course: byCat('course'),
       ai: byCat('ai'),
       systems: byCat('systems'),
       web: byCat('web'),
+      hfAll: hfAll.length,
+      hfModel: hfByType('model'),
+      hfDataset: hfByType('dataset'),
     };
-  }, [data.repos]);
+  }, [data.repos, data.hf]);
 
   const copyBib = useCallback((bib) => {
     if (!bib) return;

@@ -1,5 +1,5 @@
 // src/components/sections/ProjectsSection.jsx
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import SectionHead from '../ui/SectionHead.jsx';
 
 const POLICY_COLORS = {
@@ -102,14 +102,22 @@ function RepoCard({ r }) {
   const icon = r.cat === 'ai' ? 'fas fa-brain' : r.cat === 'systems' ? 'fas fa-microchip' : r.cat === 'web' ? 'fas fa-globe' : 'fas fa-graduation-cap';
   return (
     <a href={r.url} target="_blank" rel="noreferrer" className="bento-card">
-      <div className="bento-tag">
-        <i className={icon} />
-        {r.tag}
+      <div className="bento-tag-row">
+        <div className="bento-tag">
+          <i className={icon} />
+          <span>{r.tag}</span>
+        </div>
+        {r.stars > 0 && (
+          <span className="bento-stars" title={`${r.stars} GitHub stars`}>
+            <i className="fas fa-star" /> {r.stars}
+          </span>
+        )}
       </div>
       <h3 className="bento-title">{r.title || r.name}</h3>
       <p className="bento-desc">{r.desc}</p>
       <div className="bento-footer">
         <span className="bento-pill" style={{ color: '#e4e4e7', borderColor: 'rgba(255,255,255,0.16)' }}>{r.lang}</span>
+        {r.uni && <span className="bento-pill" style={{ color: 'var(--ed-rose)', borderColor: 'rgba(216,155,176,0.22)' }}>{r.uni}</span>}
         {r.lib?.split(',').map(l => <span key={l} className="bento-pill">{l.trim()}</span>)}
         {r.aiPolicy && (
           <span
@@ -169,10 +177,10 @@ function HfCard({ h }) {
         <i className={isModel ? 'fas fa-cube' : 'fas fa-database'} /> {isModel ? 'MODEL' : 'DATASET'}
       </div>
       <div className="hf-id">{h.id}</div>
-      {(h.dls || h.likes || h.upd) && (
+      {(h.downloads != null || h.dls || h.likes != null || h.upd) && (
         <div className="hf-meta">
-          {h.dls && <span><i className="fas fa-download" /> {h.dls}</span>}
-          {h.likes && <span><i className="fas fa-heart" /> {h.likes}</span>}
+          {(h.downloads != null || h.dls) && <span><i className="fas fa-download" /> {h.downloads ?? h.dls}</span>}
+          {h.likes != null && <span><i className="fas fa-heart" /> {h.likes}</span>}
           {h.upd && <span><i className="fas fa-clock" /> {h.upd}</span>}
         </div>
       )}
@@ -202,6 +210,27 @@ export default function ProjectsSection({
   previewOnly = false,
   onViewAllProjects,
 }) {
+  const [sortBy, setSortBy] = useState('stars');
+  const [langFilter, setLangFilter] = useState('all');
+
+  const languages = useMemo(() => {
+    const set = new Set((repos || []).map(r => r.lang).filter(Boolean));
+    return ['all', ...Array.from(set).sort()];
+  }, [repos]);
+
+  const displayedRepos = useMemo(() => {
+    let list = [...(repos || [])];
+    if (langFilter !== 'all') {
+      list = list.filter(r => r.lang === langFilter);
+    }
+    if (sortBy === 'stars') {
+      list.sort((a, b) => (b.stars || 0) - (a.stars || 0));
+    } else if (sortBy === 'name') {
+      list.sort((a, b) => (a.title || a.name || '').localeCompare(b.title || b.name || ''));
+    }
+    return list;
+  }, [repos, sortBy, langFilter]);
+
   return (
     <section id="projects" className="section fade-up">
       <SectionHead
@@ -253,40 +282,75 @@ export default function ProjectsSection({
         </>
       ) : (
         <>
-          <div className="search-wrap" style={{ marginTop: '2rem' }}>
-            <i className="fas fa-search search-icon" />
-            <input
-              type="text"
-              placeholder="Search repositories (e.g., 'NeuralOps', 'Task Arithmetic', 'CUDA')..."
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-            />
+          <div className="projects-toolbar">
+            <div className="search-wrap" style={{ margin: 0, flex: 1 }}>
+              <i className="fas fa-search search-icon" />
+              <input
+                type="text"
+                placeholder="Search repositories (e.g., 'NeuralOps', 'Task Arithmetic', 'CUDA')..."
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+              />
+              {search && (
+                <button type="button" className="search-clear-btn" onClick={() => setSearch('')} aria-label="Clear search">
+                  [clear]
+                </button>
+              )}
+            </div>
+            <div className="projects-controls">
+              <select
+                className="projects-select"
+                value={langFilter}
+                onChange={e => setLangFilter(e.target.value)}
+                aria-label="Filter by language"
+              >
+                {languages.map(l => (
+                  <option key={l} value={l}>{l === 'all' ? 'All Languages' : l}</option>
+                ))}
+              </select>
+              <select
+                className="projects-select"
+                value={sortBy}
+                onChange={e => setSortBy(e.target.value)}
+                aria-label="Sort repositories"
+              >
+                <option value="stars">Sort: Stars ↓</option>
+                <option value="name">Sort: A → Z</option>
+              </select>
+            </div>
           </div>
 
           <div className="filter-tabs">
-            <button className={`filter-btn ${filter === 'all' ? 'active' : ''}`} onClick={() => setFilter('all')}>All ({counts.all})</button>
-            <button className={`filter-btn ${filter === 'course' ? 'active' : ''}`} onClick={() => setFilter('course')}>University Courses ({counts.course})</button>
-            <button className={`filter-btn ${filter === 'ai' ? 'active' : ''}`} onClick={() => setFilter('ai')}>ML &amp; Generative AI ({counts.ai})</button>
-            <button className={`filter-btn ${filter === 'systems' ? 'active' : ''}`} onClick={() => setFilter('systems')}>Systems &amp; Architecture ({counts.systems})</button>
-            <button className={`filter-btn ${filter === 'web' ? 'active' : ''}`} onClick={() => setFilter('web')}>Software &amp; Web ({counts.web})</button>
+            <button className={`filter-btn ${filter === 'all' ? 'active' : ''}`} onClick={() => { setFilter('all'); setLangFilter('all'); }}>All ({counts.all})</button>
+            <button className={`filter-btn ${filter === 'course' ? 'active' : ''}`} onClick={() => { setFilter('course'); setLangFilter('all'); }}>University Courses ({counts.course})</button>
+            <button className={`filter-btn ${filter === 'ai' ? 'active' : ''}`} onClick={() => { setFilter('ai'); setLangFilter('all'); }}>ML &amp; Generative AI ({counts.ai})</button>
+            <button className={`filter-btn ${filter === 'systems' ? 'active' : ''}`} onClick={() => { setFilter('systems'); setLangFilter('all'); }}>Systems &amp; Architecture ({counts.systems})</button>
+            <button className={`filter-btn ${filter === 'web' ? 'active' : ''}`} onClick={() => { setFilter('web'); setLangFilter('all'); }}>Software &amp; Web ({counts.web})</button>
+          </div>
+
+          <div className="projects-meta-line">
+            <span>Showing {displayedRepos.length} of {counts.all || repos.length} repositories</span>
+            <a href="https://github.com/tahamajs?tab=repositories" target="_blank" rel="noreferrer" className="editorial-rss">
+              [github ↗]
+            </a>
           </div>
 
           <div className="bento">
-            {repos.map((r, i) => <RepoCard key={r.name || i} r={r} />)}
-            {repos.length === 0 && (
+            {displayedRepos.map((r, i) => <RepoCard key={r.name || i} r={r} />)}
+            {displayedRepos.length === 0 && (
               <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: '3rem', color: 'var(--muted)' }}>
-                No repositories found matching &ldquo;{search}&rdquo;
+                No repositories found matching your filters.
               </div>
             )}
           </div>
 
-          <h3 style={{ marginTop: '4.5rem', marginBottom: '1.2rem', color: '#fff', fontSize: '1.35rem' }}>
+          <h3 style={{ marginTop: '4.5rem', marginBottom: '1.2rem', color: '#fff', fontSize: '1.35rem', fontFamily: "'Newsreader', Georgia, serif", fontWeight: 400 }}>
             Highlighted Public Hugging Face Assets
           </h3>
           <div className="filter-tabs">
-            <button className={`filter-btn ${hfFilter === 'all' ? 'active' : ''}`} onClick={() => setHfFilter('all')}>Showcased ({hfAssets.length})</button>
-            <button className={`filter-btn ${hfFilter === 'model' ? 'active' : ''}`} onClick={() => setHfFilter('model')}>Models</button>
-            <button className={`filter-btn ${hfFilter === 'dataset' ? 'active' : ''}`} onClick={() => setHfFilter('dataset')}>Datasets</button>
+            <button className={`filter-btn ${hfFilter === 'all' ? 'active' : ''}`} onClick={() => setHfFilter('all')}>Showcased ({counts.hfAll ?? hfAssets.length})</button>
+            <button className={`filter-btn ${hfFilter === 'model' ? 'active' : ''}`} onClick={() => setHfFilter('model')}>Models ({counts.hfModel ?? ''})</button>
+            <button className={`filter-btn ${hfFilter === 'dataset' ? 'active' : ''}`} onClick={() => setHfFilter('dataset')}>Datasets ({counts.hfDataset ?? ''})</button>
             <a href="https://huggingface.co/Hooshaai" target="_blank" rel="noreferrer" className="filter-btn" style={{ color: 'var(--text)' }}>
               @Hooshaai Org (100+ Models) <i className="fas fa-external-link-alt" />
             </a>
