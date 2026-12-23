@@ -27,17 +27,6 @@ const PHOTOS = [
     desc: 'Quiet portrait beside the bookshelf in natural daylight.',
   },
   {
-    id: '03-clean-composed',
-    src: 'assets/photos/03-clean-composed.webp?v=158',
-    file: '03-clean-composed.webp',
-    title: 'Composed Study',
-    category: 'editorial',
-    tag: 'editorial',
-    location: 'Tehran, Iran',
-    specs: '960 × 1200 · 4:5',
-    desc: 'Clean, composed portrait with balanced natural lighting.',
-  },
-  {
     id: '04-editorial-horizon',
     src: 'assets/photos/04-editorial-horizon.webp?v=158',
     file: '04-editorial-horizon.webp',
