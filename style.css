@@ -916,17 +916,17 @@ a.stat-cell:hover{background:rgba(255,255,255,0.03);}
 .paper-reader-footer{padding:1.2rem 1.8rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
 
 /* ── Teaching & Talks Aesthetics ── */
-.teaching-grid, .talks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-top:1.5rem;}
-.teaching-card, .talk-card{background:var(--bg2);border:1px solid var(--border);padding:1.5rem;border-radius:14px;display:flex;flex-direction:column;gap:.8rem;transition:all .3s;}
-.teaching-card:hover, .talk-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:none;}
-.teaching-header{display:flex;justify-content:space-between;align-items:center;}
-.teaching-code{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--accent);background:rgba(255,255,255,0.1);padding:.2rem .6rem;border-radius:6px;}
-.teaching-role{font-size:.78rem;color:var(--muted);}
-.teaching-title, .talk-title{font-size:1.1rem;color:#fff;font-weight:600;}
+.teaching-grid, .talks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:1.5rem;}
+.teaching-card, .talk-card{background:var(--bg2);border:1px solid var(--border);padding:1.4rem;border-radius:10px;display:flex;flex-direction:column;gap:.75rem;transition:border-color .2s,transform .2s;}
+.teaching-card:hover, .talk-card:hover{border-color:var(--ed-olive);transform:translateY(-2px);box-shadow:none;}
+.teaching-header{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;}
+.teaching-code{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ed-olive);background:var(--glass2);border:1px solid var(--border);padding:.18rem .52rem;border-radius:5px;}
+.teaching-role{font-size:.76rem;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.teaching-title, .talk-title{font-family:'Newsreader',Georgia,serif;font-size:1.15rem;color:var(--text);font-weight:400;line-height:1.3;}
 .teaching-inst, .talk-event{font-size:.82rem;color:var(--muted);}
-.teaching-desc, .talk-desc{font-size:.88rem;color:#cbd5e1;line-height:1.6;}
-.teaching-topics{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem;}
-.teaching-tag{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#e2e8f0;font-size:.72rem;padding:.2rem .5rem;border-radius:4px;font-family:'JetBrains Mono',monospace;}
+.teaching-desc, .talk-desc{font-size:.86rem;color:var(--muted);line-height:1.6;}
+.teaching-topics{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:auto;padding-top:.25rem;}
+.teaching-tag{background:var(--glass2);border:1px solid var(--border);color:var(--text);font-size:.7rem;padding:.18rem .48rem;border-radius:4px;font-family:'JetBrains Mono',monospace;}
 .talk-date-badge{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--cyan);background:rgba(255,255,255,0.08);padding:.2rem .6rem;border-radius:6px;width:max-content;}
 .talk-links, .teaching-actions{margin-top:auto;display:flex;gap:.8rem;}
 
