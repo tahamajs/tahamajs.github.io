@@ -755,6 +755,14 @@ a.stat-cell:hover{background:rgba(255,255,255,0.03);}
 .skill-bar-pct{font-size:.75rem;font-family:'JetBrains Mono',monospace;width:36px;text-align:right;flex-shrink:0;}
 
 /* ── Contact ── */
+/* ── Open Questions & Reading Shelf ── */
+.shelf-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:1.5rem;margin-top:1.5rem;}
+@media(max-width:860px){.shelf-grid{grid-template-columns:1fr;}}
+.shelf-sheet{max-width:100%;margin:0;padding:1.5rem 1.7rem;display:flex;flex-direction:column;}
+.question-list{list-style:none;counter-reset:q;display:flex;flex-direction:column;gap:.95rem;margin:.25rem 0 auto;}
+.question-item{counter-increment:q;display:grid;grid-template-columns:26px 1fr;gap:.55rem;font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:1.03rem;line-height:1.5;color:var(--text);}
+.question-item::before{content:'0' counter(q);font-family:'JetBrains Mono',monospace;font-style:normal;font-size:.7rem;color:var(--ed-rose);padding-top:.28rem;}
+
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;}
 .contact-wrap{max-width:720px;}
 .contact-sheet{padding:1.75rem 2rem;}
