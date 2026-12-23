@@ -37,12 +37,11 @@ export default function HeroSection({ onHire, onOpenProjects, onOpenPapers }) {
         </div>
 
         <p className="hero-lead">
-          I build machine learning systems, open-source model tooling, and compact
-          architectures&mdash;and write deeply about how they actually work.
+          I work on machine learning systems, open-source tools, and notes on how models work.
         </p>
 
         <p className="hero-subtitle">
-          Studying computer engineering in Tehran and sharing what I build along the way.
+          Computer engineering student in Tehran.
         </p>
 
         <div className="hero-actions">
