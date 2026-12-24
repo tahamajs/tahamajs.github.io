@@ -4,22 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 — Page Not Found | Mohammad Taha Majlesi</title>
-  <link rel="icon" href="/assets/avatar.jpg?v=140" type="image/jpeg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon.png?v=161">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tm_theme') || 'paper';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #09090b;
-      --bg2: #101013;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --olive: #a3be8c;
-      --rose: #d89bb0;
+      --bg: #f7f4ee;
+      --bg2: #fdfbf7;
+      --border: rgba(28, 26, 23, 0.12);
+      --text: #1c1a17;
+      --muted: #5e5850;
+      --olive: #4c6438;
+      --rose: #9a4f63;
+      --link-line: rgba(28, 26, 23, 0.25);
+    }
+    html[data-theme="dark"] {
+      --bg: #0f0e0c;
+      --bg2: #161512;
+      --border: rgba(239, 236, 228, 0.1);
+      --text: #efece4;
+      --muted: #9a9389;
+      --olive: #b4c79c;
+      --rose: #d9a7b3;
+      --link-line: rgba(255, 255, 255, 0.25);
+      color-scheme: dark;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { color-scheme: dark; }
+    html { color-scheme: light; }
     body {
       min-height: 100vh;
       background: var(--bg);
@@ -86,7 +107,7 @@
     .links a {
       color: var(--text);
       text-decoration: underline;
-      text-decoration-color: rgba(255, 255, 255, 0.25);
+      text-decoration-color: var(--link-line);
       text-underline-offset: 4px;
       transition: color 0.18s, text-decoration-color 0.18s;
     }

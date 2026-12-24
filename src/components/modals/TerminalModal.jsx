@@ -7,6 +7,7 @@ Available commands:
   about       - Overview of Mohammad Taha Majlesi
   now         - What I am currently building & writing
   projects    - Show selected systems & open-source projects
+  hoosha      - About Hoosha AI (hoosha.page)
   neuralops   - Inspect NeuralOps attention surgery quick info
   skills      - List core technical capabilities & stack
   papers      - List published technical reports & papers
@@ -58,7 +59,10 @@ export default function TerminalModal({ open, onClose, beep }) {
         newHist.push({ type: 'res', text: 'Mohammad Taha Majlesi — Computer Engineering student at University of Tehran, writing code and notes.' });
         break;
       case 'now':
-        newHist.push({ type: 'res', text: 'Building: NeuralOps gates & RTX 3090 benchmarks\nWriting:  Technical essays on Substack\nTeaching: University of Tehran (AI/ML/Systems)' });
+        newHist.push({ type: 'res', text: 'Building: NeuralOps gates & RTX 3090 benchmarks (https://hoosha.page/)\nWriting:  Technical essays on Substack\nTeaching: University of Tehran (AI/ML/Systems)' });
+        break;
+      case 'hoosha':
+        newHist.push({ type: 'res', text: 'Hoosha AI — Independent open research in Attention Surgery (NeuralOps), Block Diffusion & Medical Datasets.\nSite: https://hoosha.page/  |  HF: https://huggingface.co/Hooshaai\n(Not affiliated with commercial hoosha.ai.)' });
         break;
       case 'neuralops':
         newHist.push({ type: 'res', text: 'pip install neuralops  # v2.1.0\nCorrectness-gated in-place softmax -> linear/SVD/Mamba attention surgery.\nRepo: https://github.com/tahamajs/NeuralOps' });

@@ -64,8 +64,9 @@ export default function ConstellationSection({ beep }) {
             const isActive = active === aId || active === bId;
             return (
               <line key={i}
+                className={`constellation-edge${isActive ? ' active' : ''}`}
                 x1={aPos.x} y1={aPos.y} x2={bPos.x} y2={bPos.y}
-                stroke={isActive ? '#a3be8c' : 'rgba(255,255,255,0.16)'}
+                stroke={isActive ? 'var(--ed-olive)' : undefined}
                 strokeWidth={isActive ? 1.8 : 1}
                 style={{ transition: 'all 0.3s' }}
               />
@@ -84,14 +85,16 @@ export default function ConstellationSection({ beep }) {
                 onClick={() => { setActive(active === node.id ? null : node.id); beep?.(); }}>
                 <circle cx={x} cy={y} r={r + 8} fill="transparent" />
                 <circle cx={x} cy={y} r={r}
-                  fill={isActive || isCore ? color : 'rgba(255,255,255,0.05)'}
+                  className={isActive || isCore ? undefined : 'constellation-node-idle'}
+                  fill={isActive || isCore ? color : undefined}
                   stroke={color}
                   strokeWidth={isActive ? 2.5 : 1.5}
                   filter={isActive || isCore ? 'url(#glow)' : ''}
                   style={{ transition: 'all 0.3s' }}
                 />
                 <text x={x} y={y + r + 16} textAnchor="middle"
-                  fill={isActive ? color : '#9ca3af'}
+                  className={isActive ? undefined : 'constellation-node-label'}
+                  fill={isActive ? color : undefined}
                   fontSize={isCore ? 12 : 10}
                   fontFamily="'JetBrains Mono', monospace"
                   fontWeight={isCore ? 700 : 500}
@@ -110,7 +113,7 @@ export default function ConstellationSection({ beep }) {
               {activeNode.type}
             </div>
             <h4 style={{ color: 'var(--text)', marginBottom: '.5rem' }}>{activeNode.label}</h4>
-            <p style={{ color: '#9ca3af', fontSize: '.85rem', lineHeight: 1.6 }}>{activeNode.desc}</p>
+            <p className="constellation-panel-desc">{activeNode.desc}</p>
           </div>
         )}
       </div>
