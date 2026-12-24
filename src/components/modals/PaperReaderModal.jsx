@@ -9,7 +9,7 @@ function formatShortDate(dateStr) {
   return `${m[1]} ${parseInt(m[2], 10)} ${parseInt(m[3], 10)}`;
 }
 
-export default function PaperReaderModal({ paper, onClose, onCopyBib, onNotify }) {
+export default function PaperReaderModal({ paper, onClose, onCopyBib }) {
   const [tab, setTab] = useState('abstract');
   const mathRef = useRef(null);
 
@@ -97,8 +97,7 @@ export default function PaperReaderModal({ paper, onClose, onCopyBib, onNotify }
             className="btn-secondary"
             onClick={() => {
               navigator.clipboard?.writeText(paperUrl);
-              if (onNotify) onNotify('Link copied to clipboard.');
-              else onCopyBib?.(paperUrl);
+              onCopyBib?.(paperUrl);
             }}
             title="Copy article link"
           >

@@ -17,7 +17,7 @@ export default function Footer({ onCli }) {
           <p className="site-footer-copy">
             &copy; {new Date().getFullYear()} Mohammad Taha Majlesi
           </p>
-          <p style={{ color: 'var(--muted)', fontSize: '.74rem', marginTop: '.2rem' }}>
+          <p style={{ color: '#71717a', fontSize: '.74rem', marginTop: '.2rem' }}>
             AI usage disclosure standard:{' '}
             <a href="ai-policy/" style={{ color: 'var(--muted)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
               TM-AIP v1.2
@@ -32,9 +32,6 @@ export default function Footer({ onCli }) {
           </p>
         </div>
         <div className="site-footer-links">
-          <a href="https://hoosha.page/" target="_blank" rel="noreferrer">
-            <i className="fas fa-flask" /> Hoosha AI
-          </a>
           <a href="https://github.com/tahamajs" target="_blank" rel="noreferrer">
             <i className="fab fa-github" /> GitHub
           </a>

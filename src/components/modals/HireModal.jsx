@@ -55,7 +55,7 @@ export default function HireModal({ open, onClose, showToast, beep }) {
 
       {/* Direct Message Form */}
       <form onSubmit={handleDirectSend} style={{ marginTop:'1.2rem', display:'flex', flexDirection:'column', gap:'.8rem' }}>
-        <div className="hire-form-grid">
+        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'.8rem' }}>
           <input
             type="text"
             placeholder="Your Name"
@@ -91,10 +91,10 @@ export default function HireModal({ open, onClose, showToast, beep }) {
         <button onClick={handleCopyEmail} className="btn-secondary">
           <i className={`fas ${copied ? 'fa-check' : 'fa-copy'}`} style={{ color: copied ? 'var(--emerald)' : '' }} /> {copied ? 'Email Copied!' : 'Copy Email'}
         </button>
-        <a href="https://t.me/tahamajlesii" target="_blank" rel="noreferrer" className="btn-secondary" onClick={() => beep?.()}>
+        <a href="https://telegram.me/tahamajlesii" target="_blank" className="btn-secondary" onClick={() => beep?.()}>
           <i className="fab fa-telegram" /> Telegram @tahamajlesii
         </a>
-        <a href="https://linkedin.com/in/tahamajlesi" target="_blank" rel="noreferrer" className="btn-secondary" onClick={() => beep?.()}>
+        <a href="https://linkedin.com/in/tahamajlesi" target="_blank" className="btn-secondary" onClick={() => beep?.()}>
           <i className="fab fa-linkedin" /> LinkedIn
         </a>
       </div>

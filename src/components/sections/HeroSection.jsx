@@ -1,7 +1,6 @@
 // src/components/sections/HeroSection.jsx
 
 const PRESENCE_LINKS = [
-  { icon: 'fas fa-flask',          href: 'https://hoosha.page/',               label: 'Hoosha AI' },
   { icon: 'fab fa-github',         href: 'https://github.com/tahamajs',          label: 'GitHub' },
   { icon: 'fas fa-cube',           href: 'https://pypi.org/user/tahamajs/',      label: 'PyPI' },
   { icon: 'fas fa-robot',          href: 'https://huggingface.co/Hooshaai',      label: 'Hugging Face' },
@@ -16,6 +15,20 @@ export default function HeroSection({ onHire, onOpenProjects, onOpenPapers }) {
     <section id="about" className="hero hero-editorial">
       <div className="hero-inner fade-up">
         <div className="hero-masthead">
+          <div className="avatar-wrap">
+            <picture>
+              <source srcSet="assets/avatar.webp?v=145" type="image/webp" />
+              <img
+                src="assets/avatar.jpg?v=142"
+                alt="Mohammad Taha Majlesi"
+                className="avatar-img"
+                width="104"
+                height="104"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </div>
           <div className="hero-identity">
             <h1 className="hero-title">Mohammad Taha Majlesi</h1>
             <p className="hero-byline">

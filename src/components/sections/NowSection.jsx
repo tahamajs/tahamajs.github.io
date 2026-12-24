@@ -29,22 +29,7 @@ export default function NowSection() {
           {NOW_ITEMS.map(({ label, text }) => (
             <li key={label} className="now-row">
               <span className="now-label">{label}</span>
-              <span className="now-text">
-                {text}
-                {label === 'building' && (
-                  <>
-                    {' '}
-                    <a
-                      href="https://hoosha.page/"
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{ textDecoration: 'underline', textUnderlineOffset: '3px', color: 'var(--text)' }}
-                    >
-                      hoosha.page &#8599;
-                    </a>
-                  </>
-                )}
-              </span>
+              <span className="now-text">{text}</span>
             </li>
           ))}
         </ul>

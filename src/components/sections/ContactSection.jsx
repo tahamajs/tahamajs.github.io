@@ -3,7 +3,6 @@ import { useState } from 'react';
 import SectionHead from '../ui/SectionHead.jsx';
 
 const LINKS = [
-  { label: 'Hoosha AI',   handle: 'hoosha.page',           href: 'https://hoosha.page/' },
   { label: 'GitHub',      handle: '@tahamajs',             href: 'https://github.com/tahamajs' },
   { label: 'PyPI',        handle: '@tahamajs',             href: 'https://pypi.org/user/tahamajs/' },
   { label: 'Hugging Face',handle: '@Hooshaai / @tahamajs', href: 'https://huggingface.co/Hooshaai' },

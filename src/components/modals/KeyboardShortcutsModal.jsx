@@ -6,9 +6,11 @@ const SHORTCUTS = [
   { key: '⌘ J', desc: 'Open Interactive Terminal CLI Shell' },
   { key: '?', desc: 'Show / Hide Keyboard Shortcuts' },
   { key: '1', desc: 'Switch to Overview' },
-  { key: '2', desc: 'Switch to Projects & HF Assets' },
-  { key: '3', desc: 'Switch to Writing & Essays' },
-  { key: '4', desc: 'Switch to Contact' },
+  { key: '2', desc: 'Switch to Projects & HF Models' },
+  { key: '3', desc: 'Switch to Papers & Substack' },
+  { key: '4', desc: 'Switch to AI Lab & Benchmarks' },
+  { key: '5', desc: 'Switch to Photos' },
+  { key: '6', desc: 'Switch to Contact' },
   { key: 'Esc', desc: 'Close active modal window' },
 ];
 
