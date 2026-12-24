@@ -22,6 +22,8 @@ export default function NewsletterSection() {
             Read on Substack <span aria-hidden="true">↗</span>
           </a>
           <div className="follow-channels">
+            <a href="https://hoosha.page/" target="_blank" rel="noreferrer">Hoosha AI</a>
+            <span aria-hidden="true">&middot;</span>
             <a href="https://github.com/tahamajs" target="_blank" rel="noreferrer">GitHub</a>
             <span aria-hidden="true">&middot;</span>
             <a href="https://pypi.org/user/tahamajs/" target="_blank" rel="noreferrer">PyPI</a>

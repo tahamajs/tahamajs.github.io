@@ -5,7 +5,6 @@ const NAV_VIEWS = [
   { id: 'overview', label: 'Overview' },
   { id: 'projects', label: 'Projects' },
   { id: 'papers',   label: 'Writing' },
-  { id: 'photos',   label: 'Photos' },
   { id: 'contact',  label: 'Contact' },
 ];
 

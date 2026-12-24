@@ -1,7 +1,7 @@
 // src/data/constants.js — verified portfolio data aligned with resume & public profiles
 
 export const STATS = [
-  { num: '46',    label: 'Public GitHub Repos',       href: 'https://github.com/tahamajs?tab=repositories' },
+  { num: '45',    label: 'Public GitHub Repos',       href: 'https://github.com/tahamajs?tab=repositories' },
   { num: '549',   label: 'GitHub Followers',          href: 'https://github.com/tahamajs' },
   { num: '170+',  label: 'Public HF Models & Datasets', href: 'https://huggingface.co/Hooshaai' },
   { num: '20',    label: 'Substack Technical Essays', href: 'https://hooshaai.substack.com' },
@@ -81,11 +81,11 @@ export const CMD_ITEMS = [
   { text: 'Go to Overview',                       icon: 'fas fa-home',         id: 'overview' },
   { text: 'Browse All Projects & HF Assets',      icon: 'fas fa-cubes',        id: 'projects' },
   { text: 'Read Reports & Technical Writing',     icon: 'fas fa-scroll',       id: 'papers' },
-  { text: 'View Photos & Moments',                icon: 'fas fa-camera-retro', id: 'photos' },
   { text: 'Contact & Collaboration',              icon: 'fas fa-paper-plane',  id: 'contact' },
   { text: 'Open Interactive CLI Shell (⌘J)',      icon: 'fas fa-terminal',     id: 'cli' },
   { text: 'AI Usage Policy (TM-AIP v1.2)',        icon: 'fas fa-shield-alt',   id: 'aiPolicy' },
   { text: 'Download Resume PDF',                  icon: 'fas fa-file-pdf',     id: 'resume' },
+  { text: 'Open Hoosha AI (hoosha.page)',         icon: 'fas fa-flask',        id: 'hoosha' },
   { text: 'Open GitHub (@tahamajs)',              icon: 'fab fa-github',       id: 'github' },
   { text: 'Open PyPI (@tahamajs)',                icon: 'fas fa-cube',         id: 'pypi' },
   { text: 'View HuggingFace (@Hooshaai)',         icon: 'fas fa-robot',        id: 'hf' },
