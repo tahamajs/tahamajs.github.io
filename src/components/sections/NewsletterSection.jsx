@@ -13,14 +13,24 @@ export default function NewsletterSection() {
         </div>
 
         <div className="follow-actions">
-          <a
-            href="https://hooshaai.substack.com"
-            target="_blank"
-            rel="noreferrer"
-            className="btn-primary"
-          >
-            Read on Substack <span aria-hidden="true">↗</span>
-          </a>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+            <a
+              href="https://hoosha.page/blog/"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-primary"
+            >
+              Interactive Labs on Hoosha AI <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://hooshaai.substack.com"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-secondary"
+            >
+              Read on Substack <span aria-hidden="true">↗</span>
+            </a>
+          </div>
           <div className="follow-channels">
             <a href="https://hoosha.page/" target="_blank" rel="noreferrer">Hoosha AI</a>
             <span aria-hidden="true">&middot;</span>

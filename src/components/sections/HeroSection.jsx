@@ -1,6 +1,7 @@
 // src/components/sections/HeroSection.jsx
 
 const PRESENCE_LINKS = [
+  { icon: 'fas fa-flask',          href: 'https://hoosha.page/',                 label: 'Hoosha AI' },
   { icon: 'fab fa-github',         href: 'https://github.com/tahamajs',          label: 'GitHub' },
   { icon: 'fas fa-cube',           href: 'https://pypi.org/user/tahamajs/',      label: 'PyPI' },
   { icon: 'fas fa-robot',          href: 'https://huggingface.co/Hooshaai',      label: 'Hugging Face' },
@@ -32,7 +33,15 @@ export default function HeroSection({ onHire, onOpenProjects, onOpenPapers }) {
           <div className="hero-identity">
             <h1 className="hero-title">Mohammad Taha Majlesi</h1>
             <p className="hero-byline">
-              Computer Engineering &middot; University of Tehran
+              Computer Engineering &middot; University of Tehran &middot; Founder,{' '}
+              <a
+                href="https://hoosha.page/"
+                target="_blank"
+                rel="noreferrer"
+                style={{ color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+              >
+                Hoosha AI &#8599;
+              </a>
             </p>
           </div>
         </div>

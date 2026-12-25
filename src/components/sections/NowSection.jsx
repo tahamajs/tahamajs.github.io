@@ -2,11 +2,13 @@
 const NOW_ITEMS = [
   {
     label: 'building',
-    text: 'NeuralOps (PyPI) — correctness-gated attention surgery and rank-adaptive SVD compression.',
+    text: 'NeuralOps (PyPI) & the 629-run Attention Zoo leaderboard — correctness-gated attention surgery and rank-adaptive SVD compression.',
+    link: { href: 'https://hoosha.page/leaderboard/', label: 'hoosha.page/leaderboard ↗' },
   },
   {
     label: 'writing',
-    text: 'Technical essays on linear attention, GRPO post-training, and GPU kernels.',
+    text: 'Interactive 3D paper reviews (RecFM, Pedagogical RL, MoSE3) and essays on linear attention, GRPO, and GPU kernels.',
+    link: { href: 'https://hoosha.page/blog/', label: 'hoosha.page/blog ↗' },
   },
   {
     label: 'teaching',
@@ -26,21 +28,21 @@ export default function NowSection() {
           <span className="now-updated">Tehran &middot; Dec 2026</span>
         </div>
         <ul className="now-list">
-          {NOW_ITEMS.map(({ label, text }) => (
+          {NOW_ITEMS.map(({ label, text, link }) => (
             <li key={label} className="now-row">
               <span className="now-label">{label}</span>
               <span className="now-text">
                 {text}
-                {label === 'building' && (
+                {link && (
                   <>
                     {' '}
                     <a
-                      href="https://hoosha.page/"
+                      href={link.href}
                       target="_blank"
                       rel="noreferrer"
                       style={{ textDecoration: 'underline', textUnderlineOffset: '3px', color: 'var(--text)' }}
                     >
-                      hoosha.page &#8599;
+                      {link.label}
                     </a>
                   </>
                 )}

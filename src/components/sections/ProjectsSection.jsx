@@ -25,6 +25,8 @@ const FEATURED_SYSTEMS = [
     evidence: 'PyPI neuralops v2.1.0 · forward & autograd verification checks',
     lang: 'Python / PyTorch',
     links: [
+      { label: 'Live Leaderboard', href: 'https://hoosha.page/leaderboard/', icon: 'fas fa-chart-line' },
+      { label: 'Docs', href: 'https://hoosha.page/docs/', icon: 'fas fa-book' },
       { label: 'GitHub', href: 'https://github.com/tahamajs/NeuralOps', icon: 'fab fa-github' },
       { label: 'PyPI', href: 'https://pypi.org/project/neuralops/', icon: 'fas fa-cube' },
     ],
@@ -58,6 +60,7 @@ const FEATURED_SYSTEMS = [
     evidence: 'ScienceQA: 66.88% Full / 65.62% PADRe (vs. 63.75% teacher) · SST-2: 79.47%',
     lang: 'Python / NeuralOps',
     links: [
+      { label: 'Pareto Frontier', href: 'https://hoosha.page/blog/mapping-the-attention-zoo-629-runs-pareto-frontier/', icon: 'fas fa-flask' },
       { label: 'GitHub (NeuralOps)', href: 'https://github.com/tahamajs/NeuralOps', icon: 'fab fa-github' },
       { label: 'LLaVA Checkpoint', href: 'https://huggingface.co/Hooshaai/llava-qwen-0.5b-full-attention-scienceqa', icon: 'fas fa-robot' },
       { label: 'RoBERTa SVD', href: 'https://huggingface.co/Hooshaai/svd-linear-attention-roberta-adaptive-ranks', icon: 'fas fa-robot' },
@@ -92,6 +95,7 @@ const FEATURED_SYSTEMS = [
     evidence: 'PCA/CCA probing · worst-group evaluation suite + LaTeX draft',
     lang: 'Python / LaTeX Draft',
     links: [
+      { label: 'Interactive Guide', href: 'https://hoosha.page/blog/shortcut-learning-through-task-arithmetic/', icon: 'fas fa-flask' },
       { label: 'GitHub & Draft', href: 'https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic', icon: 'fab fa-github' },
       { label: 'Large-Scale Study', href: 'https://github.com/tahamajs/Shortcut_Learning_in_Large-Scale_Models', icon: 'fab fa-github' },
     ],

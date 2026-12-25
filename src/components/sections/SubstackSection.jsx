@@ -70,6 +70,48 @@ export default function SubstackSection({ articles, subSearch, setSubSearch, onS
       />
 
       <div className="editorial-wrap">
+        <div className="start-here-box" style={{ marginBottom: '1rem' }}>
+          <span className="start-here-label">interactive 3d paper labs · hoosha.page</span>
+          <ul className="start-here-list">
+            <li>
+              <a
+                href="https://hoosha.page/blog/recursive-flow-matching-1-step-physics/"
+                target="_blank"
+                rel="noreferrer"
+                className="start-here-link"
+              >
+                <span className="start-here-num">01</span>
+                <span className="start-here-title">Recursive Flow Matching: 1-Step Physics Forecasting (3D Wave Lab)</span>
+                <span className="start-here-tag">iclr 2027 ↗</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://hoosha.page/blog/pedagogical-rl-models-teach-themselves/"
+                target="_blank"
+                rel="noreferrer"
+                className="start-here-link"
+              >
+                <span className="start-here-num">02</span>
+                <span className="start-here-title">Pedagogical RL: Teaching Models to Teach Themselves (4 Interactive Labs)</span>
+                <span className="start-here-tag">rl ↗</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://hoosha.page/blog/mose3-world-space-se3-at-every-pixel/"
+                target="_blank"
+                rel="noreferrer"
+                className="start-here-link"
+              >
+                <span className="start-here-num">03</span>
+                <span className="start-here-title">MoSE3: World-Space 3D Position &amp; Rotation at Every Pixel (3D Lab)</span>
+                <span className="start-here-tag">neurips 2026 ↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
         {startHere.length > 0 && (
           <div className="start-here-box">
             <span className="start-here-label">start here</span>
