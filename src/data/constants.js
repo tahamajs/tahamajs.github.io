@@ -81,6 +81,7 @@ export const CMD_ITEMS = [
   { text: 'Go to Overview',                       icon: 'fas fa-home',         id: 'overview' },
   { text: 'Browse All Projects & HF Assets',      icon: 'fas fa-cubes',        id: 'projects' },
   { text: 'Read Reports & Interactive Labs',      icon: 'fas fa-scroll',       id: 'papers' },
+  { text: 'View Photos & Moments',                icon: 'fas fa-camera-retro', id: 'photos' },
   { text: 'Contact & Collaboration',              icon: 'fas fa-paper-plane',  id: 'contact' },
   { text: 'Open Interactive CLI Shell (⌘J)',      icon: 'fas fa-terminal',     id: 'cli' },
   { text: 'Download Resume PDF',                  icon: 'fas fa-file-pdf',     id: 'resume' },

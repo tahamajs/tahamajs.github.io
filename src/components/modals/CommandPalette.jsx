@@ -46,7 +46,7 @@ export default function CommandPalette({
 
   const allItems = useMemo(() => {
     const navItems = [
-      ...CMD_ITEMS.slice(0, 5).map(i => ({ ...i, group: 'Navigation & Actions' })),
+      ...CMD_ITEMS.slice(0, 6).map(i => ({ ...i, group: 'Navigation & Actions' })),
       {
         id: 'toggle-theme',
         text: theme === 'dark' ? 'Switch to Warm Paper Theme' : 'Switch to Dark Ink Theme',
@@ -79,7 +79,7 @@ export default function CommandPalette({
       href: r.url,
     }));
 
-    const profileItems = CMD_ITEMS.slice(5).map(i => ({ ...i, group: 'Profiles & Links' }));
+    const profileItems = CMD_ITEMS.slice(6).map(i => ({ ...i, group: 'Profiles & Links' }));
 
     return [...navItems, ...FEATURED_SHORTCUTS, ...INTERACTIVE_LAB_SHORTCUTS, ...pubItems, ...repoItems, ...profileItems];
   }, [theme, repos]);

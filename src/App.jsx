@@ -11,6 +11,7 @@ import ConstellationSection from './components/sections/ConstellationSection.jsx
 import ProjectsSection from './components/sections/ProjectsSection.jsx';
 import PublicationsSection from './components/sections/PublicationsSection.jsx';
 import InteractiveLabsSection from './components/sections/InteractiveLabsSection.jsx';
+import PhotosSection from './components/sections/PhotosSection.jsx';
 import ContactSection from './components/sections/ContactSection.jsx';
 import NewsletterSection from './components/sections/NewsletterSection.jsx';
 
@@ -23,7 +24,7 @@ import Modal from './components/ui/Modal.jsx';
 import Toast from './components/ui/Toast.jsx';
 
 const EMAIL = 'tahamajlesi@ut.ac.ir';
-const VALID_VIEWS = ['overview', 'projects', 'papers', 'contact'];
+const VALID_VIEWS = ['overview', 'projects', 'papers', 'photos', 'contact'];
 
 function resolveInitialView() {
   if (typeof window === 'undefined') return 'overview';
@@ -157,7 +158,8 @@ export default function App({ initialData }) {
       if (e.key === '1') setPageView('overview');
       if (e.key === '2') setPageView('projects');
       if (e.key === '3') setPageView('papers');
-      if (e.key === '4') setPageView('contact');
+      if (e.key === '4') setPageView('photos');
+      if (e.key === '5') setPageView('contact');
     };
     window.addEventListener('keydown', fn);
     return () => window.removeEventListener('keydown', fn);
@@ -215,6 +217,7 @@ export default function App({ initialData }) {
       overview: () => { setPageView('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       projects: () => { setPageView('projects'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       papers: () => { setPageView('papers'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      photos: () => { setPageView('photos'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       contact: () => { setPageView('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       cli: () => setCliOpen(true),
       hire: () => setHireOpen(true),
@@ -309,6 +312,8 @@ export default function App({ initialData }) {
             <NewsletterSection />
           </>
         )}
+
+        {pageView === 'photos' && <PhotosSection />}
 
         {pageView === 'contact' && (
           <ContactSection onHire={() => setHireOpen(true)} />
