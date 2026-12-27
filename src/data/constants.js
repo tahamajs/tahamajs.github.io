@@ -73,13 +73,11 @@ export const CONSTELLATION = [
   { id: 'ut',       label: 'Univ. of Tehran', type: 'academic', x: 84, y: 26, desc: 'B.Sc. Computer Engineering (Sep 2022–Present, GPA 18.0/20) & multi-course TA since Sep 2023.' },
   { id: 'quera',    label: 'Quera (Intern)',  type: 'startup',  x: 16, y: 74, desc: 'Django REST Framework, Celery/Redis async processing, and Docker/Nginx deployment (2023).' },
   { id: 'teias',    label: 'TeIAS & RIML',    type: 'science',  x: 84, y: 74, desc: 'Research Assistant in LLM explainability (TeIAS) and robust/interpretable ML (RIML Lab, Dr. Rohban & Dr. Jafari).' },
-  { id: 'sub',      label: 'Writing & Notes', type: 'research', x: 50, y: 88, desc: 'Open-source technical reports and benchmark write-ups covering attention surgery, RL, and flow matching.' },
 ];
 
 export const CMD_ITEMS = [
   { text: 'Go to Overview',                       icon: 'fas fa-home',         id: 'overview' },
   { text: 'Browse All Projects & HF Assets',      icon: 'fas fa-cubes',        id: 'projects' },
-  { text: 'Read Reports & Writing',               icon: 'fas fa-scroll',       id: 'papers' },
   { text: 'View Photos & Moments',                icon: 'fas fa-camera-retro', id: 'photos' },
   { text: 'Contact & Collaboration',              icon: 'fas fa-paper-plane',  id: 'contact' },
   { text: 'Open Interactive CLI Shell (⌘J)',      icon: 'fas fa-terminal',     id: 'cli' },

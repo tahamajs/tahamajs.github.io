@@ -12,9 +12,7 @@ const EDGES = [
   { from: 'core', to: 'ut' },
   { from: 'core', to: 'teias' },
   { from: 'core', to: 'neural' },
-  { from: 'core', to: 'sub' },
   { from: 'core', to: 'quera' },
-  { from: 'neural', to: 'sub', curve: -58 },
   { from: 'ut', to: 'teias', curve: 92 },
 ];
 
@@ -24,7 +22,6 @@ const TYPE_META = {
   academic: { color: '#4c8b6f',         label: 'Academic' },
   system:   { color: '#b57d2c',         label: 'Systems' },
   science:  { color: '#4d7aa8',         label: 'Research' },
-  research: { color: 'var(--ed-rose)',  label: 'Writing' },
 };
 
 function getPos(node) {

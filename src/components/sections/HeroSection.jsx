@@ -9,7 +9,7 @@ const PRESENCE_LINKS = [
   { icon: 'fab fa-linkedin-in',    href: 'https://linkedin.com/in/tahamajlesi',  label: 'LinkedIn' },
 ];
 
-export default function HeroSection({ onHire, onOpenProjects, onOpenPapers }) {
+export default function HeroSection({ onHire, onOpenProjects }) {
   return (
     <section id="about" className="hero hero-editorial">
       <div className="hero-inner fade-up">
@@ -49,9 +49,6 @@ export default function HeroSection({ onHire, onOpenProjects, onOpenPapers }) {
         <div className="hero-actions">
           <button className="btn-primary" onClick={onOpenProjects}>
             Selected Work
-          </button>
-          <button className="btn-secondary" onClick={onOpenPapers}>
-            Writing
           </button>
           <a href="assets/resume.pdf" target="_blank" rel="noreferrer" className="btn-secondary">
             Resume (PDF)

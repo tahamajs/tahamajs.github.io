@@ -6,10 +6,6 @@ const NOW_ITEMS = [
     link: { href: 'https://github.com/tahamajs/NeuralOps', label: 'github.com/tahamajs/NeuralOps ↗' },
   },
   {
-    label: 'writing',
-    text: 'Technical reports on linear attention, GRPO post-training, and shortcut mitigation.',
-  },
-  {
     label: 'teaching',
     text: 'Teaching Assistant for AI, Graduate ML, and Systems at University of Tehran.',
   },

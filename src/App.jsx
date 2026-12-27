@@ -9,28 +9,23 @@ import HeroSection from './components/sections/HeroSection.jsx';
 import NowSection from './components/sections/NowSection.jsx';
 import ConstellationSection from './components/sections/ConstellationSection.jsx';
 import ProjectsSection from './components/sections/ProjectsSection.jsx';
-import PublicationsSection from './components/sections/PublicationsSection.jsx';
 import PhotosSection from './components/sections/PhotosSection.jsx';
 import ContactSection from './components/sections/ContactSection.jsx';
-import NewsletterSection from './components/sections/NewsletterSection.jsx';
 
 import HireModal from './components/modals/HireModal.jsx';
 import CommandPalette from './components/modals/CommandPalette.jsx';
 import TerminalModal from './components/modals/TerminalModal.jsx';
-import PaperReaderModal from './components/modals/PaperReaderModal.jsx';
 import KeyboardShortcutsModal from './components/modals/KeyboardShortcutsModal.jsx';
-import Modal from './components/ui/Modal.jsx';
 import Toast from './components/ui/Toast.jsx';
 
 const EMAIL = 'tahamajlesi@ut.ac.ir';
-const VALID_VIEWS = ['overview', 'projects', 'papers', 'photos', 'contact'];
+const VALID_VIEWS = ['overview', 'projects', 'photos', 'contact'];
 
 function resolveInitialView() {
   if (typeof window === 'undefined') return 'overview';
   const hash = (window.location.hash || '').replace('#', '').toLowerCase();
   if (VALID_VIEWS.includes(hash)) return hash;
   if (hash === 'about' || hash === 'teaching' || hash === 'experience') return 'overview';
-  if (hash === 'publications') return 'papers';
   return 'overview';
 }
 
@@ -47,8 +42,6 @@ export default function App({ initialData }) {
   const [hireOpen, setHireOpen] = useState(false);
   const [cliOpen, setCliOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
-  const [selectedPaper, setSelectedPaper] = useState(null);
-  const [bibtexPub, setBibtexPub] = useState(null);
   const [showBackTop, setShowBackTop] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const [theme, setTheme] = useState(() => {
@@ -112,7 +105,7 @@ export default function App({ initialData }) {
         .catch(() => {});
     };
 
-    if (pageView === 'projects' || pageView === 'papers') {
+    if (pageView === 'projects') {
       loadData();
       return;
     }
@@ -131,10 +124,8 @@ export default function App({ initialData }) {
         setCmdOpen(false);
         setHireOpen(false);
         setCliOpen(false);
-        setBibtexPub(null);
         setMobileNav(false);
         setShortcutsOpen(false);
-        setSelectedPaper(null);
         return;
       }
 
@@ -156,9 +147,8 @@ export default function App({ initialData }) {
 
       if (e.key === '1') setPageView('overview');
       if (e.key === '2') setPageView('projects');
-      if (e.key === '3') setPageView('papers');
-      if (e.key === '4') setPageView('photos');
-      if (e.key === '5') setPageView('contact');
+      if (e.key === '3') setPageView('photos');
+      if (e.key === '4') setPageView('contact');
     };
     window.addEventListener('keydown', fn);
     return () => window.removeEventListener('keydown', fn);
@@ -203,19 +193,11 @@ export default function App({ initialData }) {
     };
   }, [data.repos, data.hf]);
 
-  const copyBib = useCallback((bib) => {
-    if (!bib) return;
-    navigator.clipboard.writeText(bib);
-    showToast('BibTeX copied to clipboard.');
-    setBibtexPub(null);
-  }, [showToast]);
-
   const handleCmd = useCallback((id) => {
     setCmdOpen(false);
     const map = {
       overview: () => { setPageView('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       projects: () => { setPageView('projects'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
-      papers: () => { setPageView('papers'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       photos: () => { setPageView('photos'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       contact: () => { setPageView('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       cli: () => setCliOpen(true),
@@ -253,10 +235,6 @@ export default function App({ initialData }) {
                 setPageView('projects');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              onOpenPapers={() => {
-                setPageView('papers');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
             />
             <NowSection />
             <ProjectsSection
@@ -275,11 +253,6 @@ export default function App({ initialData }) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
-            <PublicationsSection
-              onCopyBib={setBibtexPub}
-              onSelectPaper={setSelectedPaper}
-            />
-            <NewsletterSection />
           </>
         )}
 
@@ -297,16 +270,6 @@ export default function App({ initialData }) {
               counts={counts}
             />
             <ConstellationSection />
-          </>
-        )}
-
-        {pageView === 'papers' && (
-          <>
-            <PublicationsSection
-              onCopyBib={setBibtexPub}
-              onSelectPaper={setSelectedPaper}
-            />
-            <NewsletterSection />
           </>
         )}
 
@@ -337,33 +300,13 @@ export default function App({ initialData }) {
         theme={theme}
         onToggleTheme={toggleTheme}
         repos={data.repos || []}
-        onSelectPaper={setSelectedPaper}
       />
       <TerminalModal
         open={cliOpen}
         onClose={() => setCliOpen(false)}
         onToggleTheme={toggleTheme}
       />
-      <PaperReaderModal
-        paper={selectedPaper}
-        onClose={() => setSelectedPaper(null)}
-        onCopyBib={copyBib}
-        onNotify={showToast}
-      />
       <KeyboardShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
-
-      <Modal open={!!bibtexPub} onClose={() => setBibtexPub(null)} ariaLabel="Cite Document">
-        <h3 style={{ color: 'var(--text)', marginBottom: '1rem' }}>Cite Document</h3>
-        <div className="bib-box">{bibtexPub}</div>
-        <button
-          type="button"
-          className="btn-primary"
-          style={{ marginTop: '1rem', width: '100%', justifyContent: 'center' }}
-          onClick={() => copyBib(bibtexPub)}
-        >
-          <i className="fas fa-copy" aria-hidden="true" /> Copy to Clipboard
-        </button>
-      </Modal>
     </>
   );
 }

@@ -3,18 +3,17 @@ import { useState, useRef, useEffect } from 'react';
 
 const COMMANDS = [
   'help', 'about', 'whoami', 'now', 'projects', 'neuralops',
-  'skills', 'papers', 'repos', 'hire', 'contact', 'theme',
+  'skills', 'repos', 'hire', 'contact', 'theme',
   'quote', 'coffee', 'date', 'clear',
 ];
 
 const HELP_TEXT = `Available commands:
   help        - Show this help menu
   about       - Overview of Mohammad Taha Majlesi
-  now         - What I am currently building & writing
+  now         - What I am currently building & teaching
   projects    - Show selected systems & open-source projects
   neuralops   - Inspect NeuralOps attention surgery quick info
   skills      - List core technical capabilities & stack
-  papers      - List published technical reports & papers
   repos       - Show featured GitHub repositories
   theme       - Toggle Warm Paper / Dark Ink color theme
   hire        - Collaboration & role inquiries
@@ -35,7 +34,7 @@ const QUOTES = [
 export default function TerminalModal({ open, onClose, onToggleTheme, beep }) {
   const [history, setHistory] = useState([
     { type: 'sys', text: 'Taha Majlesi AI Systems Shell [v2.2.0]' },
-    { type: 'sys', text: 'Type "help" for available commands (projects, papers, theme, clear).' },
+    { type: 'sys', text: 'Type "help" for available commands (projects, repos, theme, clear).' },
   ]);
   const [cmdHistory, setCmdHistory] = useState([]);
   const [histCursor, setHistCursor] = useState(-1);
@@ -119,7 +118,7 @@ export default function TerminalModal({ open, onClose, onToggleTheme, beep }) {
         newHist.push({ type: 'res', text: 'Mohammad Taha Majlesi — Computer Engineering at University of Tehran.' });
         break;
       case 'now':
-        newHist.push({ type: 'res', text: 'Building: NeuralOps (PyPI) — correctness-gated attention surgery and compression\nWriting:  Technical reports on linear attention, GRPO, and shortcut mitigation\nTeaching: University of Tehran (AI, Graduate ML, Systems)' });
+        newHist.push({ type: 'res', text: 'Building: NeuralOps (PyPI) — correctness-gated attention surgery and compression\nTeaching: University of Tehran (AI, Graduate ML, Systems)' });
         break;
       case 'neuralops':
         newHist.push({ type: 'res', text: 'pip install neuralops  # v2.1.0\nCorrectness-gated in-place softmax -> linear/SVD/Mamba attention surgery.\nRepo: https://github.com/tahamajs/NeuralOps' });
@@ -144,9 +143,6 @@ export default function TerminalModal({ open, onClose, onToggleTheme, beep }) {
         break;
       case 'repos':
         newHist.push({ type: 'res', text: 'Featured Repos: NeuralOps, Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic, FineTuning-4B-LLM-GSM8k-GRPO-SFT -> https://github.com/tahamajs?tab=repositories' });
-        break;
-      case 'papers':
-        newHist.push({ type: 'res', text: 'Reports: NeuralOps Technical Report, GSM8K GRPO vs. SFT, Shortcut Learning via Task Arithmetic -> https://github.com/tahamajs' });
         break;
       case 'hire':
       case 'contact':

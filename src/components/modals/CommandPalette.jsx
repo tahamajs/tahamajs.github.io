@@ -1,7 +1,6 @@
 // src/components/modals/CommandPalette.jsx
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { CMD_ITEMS } from '../../data/constants.js';
-import { PUBLICATIONS } from '../../data/publications.js';
 
 const FEATURED_SHORTCUTS = [
   { id: 'proj:neuralops', text: 'NeuralOps — Attention Surgery Engine (PyPI)', sub: 'Project · PyPI & GitHub', icon: 'fas fa-bolt', href: 'https://github.com/tahamajs/NeuralOps', group: 'Projects' },
@@ -17,7 +16,6 @@ export default function CommandPalette({
   theme = 'paper',
   onToggleTheme,
   repos = [],
-  onSelectPaper,
 }) {
   const [q, setQ] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
@@ -39,7 +37,7 @@ export default function CommandPalette({
 
   const allItems = useMemo(() => {
     const navItems = [
-      ...CMD_ITEMS.slice(0, 6).map(i => ({ ...i, group: 'Navigation & Actions' })),
+      ...CMD_ITEMS.slice(0, 5).map(i => ({ ...i, group: 'Navigation & Actions' })),
       {
         id: 'toggle-theme',
         text: theme === 'dark' ? 'Switch to Warm Paper Theme' : 'Switch to Dark Ink Theme',
@@ -54,15 +52,6 @@ export default function CommandPalette({
       },
     ];
 
-    const pubItems = PUBLICATIONS.map((p, idx) => ({
-      id: `pub:${idx}`,
-      text: p.title,
-      sub: `${p.badge} · ${p.year}`,
-      icon: 'fas fa-file-alt',
-      group: 'Reports & Writing',
-      paper: p,
-    }));
-
     const repoItems = (repos || []).map((r, idx) => ({
       id: `repo:${idx}`,
       text: r.title || r.name,
@@ -72,9 +61,9 @@ export default function CommandPalette({
       href: r.url,
     }));
 
-    const profileItems = CMD_ITEMS.slice(6).map(i => ({ ...i, group: 'Profiles & Links' }));
+    const profileItems = CMD_ITEMS.slice(5).map(i => ({ ...i, group: 'Profiles & Links' }));
 
-    return [...navItems, ...FEATURED_SHORTCUTS, ...pubItems, ...repoItems, ...profileItems];
+    return [...navItems, ...FEATURED_SHORTCUTS, ...repoItems, ...profileItems];
   }, [theme, repos]);
 
   const filtered = useMemo(() => {
@@ -108,8 +97,6 @@ export default function CommandPalette({
     onClose();
     if (it.id === 'toggle-theme') {
       onToggleTheme?.();
-    } else if (it.paper) {
-      onSelectPaper?.(it.paper);
     } else if (it.href) {
       window.open(it.href, '_blank', 'noopener,noreferrer');
     } else {
@@ -157,8 +144,8 @@ export default function CommandPalette({
             ref={inputRef}
             autoFocus
             type="text"
-            placeholder="Search commands, projects, papers, repositories…"
-            aria-label="Search commands, projects, papers, repositories"
+            placeholder="Search commands, projects, repositories…"
+            aria-label="Search commands, projects, repositories"
             value={q}
             onChange={e => setQ(e.target.value)}
           />
