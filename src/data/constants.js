@@ -77,7 +77,7 @@ export const CONSTELLATION = [
 
 export const CMD_ITEMS = [
   { text: 'Go to Overview',                       icon: 'fas fa-home',         id: 'overview' },
-  { text: 'Browse All Projects & HF Assets',      icon: 'fas fa-cubes',        id: 'projects' },
+  { text: 'Browse All Projects',                  icon: 'fas fa-cubes',        id: 'projects' },
   { text: 'Contact & Collaboration',              icon: 'fas fa-paper-plane',  id: 'contact' },
   { text: 'Open Interactive CLI Shell (⌘J)',      icon: 'fas fa-terminal',     id: 'cli' },
   { text: 'Download Resume PDF',                  icon: 'fas fa-file-pdf',     id: 'resume' },

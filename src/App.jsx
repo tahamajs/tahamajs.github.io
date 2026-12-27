@@ -29,10 +29,9 @@ function resolveInitialView() {
 }
 
 export default function App({ initialData }) {
-  const [data, setData] = useState(() => initialData || { repos: [], hf: [] });
+  const [data, setData] = useState(() => initialData || { repos: [] });
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('all');
-  const [hfFilter, setHfFilter] = useState('all');
 
   const [pageView, setPageViewState] = useState(resolveInitialView);
   const [mobileNav, setMobileNav] = useState(false);
@@ -100,7 +99,7 @@ export default function App({ initialData }) {
       loaded = true;
       fetch('data.json')
         .then(r => r.json())
-        .then(d => setData({ repos: [], hf: [], ...d }))
+        .then(d => setData({ repos: [], ...d }))
         .catch(() => {});
     };
 
@@ -167,29 +166,17 @@ export default function App({ initialData }) {
     return all.sort((a, b) => (b.stars || 0) - (a.stars || 0));
   }, [data.repos]);
 
-  const hfAssets = useMemo(
-    () => (data.hf || []).filter(h =>
-      hfFilter === 'all' || (h.type || '').toLowerCase() === hfFilter.toLowerCase()
-    ),
-    [data.hf, hfFilter]
-  );
-
   const counts = useMemo(() => {
     const all = data.repos || [];
-    const hfAll = data.hf || [];
     const byCat = (c) => all.filter(r => r.cat === c).length;
-    const hfByType = (t) => hfAll.filter(h => (h.type || '').toLowerCase() === t).length;
     return {
       all: all.length,
       course: byCat('course'),
       ai: byCat('ai'),
       systems: byCat('systems'),
       web: byCat('web'),
-      hfAll: hfAll.length,
-      hfModel: hfByType('model'),
-      hfDataset: hfByType('dataset'),
     };
-  }, [data.repos, data.hf]);
+  }, [data.repos]);
 
   const handleCmd = useCallback((id) => {
     setCmdOpen(false);
@@ -240,9 +227,6 @@ export default function App({ initialData }) {
               setSearch={setSearch}
               filter={filter}
               setFilter={setFilter}
-              hfAssets={hfAssets}
-              hfFilter={hfFilter}
-              setHfFilter={setHfFilter}
               counts={counts}
               previewOnly={true}
               onViewAllProjects={() => {
@@ -261,9 +245,6 @@ export default function App({ initialData }) {
               setSearch={setSearch}
               filter={filter}
               setFilter={setFilter}
-              hfAssets={hfAssets}
-              hfFilter={hfFilter}
-              setHfFilter={setHfFilter}
               counts={counts}
             />
             <ConstellationSection />

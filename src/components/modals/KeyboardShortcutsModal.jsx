@@ -6,7 +6,7 @@ const SHORTCUTS = [
   { key: '⌘ J', desc: 'Open Interactive Terminal CLI Shell' },
   { key: '?', desc: 'Show / Hide Keyboard Shortcuts' },
   { key: '1', desc: 'Switch to Overview' },
-  { key: '2', desc: 'Switch to Projects & HF Assets' },
+  { key: '2', desc: 'Switch to Projects' },
   { key: '3', desc: 'Switch to Contact' },
   { key: 'Esc', desc: 'Close active modal window' },
 ];

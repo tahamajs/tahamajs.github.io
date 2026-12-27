@@ -121,58 +121,12 @@ function RepoCard({ r }) {
   );
 }
 
-function HfCard({ h }) {
-  const [copied, setCopied] = useState(false);
-  const isModel = (h.type || '').toLowerCase() === 'model';
-  const copyCode = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (!h.code) return;
-    navigator.clipboard.writeText(h.code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
-  };
-  return (
-    <a href={h.url} target="_blank" rel="noreferrer" className="hf-card">
-      <div className={`hf-type ${isModel ? 'model' : 'dataset'}`}>
-        <i className={isModel ? 'fas fa-cube' : 'fas fa-database'} /> {isModel ? 'MODEL' : 'DATASET'}
-      </div>
-      <div className="hf-id">{h.id}</div>
-      {(h.downloads != null || h.dls || h.likes != null || h.upd) && (
-        <div className="hf-meta">
-          {(h.downloads != null || h.dls) && <span><i className="fas fa-download" /> {h.downloads ?? h.dls}</span>}
-          {h.likes != null && <span><i className="fas fa-heart" /> {h.likes}</span>}
-          {h.upd && <span><i className="fas fa-clock" /> {h.upd}</span>}
-        </div>
-      )}
-      {h.code && (
-        <div className="hf-code-wrap">
-          <div className="hf-code" title={h.code}>{h.code}</div>
-          <button
-            type="button"
-            className={`hf-copy-btn${copied ? ' copied' : ''}`}
-            onClick={copyCode}
-            aria-label={copied ? 'Copied code snippet' : 'Copy code snippet'}
-            title={copied ? 'Copied!' : 'Copy full snippet'}
-          >
-            <i className={copied ? 'fas fa-check' : 'fas fa-copy'} aria-hidden="true" />
-          </button>
-        </div>
-      )}
-      <div className="hf-link">Open on Hugging Face <i className="fas fa-arrow-right" /></div>
-    </a>
-  );
-}
-
 export default function ProjectsSection({
   repos,
   search,
   setSearch,
   filter,
   setFilter,
-  hfAssets,
-  hfFilter,
-  setHfFilter,
   counts,
   previewOnly = false,
   onViewAllProjects,
@@ -317,21 +271,6 @@ export default function ProjectsSection({
                 No repositories found matching your filters.
               </div>
             )}
-          </div>
-
-          <h3 style={{ marginTop: '4.5rem', marginBottom: '1.2rem', color: 'var(--text)', fontSize: '1.35rem', fontFamily: "'Newsreader', Georgia, serif", fontWeight: 400 }}>
-            Highlighted Public Hugging Face Assets
-          </h3>
-          <div className="filter-tabs">
-            <button className={`filter-btn ${hfFilter === 'all' ? 'active' : ''}`} onClick={() => setHfFilter('all')}>Showcased ({counts.hfAll ?? hfAssets.length})</button>
-            <button className={`filter-btn ${hfFilter === 'model' ? 'active' : ''}`} onClick={() => setHfFilter('model')}>Models ({counts.hfModel ?? ''})</button>
-            <button className={`filter-btn ${hfFilter === 'dataset' ? 'active' : ''}`} onClick={() => setHfFilter('dataset')}>Datasets ({counts.hfDataset ?? ''})</button>
-            <a href="https://huggingface.co/tahamajs" target="_blank" rel="noreferrer" className="filter-btn" style={{ color: 'var(--text)' }}>
-              @tahamajs on Hugging Face <i className="fas fa-external-link-alt" />
-            </a>
-          </div>
-          <div className="hf-grid">
-            {hfAssets.map((h, i) => <HfCard key={h.id || i} h={h} />)}
           </div>
         </>
       )}
