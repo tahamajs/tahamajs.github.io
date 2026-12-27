@@ -10,7 +10,6 @@ import NowSection from './components/sections/NowSection.jsx';
 import ConstellationSection from './components/sections/ConstellationSection.jsx';
 import ProjectsSection from './components/sections/ProjectsSection.jsx';
 import PublicationsSection from './components/sections/PublicationsSection.jsx';
-import InteractiveLabsSection from './components/sections/InteractiveLabsSection.jsx';
 import PhotosSection from './components/sections/PhotosSection.jsx';
 import ContactSection from './components/sections/ContactSection.jsx';
 import NewsletterSection from './components/sections/NewsletterSection.jsx';
@@ -31,7 +30,7 @@ function resolveInitialView() {
   const hash = (window.location.hash || '').replace('#', '').toLowerCase();
   if (VALID_VIEWS.includes(hash)) return hash;
   if (hash === 'about' || hash === 'teaching' || hash === 'experience') return 'overview';
-  if (hash === 'publications' || hash === 'labs') return 'papers';
+  if (hash === 'publications') return 'papers';
   return 'overview';
 }
 
@@ -224,8 +223,7 @@ export default function App({ initialData }) {
       resume: () => window.open('assets/resume.pdf', '_blank', 'noopener'),
       github: () => window.open('https://github.com/tahamajs', '_blank', 'noopener'),
       pypi: () => window.open('https://pypi.org/user/tahamajs/', '_blank', 'noopener'),
-      hf: () => window.open('https://huggingface.co/Hooshaai', '_blank', 'noopener'),
-      hoosha: () => window.open('https://hoosha.page/', '_blank', 'noopener'),
+      hf: () => window.open('https://huggingface.co/tahamajs', '_blank', 'noopener'),
       linkedin: () => window.open('https://linkedin.com/in/tahamajlesi', '_blank', 'noopener'),
       email: () => { window.location.href = `mailto:${EMAIL}`; },
     };
@@ -308,7 +306,6 @@ export default function App({ initialData }) {
               onCopyBib={setBibtexPub}
               onSelectPaper={setSelectedPaper}
             />
-            <InteractiveLabsSection />
             <NewsletterSection />
           </>
         )}

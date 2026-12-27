@@ -9,14 +9,12 @@ const PAD_X = 96;
 const PAD_Y = 58;
 
 const EDGES = [
-  { from: 'core', to: 'hoosha' },
   { from: 'core', to: 'ut' },
   { from: 'core', to: 'teias' },
   { from: 'core', to: 'neural' },
   { from: 'core', to: 'sub' },
   { from: 'core', to: 'quera' },
-  { from: 'hoosha', to: 'neural' },
-  { from: 'hoosha', to: 'sub', curve: -58 },
+  { from: 'neural', to: 'sub', curve: -58 },
   { from: 'ut', to: 'teias', curve: 92 },
 ];
 

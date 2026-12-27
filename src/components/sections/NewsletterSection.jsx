@@ -15,28 +15,26 @@ export default function NewsletterSection() {
         <div className="follow-actions">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
             <a
-              href="https://hoosha.page/blog/"
+              href="https://github.com/tahamajs"
               target="_blank"
               rel="noreferrer"
               className="btn-primary"
             >
-              Interactive Labs on Hoosha AI <span aria-hidden="true">↗</span>
+              GitHub (@tahamajs) <span aria-hidden="true">↗</span>
             </a>
             <a
-              href="https://hoosha.page/leaderboard/"
+              href="assets/resume.pdf"
               target="_blank"
               rel="noreferrer"
               className="btn-secondary"
             >
-              Attention Zoo Leaderboard <span aria-hidden="true">↗</span>
+              Resume (PDF) <span aria-hidden="true">↗</span>
             </a>
           </div>
           <div className="follow-channels">
-            <a href="assets/resume.pdf" target="_blank" rel="noreferrer">Resume (PDF)</a>
-            <a href="https://hoosha.page/" target="_blank" rel="noreferrer">Hoosha AI</a>
-            <a href="https://github.com/tahamajs" target="_blank" rel="noreferrer">GitHub</a>
             <a href="https://pypi.org/user/tahamajs/" target="_blank" rel="noreferrer">PyPI</a>
-            <a href="https://huggingface.co/Hooshaai" target="_blank" rel="noreferrer">Hugging Face</a>
+            <a href="https://huggingface.co/tahamajs" target="_blank" rel="noreferrer">Hugging Face</a>
+            <a href="https://linkedin.com/in/tahamajlesi" target="_blank" rel="noreferrer">LinkedIn</a>
             <a href="https://x.com/TahaMajlesi" target="_blank" rel="noreferrer">X / @TahaMajlesi</a>
             <a href="https://t.me/tahamajlesii" target="_blank" rel="noreferrer">Telegram</a>
           </div>

@@ -1,10 +1,9 @@
 // src/components/sections/HeroSection.jsx
 
 const PRESENCE_LINKS = [
-  { icon: 'fas fa-flask',          href: 'https://hoosha.page/',                 label: 'Hoosha AI' },
   { icon: 'fab fa-github',         href: 'https://github.com/tahamajs',          label: 'GitHub' },
   { icon: 'fas fa-cube',           href: 'https://pypi.org/user/tahamajs/',      label: 'PyPI' },
-  { icon: 'fas fa-robot',          href: 'https://huggingface.co/Hooshaai',      label: 'Hugging Face' },
+  { icon: 'fas fa-robot',          href: 'https://huggingface.co/tahamajs',      label: 'Hugging Face' },
   { icon: 'fab fa-x-twitter',      href: 'https://x.com/TahaMajlesi',            label: 'X' },
   { icon: 'fab fa-telegram-plane', href: 'https://t.me/tahamajlesii',            label: 'Telegram' },
   { icon: 'fab fa-linkedin-in',    href: 'https://linkedin.com/in/tahamajlesi',  label: 'LinkedIn' },
@@ -35,17 +34,6 @@ export default function HeroSection({ onHire, onOpenProjects, onOpenPapers }) {
               <span>Computer Engineering</span>
               <span className="byline-sep" aria-hidden="true">&middot;</span>
               <span>University of Tehran</span>
-              <span className="byline-sep" aria-hidden="true">&middot;</span>
-              <span className="hero-byline-group">
-                Founder,{' '}
-                <a
-                  href="https://hoosha.page/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Hoosha AI &#8599;
-                </a>
-              </span>
             </p>
           </div>
         </div>

@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from 'react';
 
 const COMMANDS = [
-  'help', 'about', 'whoami', 'now', 'projects', 'hoosha', 'neuralops',
+  'help', 'about', 'whoami', 'now', 'projects', 'neuralops',
   'skills', 'papers', 'repos', 'hire', 'contact', 'theme',
   'quote', 'coffee', 'date', 'clear',
 ];
@@ -12,7 +12,6 @@ const HELP_TEXT = `Available commands:
   about       - Overview of Mohammad Taha Majlesi
   now         - What I am currently building & writing
   projects    - Show selected systems & open-source projects
-  hoosha      - About Hoosha AI (hoosha.page)
   neuralops   - Inspect NeuralOps attention surgery quick info
   skills      - List core technical capabilities & stack
   papers      - List published technical reports & papers
@@ -117,13 +116,10 @@ export default function TerminalModal({ open, onClose, onToggleTheme, beep }) {
         break;
       case 'about':
       case 'whoami':
-        newHist.push({ type: 'res', text: 'Mohammad Taha Majlesi — Computer Engineering at University of Tehran · Founder, Hoosha AI (hoosha.page).' });
+        newHist.push({ type: 'res', text: 'Mohammad Taha Majlesi — Computer Engineering at University of Tehran.' });
         break;
       case 'now':
-        newHist.push({ type: 'res', text: 'Building: NeuralOps (PyPI) & 629-run Attention Zoo leaderboard (https://hoosha.page/leaderboard/)\nWriting:  Interactive 3D paper labs & essays (https://hoosha.page/blog/)\nTeaching: University of Tehran (AI, Graduate ML, Systems)' });
-        break;
-      case 'hoosha':
-        newHist.push({ type: 'res', text: 'Hoosha AI — Independent open research in Attention Surgery (NeuralOps), Block Diffusion & interactive paper labs.\nSite: https://hoosha.page/  |  HF: https://huggingface.co/Hooshaai\n(Not affiliated with commercial hoosha.ai.)' });
+        newHist.push({ type: 'res', text: 'Building: NeuralOps (PyPI) — correctness-gated attention surgery and compression\nWriting:  Technical reports on linear attention, GRPO, and shortcut mitigation\nTeaching: University of Tehran (AI, Graduate ML, Systems)' });
         break;
       case 'neuralops':
         newHist.push({ type: 'res', text: 'pip install neuralops  # v2.1.0\nCorrectness-gated in-place softmax -> linear/SVD/Mamba attention surgery.\nRepo: https://github.com/tahamajs/NeuralOps' });
@@ -141,7 +137,7 @@ export default function TerminalModal({ open, onClose, onToggleTheme, beep }) {
         newHist.push({ type: 'res', text: '☕ Brewing espresso... done. Ready to profile CUDA kernels.' });
         break;
       case 'projects':
-        newHist.push({ type: 'res', text: 'Selected Systems: NeuralOps (neuralops on PyPI), SVD & Attention Compression, Task Arithmetic Shortcut Patcher, BlockDiffuse, GSM8K GRPO vs. SFT.' });
+        newHist.push({ type: 'res', text: 'Selected Systems: NeuralOps (neuralops on PyPI), SVD & Attention Compression, Task Arithmetic Shortcut Patcher, GSM8K GRPO vs. SFT.' });
         break;
       case 'skills':
         newHist.push({ type: 'res', text: 'Core Stack: Python, PyTorch, CUDA/Triton, C++, Java, Verilog, Hugging Face, PEFT/LoRA, TRL, Django/DRF, Docker, Linux.' });
@@ -150,7 +146,7 @@ export default function TerminalModal({ open, onClose, onToggleTheme, beep }) {
         newHist.push({ type: 'res', text: 'Featured Repos: NeuralOps, Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic, FineTuning-4B-LLM-GSM8k-GRPO-SFT -> https://github.com/tahamajs?tab=repositories' });
         break;
       case 'papers':
-        newHist.push({ type: 'res', text: 'Reports & Labs: NeuralOps Technical Report, GSM8K GRPO vs. SFT, Shortcut Learning via Task Arithmetic, and Interactive 3D Paper Labs -> https://hoosha.page/blog/' });
+        newHist.push({ type: 'res', text: 'Reports: NeuralOps Technical Report, GSM8K GRPO vs. SFT, Shortcut Learning via Task Arithmetic -> https://github.com/tahamajs' });
         break;
       case 'hire':
       case 'contact':

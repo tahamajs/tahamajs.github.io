@@ -3,8 +3,8 @@
 export const STATS = [
   { num: '45',    label: 'Public GitHub Repos',       href: 'https://github.com/tahamajs?tab=repositories' },
   { num: '549',   label: 'GitHub Followers',          href: 'https://github.com/tahamajs' },
-  { num: '170+',  label: 'Public HF Models & Datasets', href: 'https://huggingface.co/Hooshaai' },
-  { num: '629',   label: 'Attention Zoo Runs',        href: 'https://hoosha.page/leaderboard/' },
+  { num: '2.1.0', label: 'NeuralOps on PyPI',         href: 'https://pypi.org/project/neuralops/' },
+  { num: '5',     label: 'UT Courses as TA',          href: 'https://ap-ece-ut.github.io/ta' },
 ];
 
 export const SKILLS = [
@@ -19,7 +19,7 @@ export const SKILLS = [
   {
     cat: 'ML & Modeling',
     proof: [
-      { tool: 'Transformers / Hugging Face', work: 'Rank-adaptive SVD linear attention (Hooshaai), BlockDiffuse parallel token diffusion, PEFT/LoRA pipelines' },
+      { tool: 'Transformers / Hugging Face', work: 'Rank-adaptive SVD linear attention, PEFT/LoRA pipelines, and model evaluation' },
       { tool: 'Generative & RL',             work: 'Conditional Flow Matching, DDPM/RealNVP, GRPO fine-tuning on GSM8K, Task Arithmetic shortcut mitigation' },
       { tool: 'NLP & Evaluation',            work: 'FaithScore VLM hallucination ensemble, Persian Ganjoor NLP & Ezafe/spell correction pipelines' },
     ],
@@ -38,7 +38,7 @@ export const TIMELINE = [
   {
     year: '2025 – Present',
     title: 'Independent Open-Source ML Systems & Notes',
-    desc: 'Built NeuralOps (PyPI) for attention surgery, trained SVD rank-adaptive linear attention and BlockDiffuse checkpoints, and published interactive 3D paper labs on hoosha.page.',
+    desc: 'Built NeuralOps (PyPI) for attention surgery, evaluated SVD rank-adaptive linear attention checkpoints, and published open-source technical reports.',
   },
   {
     year: 'Jul 2025 – Feb 2026',
@@ -68,27 +68,25 @@ export const TIMELINE = [
 ];
 
 export const CONSTELLATION = [
-  { id: 'core',     label: 'Taha Majlesi',    type: 'core',     x: 50, y: 50, desc: 'B.Sc. Computer Engineering @ University of Tehran · Founder, Hoosha AI' },
+  { id: 'core',     label: 'Taha Majlesi',    type: 'core',     x: 50, y: 50, desc: 'B.Sc. Computer Engineering @ University of Tehran' },
   { id: 'neural',   label: 'NeuralOps',       type: 'system',   x: 50, y: 12, desc: 'Correctness-gated PyTorch library for in-place attention surgery, compression, and hardware benchmarking (PyPI).' },
-  { id: 'hoosha',   label: 'Hoosha AI',       type: 'system',   x: 16, y: 26, desc: 'Open research portal hosting the 629-run Attention Zoo leaderboard, interactive 3D paper labs, and HF weights.' },
   { id: 'ut',       label: 'Univ. of Tehran', type: 'academic', x: 84, y: 26, desc: 'B.Sc. Computer Engineering (Sep 2022–Present, GPA 18.0/20) & multi-course TA since Sep 2023.' },
   { id: 'quera',    label: 'Quera (Intern)',  type: 'startup',  x: 16, y: 74, desc: 'Django REST Framework, Celery/Redis async processing, and Docker/Nginx deployment (2023).' },
   { id: 'teias',    label: 'TeIAS & RIML',    type: 'science',  x: 84, y: 74, desc: 'Research Assistant in LLM explainability (TeIAS) and robust/interpretable ML (RIML Lab, Dr. Rohban & Dr. Jafari).' },
-  { id: 'sub',      label: 'Writing & Labs',  type: 'research', x: 50, y: 88, desc: 'Interactive 3D paper reviews and benchmark deep-dives on hoosha.page covering attention surgery, RL, and flow matching.' },
+  { id: 'sub',      label: 'Writing & Notes', type: 'research', x: 50, y: 88, desc: 'Open-source technical reports and benchmark write-ups covering attention surgery, RL, and flow matching.' },
 ];
 
 export const CMD_ITEMS = [
   { text: 'Go to Overview',                       icon: 'fas fa-home',         id: 'overview' },
   { text: 'Browse All Projects & HF Assets',      icon: 'fas fa-cubes',        id: 'projects' },
-  { text: 'Read Reports & Interactive Labs',      icon: 'fas fa-scroll',       id: 'papers' },
+  { text: 'Read Reports & Writing',               icon: 'fas fa-scroll',       id: 'papers' },
   { text: 'View Photos & Moments',                icon: 'fas fa-camera-retro', id: 'photos' },
   { text: 'Contact & Collaboration',              icon: 'fas fa-paper-plane',  id: 'contact' },
   { text: 'Open Interactive CLI Shell (⌘J)',      icon: 'fas fa-terminal',     id: 'cli' },
   { text: 'Download Resume PDF',                  icon: 'fas fa-file-pdf',     id: 'resume' },
-  { text: 'Open Hoosha AI (hoosha.page)',         icon: 'fas fa-flask',        id: 'hoosha' },
   { text: 'Open GitHub (@tahamajs)',              icon: 'fab fa-github',       id: 'github' },
   { text: 'Open PyPI (@tahamajs)',                icon: 'fas fa-cube',         id: 'pypi' },
-  { text: 'View HuggingFace (@Hooshaai)',         icon: 'fas fa-robot',        id: 'hf' },
+  { text: 'View HuggingFace (@tahamajs)',         icon: 'fas fa-robot',        id: 'hf' },
   { text: 'Open LinkedIn (@tahamajlesi)',         icon: 'fab fa-linkedin',     id: 'linkedin' },
   { text: 'Email (tahamajlesi@ut.ac.ir)',         icon: 'fas fa-envelope',     id: 'email' },
 ];

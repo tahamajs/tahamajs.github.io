@@ -28,16 +28,13 @@ export default function Footer({ onCli }) {
           </p>
         </div>
         <div className="site-footer-links">
-          <a href="https://hoosha.page/" target="_blank" rel="noreferrer">
-            <i className="fas fa-flask" /> Hoosha AI
-          </a>
           <a href="https://github.com/tahamajs" target="_blank" rel="noreferrer">
             <i className="fab fa-github" /> GitHub
           </a>
           <a href="https://pypi.org/user/tahamajs/" target="_blank" rel="noreferrer">
             <i className="fas fa-cube" /> PyPI
           </a>
-          <a href="https://huggingface.co/Hooshaai" target="_blank" rel="noreferrer">
+          <a href="https://huggingface.co/tahamajs" target="_blank" rel="noreferrer">
             <i className="fas fa-robot" /> Hugging Face
           </a>
           <a href="https://t.me/tahamajlesii" target="_blank" rel="noreferrer">

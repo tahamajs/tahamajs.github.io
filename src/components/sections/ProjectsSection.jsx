@@ -12,8 +12,6 @@ const FEATURED_SYSTEMS = [
     evidence: 'PyPI neuralops v2.1.0 · forward & autograd verification checks',
     lang: 'Python / PyTorch',
     links: [
-      { label: 'Live Leaderboard', href: 'https://hoosha.page/leaderboard/', icon: 'fas fa-chart-line' },
-      { label: 'Docs', href: 'https://hoosha.page/docs/', icon: 'fas fa-book' },
       { label: 'GitHub', href: 'https://github.com/tahamajs/NeuralOps', icon: 'fab fa-github' },
       { label: 'PyPI', href: 'https://pypi.org/project/neuralops/', icon: 'fas fa-cube' },
     ],
@@ -37,10 +35,7 @@ const FEATURED_SYSTEMS = [
     evidence: 'ScienceQA: 66.88% Full / 65.62% PADRe (vs. 63.75% teacher) · SST-2: 79.47%',
     lang: 'Python / NeuralOps',
     links: [
-      { label: 'Pareto Frontier', href: 'https://hoosha.page/blog/mapping-the-attention-zoo-629-runs-pareto-frontier/', icon: 'fas fa-flask' },
       { label: 'GitHub (NeuralOps)', href: 'https://github.com/tahamajs/NeuralOps', icon: 'fab fa-github' },
-      { label: 'LLaVA Checkpoint', href: 'https://huggingface.co/Hooshaai/llava-qwen-0.5b-full-attention-scienceqa', icon: 'fas fa-robot' },
-      { label: 'RoBERTa SVD', href: 'https://huggingface.co/Hooshaai/svd-linear-attention-roberta-adaptive-ranks', icon: 'fas fa-robot' },
     ],
     caseStudy: {
       subtitle: 'Rank-Adaptive SVD & PADRe Attention Surgery Checkpoints (RTX 3090)',
@@ -62,7 +57,6 @@ const FEATURED_SYSTEMS = [
     evidence: 'PCA/CCA probing · worst-group evaluation suite + LaTeX draft',
     lang: 'Python / LaTeX Draft',
     links: [
-      { label: 'Interactive Guide', href: 'https://hoosha.page/blog/shortcut-learning-through-task-arithmetic/', icon: 'fas fa-flask' },
       { label: 'GitHub & Draft', href: 'https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic', icon: 'fab fa-github' },
       { label: 'Large-Scale Study', href: 'https://github.com/tahamajs/Shortcut_Learning_in_Large-Scale_Models', icon: 'fab fa-github' },
     ],
@@ -76,27 +70,6 @@ const FEATURED_SYSTEMS = [
         'Full LaTeX research draft included in repository',
       ],
       limitations: 'Currently a preprint draft / experimental suite — not peer-reviewed. Further ablations are needed to isolate when editing preserves in-distribution accuracy.',
-    },
-  },
-  {
-    name: 'BlockDiffuse',
-    tag: 'Generative Modeling',
-    status: 'Research Prototype',
-    desc: 'Open-weight parallel block diffusion checkpoints exploring non-autoregressive token generation.',
-    evidence: '10-layer, 14-head backbone · 5,000-step public HF checkpoints',
-    lang: 'PyTorch / Hugging Face',
-    links: [
-      { label: 'BlockDiffuse (HF)', href: 'https://huggingface.co/Hooshaai/BlockDiffuse', icon: 'fas fa-robot' },
-    ],
-    caseStudy: {
-      subtitle: 'Parallel Block Diffusion Prototype (10 Layers, 14 Heads)',
-      problem: 'Autoregressive decoding generates tokens sequentially, creating memory-bandwidth bottlenecks at inference time.',
-      approach: 'Explores parallel block-wise diffusion sampling with open checkpoints trained up to 5,000 steps.',
-      highlights: [
-        'Public model card and weights hosted on Hugging Face',
-        '10-layer, 14-head backbone trained on block diffusion objectives',
-      ],
-      limitations: 'Small-scale research prototype focused on feasibility rather than frontier generation quality; not directly comparable to large-scale AR models.',
     },
   },
   {
@@ -353,8 +326,8 @@ export default function ProjectsSection({
             <button className={`filter-btn ${hfFilter === 'all' ? 'active' : ''}`} onClick={() => setHfFilter('all')}>Showcased ({counts.hfAll ?? hfAssets.length})</button>
             <button className={`filter-btn ${hfFilter === 'model' ? 'active' : ''}`} onClick={() => setHfFilter('model')}>Models ({counts.hfModel ?? ''})</button>
             <button className={`filter-btn ${hfFilter === 'dataset' ? 'active' : ''}`} onClick={() => setHfFilter('dataset')}>Datasets ({counts.hfDataset ?? ''})</button>
-            <a href="https://huggingface.co/Hooshaai" target="_blank" rel="noreferrer" className="filter-btn" style={{ color: 'var(--text)' }}>
-              @Hooshaai on Hugging Face <i className="fas fa-external-link-alt" />
+            <a href="https://huggingface.co/tahamajs" target="_blank" rel="noreferrer" className="filter-btn" style={{ color: 'var(--text)' }}>
+              @tahamajs on Hugging Face <i className="fas fa-external-link-alt" />
             </a>
           </div>
           <div className="hf-grid">

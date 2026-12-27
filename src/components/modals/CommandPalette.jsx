@@ -4,17 +4,10 @@ import { CMD_ITEMS } from '../../data/constants.js';
 import { PUBLICATIONS } from '../../data/publications.js';
 
 const FEATURED_SHORTCUTS = [
-  { id: 'proj:neuralops', text: 'NeuralOps — Attention Surgery Engine (PyPI)', sub: 'Project · hoosha.page/leaderboard', icon: 'fas fa-bolt', href: 'https://github.com/tahamajs/NeuralOps', group: 'Projects' },
-  { id: 'proj:svd', text: 'SVD & Attention Compression (LLaVA / RoBERTa)', sub: 'Project · Empirical Study', icon: 'fas fa-compress-arrows-alt', href: 'https://hoosha.page/blog/mapping-the-attention-zoo-629-runs-pareto-frontier/', group: 'Projects' },
+  { id: 'proj:neuralops', text: 'NeuralOps — Attention Surgery Engine (PyPI)', sub: 'Project · PyPI & GitHub', icon: 'fas fa-bolt', href: 'https://github.com/tahamajs/NeuralOps', group: 'Projects' },
+  { id: 'proj:svd', text: 'SVD & Attention Compression (LLaVA / RoBERTa)', sub: 'Project · Empirical Study', icon: 'fas fa-compress-arrows-alt', href: 'https://github.com/tahamajs/NeuralOps', group: 'Projects' },
   { id: 'proj:shortcut', text: 'Shortcut Learning via Task Arithmetic', sub: 'Project · Preprint Draft', icon: 'fas fa-microscope', href: 'https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic', group: 'Projects' },
-  { id: 'proj:blockdiffuse', text: 'BlockDiffuse — Parallel Block Diffusion', sub: 'Project · Hugging Face', icon: 'fas fa-cubes', href: 'https://huggingface.co/Hooshaai/BlockDiffuse', group: 'Projects' },
   { id: 'proj:grpo', text: 'GSM8K Reasoning — GRPO vs. SFT (Qwen3-4B)', sub: 'Project · PyTorch / TRL', icon: 'fas fa-brain', href: 'https://github.com/tahamajs/FineTuning-4B-LLM-GSM8k-GRPO-SFT', group: 'Projects' },
-];
-
-const INTERACTIVE_LAB_SHORTCUTS = [
-  { id: 'lab:recfm', text: 'Recursive Flow Matching: 1-Step Physics Forecasting (3D Wave Lab)', sub: 'Interactive Lab · hoosha.page', icon: 'fas fa-cube', href: 'https://hoosha.page/blog/recursive-flow-matching-1-step-physics/', group: 'Interactive Labs' },
-  { id: 'lab:pedrl', text: 'Pedagogical RL: Teaching Models to Teach Themselves (4 Labs)', sub: 'Interactive Lab · hoosha.page', icon: 'fas fa-flask', href: 'https://hoosha.page/blog/pedagogical-rl-models-teach-themselves/', group: 'Interactive Labs' },
-  { id: 'lab:mose3', text: 'MoSE3: World-Space 3D Position & Rotation at Every Pixel', sub: 'Interactive Lab · hoosha.page', icon: 'fas fa-cubes', href: 'https://hoosha.page/blog/mose3-world-space-se3-at-every-pixel/', group: 'Interactive Labs' },
 ];
 
 export default function CommandPalette({
@@ -81,7 +74,7 @@ export default function CommandPalette({
 
     const profileItems = CMD_ITEMS.slice(6).map(i => ({ ...i, group: 'Profiles & Links' }));
 
-    return [...navItems, ...FEATURED_SHORTCUTS, ...INTERACTIVE_LAB_SHORTCUTS, ...pubItems, ...repoItems, ...profileItems];
+    return [...navItems, ...FEATURED_SHORTCUTS, ...pubItems, ...repoItems, ...profileItems];
   }, [theme, repos]);
 
   const filtered = useMemo(() => {

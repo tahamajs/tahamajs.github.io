@@ -2,13 +2,12 @@
 const NOW_ITEMS = [
   {
     label: 'building',
-    text: 'NeuralOps (PyPI) & the 629-run Attention Zoo leaderboard — correctness-gated attention surgery and rank-adaptive SVD compression.',
-    link: { href: 'https://hoosha.page/leaderboard/', label: 'hoosha.page/leaderboard ↗' },
+    text: 'NeuralOps (PyPI) — correctness-gated attention surgery and rank-adaptive SVD compression.',
+    link: { href: 'https://github.com/tahamajs/NeuralOps', label: 'github.com/tahamajs/NeuralOps ↗' },
   },
   {
     label: 'writing',
-    text: 'Interactive 3D paper reviews (RecFM, Pedagogical RL, MoSE3) and essays on linear attention, GRPO, and GPU kernels.',
-    link: { href: 'https://hoosha.page/blog/', label: 'hoosha.page/blog ↗' },
+    text: 'Technical reports on linear attention, GRPO post-training, and shortcut mitigation.',
   },
   {
     label: 'teaching',
