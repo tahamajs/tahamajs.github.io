@@ -67,14 +67,6 @@ export const TIMELINE = [
   },
 ];
 
-export const CONSTELLATION = [
-  { id: 'core',     label: 'Taha Majlesi',    type: 'core',     x: 50, y: 50, desc: 'B.Sc. Computer Engineering @ University of Tehran' },
-  { id: 'neural',   label: 'NeuralOps',       type: 'system',   x: 50, y: 12, desc: 'Correctness-gated PyTorch library for in-place attention surgery, compression, and hardware benchmarking (PyPI).' },
-  { id: 'ut',       label: 'Univ. of Tehran', type: 'academic', x: 84, y: 26, desc: 'B.Sc. Computer Engineering (Sep 2022–Present, GPA 18.0/20) & multi-course TA since Sep 2023.' },
-  { id: 'quera',    label: 'Quera (Intern)',  type: 'startup',  x: 16, y: 74, desc: 'Django REST Framework, Celery/Redis async processing, and Docker/Nginx deployment (2023).' },
-  { id: 'teias',    label: 'TeIAS & RIML',    type: 'science',  x: 84, y: 74, desc: 'Research Assistant in LLM explainability (TeIAS) and robust/interpretable ML (RIML Lab, Dr. Rohban & Dr. Jafari).' },
-];
-
 export const CMD_ITEMS = [
   { text: 'Go to Overview',                       icon: 'fas fa-home',         id: 'overview' },
   { text: 'Browse All Projects',                  icon: 'fas fa-cubes',        id: 'projects' },

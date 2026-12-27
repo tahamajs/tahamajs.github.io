@@ -7,7 +7,6 @@ import Footer from './components/layout/Footer.jsx';
 
 import HeroSection from './components/sections/HeroSection.jsx';
 import NowSection from './components/sections/NowSection.jsx';
-import ConstellationSection from './components/sections/ConstellationSection.jsx';
 import ProjectsSection from './components/sections/ProjectsSection.jsx';
 import ContactSection from './components/sections/ContactSection.jsx';
 
@@ -238,17 +237,14 @@ export default function App({ initialData }) {
         )}
 
         {pageView === 'projects' && (
-          <>
-            <ProjectsSection
-              repos={repos}
-              search={search}
-              setSearch={setSearch}
-              filter={filter}
-              setFilter={setFilter}
-              counts={counts}
-            />
-            <ConstellationSection />
-          </>
+          <ProjectsSection
+            repos={repos}
+            search={search}
+            setSearch={setSearch}
+            filter={filter}
+            setFilter={setFilter}
+            counts={counts}
+          />
         )}
 
         {pageView === 'contact' && (
