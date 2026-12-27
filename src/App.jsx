@@ -9,7 +9,6 @@ import HeroSection from './components/sections/HeroSection.jsx';
 import NowSection from './components/sections/NowSection.jsx';
 import ConstellationSection from './components/sections/ConstellationSection.jsx';
 import ProjectsSection from './components/sections/ProjectsSection.jsx';
-import PhotosSection from './components/sections/PhotosSection.jsx';
 import ContactSection from './components/sections/ContactSection.jsx';
 
 import HireModal from './components/modals/HireModal.jsx';
@@ -19,7 +18,7 @@ import KeyboardShortcutsModal from './components/modals/KeyboardShortcutsModal.j
 import Toast from './components/ui/Toast.jsx';
 
 const EMAIL = 'tahamajlesi@ut.ac.ir';
-const VALID_VIEWS = ['overview', 'projects', 'photos', 'contact'];
+const VALID_VIEWS = ['overview', 'projects', 'contact'];
 
 function resolveInitialView() {
   if (typeof window === 'undefined') return 'overview';
@@ -147,8 +146,7 @@ export default function App({ initialData }) {
 
       if (e.key === '1') setPageView('overview');
       if (e.key === '2') setPageView('projects');
-      if (e.key === '3') setPageView('photos');
-      if (e.key === '4') setPageView('contact');
+      if (e.key === '3') setPageView('contact');
     };
     window.addEventListener('keydown', fn);
     return () => window.removeEventListener('keydown', fn);
@@ -198,7 +196,6 @@ export default function App({ initialData }) {
     const map = {
       overview: () => { setPageView('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       projects: () => { setPageView('projects'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
-      photos: () => { setPageView('photos'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       contact: () => { setPageView('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       cli: () => setCliOpen(true),
       hire: () => setHireOpen(true),
@@ -272,8 +269,6 @@ export default function App({ initialData }) {
             <ConstellationSection />
           </>
         )}
-
-        {pageView === 'photos' && <PhotosSection />}
 
         {pageView === 'contact' && (
           <ContactSection onHire={() => setHireOpen(true)} />
