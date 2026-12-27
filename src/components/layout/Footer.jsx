@@ -17,18 +17,14 @@ export default function Footer({ onCli }) {
           <p className="site-footer-copy">
             &copy; {new Date().getFullYear()} Mohammad Taha Majlesi
           </p>
-          <p style={{ color: 'var(--muted)', fontSize: '.74rem', marginTop: '.2rem' }}>
-            AI usage disclosure standard:{' '}
-            <a href="ai-policy/" style={{ color: 'var(--muted)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
-              TM-AIP v1.2
-            </a>
-          </p>
           <p className="footer-shortcut-hint">
-            <kbd>⌘K</kbd> search &middot;{' '}
-            <button type="button" className="footer-cli-trigger" onClick={onCli}>
+            <span className="shortcut-pair"><kbd>⌘K</kbd> search</span>
+            <span aria-hidden="true"> &middot; </span>
+            <button type="button" className="footer-cli-trigger shortcut-pair" onClick={onCli}>
               <kbd>⌘J</kbd> interactive shell
-            </button>{' '}
-            &middot; <kbd>?</kbd> shortcuts
+            </button>
+            <span aria-hidden="true"> &middot; </span>
+            <span className="shortcut-pair"><kbd>?</kbd> shortcuts</span>
           </p>
         </div>
         <div className="site-footer-links">

@@ -131,18 +131,6 @@ export default function App({ initialData }) {
 
   useEffect(() => {
     const fn = (e) => {
-      const tag = document.activeElement?.tagName?.toLowerCase();
-      if (['input', 'textarea', 'select'].includes(tag)) return;
-
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); setCmdOpen(p => !p); return; }
-      if ((e.metaKey || e.ctrlKey) && e.key === 'j') { e.preventDefault(); setCliOpen(p => !p); return; }
-      if (e.key === '?' || (e.shiftKey && e.key === '/')) { e.preventDefault(); setShortcutsOpen(p => !p); return; }
-
-      if (e.key === '1') setPageView('overview');
-      if (e.key === '2') setPageView('projects');
-      if (e.key === '3') setPageView('papers');
-      if (e.key === '4') setPageView('contact');
-
       if (e.key === 'Escape') {
         setCmdOpen(false);
         setHireOpen(false);
@@ -151,7 +139,29 @@ export default function App({ initialData }) {
         setMobileNav(false);
         setShortcutsOpen(false);
         setSelectedPaper(null);
+        return;
       }
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen(p => !p);
+        return;
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'j') {
+        e.preventDefault();
+        setCliOpen(p => !p);
+        return;
+      }
+
+      const tag = document.activeElement?.tagName?.toLowerCase();
+      if (['input', 'textarea', 'select'].includes(tag) || document.activeElement?.isContentEditable) return;
+
+      if (e.key === '?' || (e.shiftKey && e.key === '/')) { e.preventDefault(); setShortcutsOpen(p => !p); return; }
+
+      if (e.key === '1') setPageView('overview');
+      if (e.key === '2') setPageView('projects');
+      if (e.key === '3') setPageView('papers');
+      if (e.key === '4') setPageView('contact');
     };
     window.addEventListener('keydown', fn);
     return () => window.removeEventListener('keydown', fn);
@@ -220,7 +230,6 @@ export default function App({ initialData }) {
       contact: () => { setPageView('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       cli: () => setCliOpen(true),
       hire: () => setHireOpen(true),
-      aiPolicy: () => { window.location.href = 'ai-policy/'; },
       resume: () => window.open('assets/resume.pdf', '_blank', 'noopener'),
       github: () => window.open('https://github.com/tahamajs', '_blank', 'noopener'),
       pypi: () => window.open('https://pypi.org/user/tahamajs/', '_blank', 'noopener'),
@@ -247,7 +256,7 @@ export default function App({ initialData }) {
         onToggleTheme={toggleTheme}
       />
 
-      <main className="site-main">
+      <main id="main-content" className="site-main">
         {pageView === 'overview' && (
           <>
             <HeroSection
@@ -334,17 +343,31 @@ export default function App({ initialData }) {
       <Footer onCli={() => setCliOpen(true)} />
 
       <button
+        type="button"
         className={`back-top-btn ${showBackTop ? 'visible' : ''}`}
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Back to top"
       >
-        <i className="fas fa-chevron-up" />
+        <i className="fas fa-chevron-up" aria-hidden="true" />
       </button>
 
       <Toast msg={toast} />
       <HireModal open={hireOpen} onClose={() => setHireOpen(false)} showToast={showToast} />
-      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} onCmd={handleCmd} />
-      <TerminalModal open={cliOpen} onClose={() => setCliOpen(false)} />
+      <CommandPalette
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        onCmd={handleCmd}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        articles={data.articles || []}
+        repos={data.repos || []}
+        onSelectPaper={setSelectedPaper}
+      />
+      <TerminalModal
+        open={cliOpen}
+        onClose={() => setCliOpen(false)}
+        onToggleTheme={toggleTheme}
+      />
       <PaperReaderModal
         paper={selectedPaper}
         onClose={() => setSelectedPaper(null)}
@@ -353,15 +376,16 @@ export default function App({ initialData }) {
       />
       <KeyboardShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
 
-      <Modal open={!!bibtexPub} onClose={() => setBibtexPub(null)}>
+      <Modal open={!!bibtexPub} onClose={() => setBibtexPub(null)} ariaLabel="Cite Document">
         <h3 style={{ color: 'var(--text)', marginBottom: '1rem' }}>Cite Document</h3>
         <div className="bib-box">{bibtexPub}</div>
         <button
+          type="button"
           className="btn-primary"
           style={{ marginTop: '1rem', width: '100%', justifyContent: 'center' }}
           onClick={() => copyBib(bibtexPub)}
         >
-          <i className="fas fa-copy" /> Copy to Clipboard
+          <i className="fas fa-copy" aria-hidden="true" /> Copy to Clipboard
         </button>
       </Modal>
     </>

@@ -68,13 +68,13 @@ export const TIMELINE = [
 ];
 
 export const CONSTELLATION = [
-  { id: 'core',     label: 'Taha Majlesi',   type: 'core',     x: 50, y: 50, desc: 'B.Sc. Computer Engineering @ University of Tehran · Open-source ML systems' },
-  { id: 'hoosha',   label: 'Open-Source ML', type: 'system',   x: 24, y: 28, desc: 'Open-source attention surgery, SVD linear attention checkpoints, and BlockDiffuse on Hugging Face.' },
-  { id: 'ut',       label: 'Univ. of Tehran',type: 'academic', x: 75, y: 28, desc: 'B.Sc. Computer Engineering (Sep 2022–Present, GPA 18.0/20) & multi-course TA since Sep 2023.' },
-  { id: 'teias',    label: 'TeIAS & RIML',   type: 'science',  x: 22, y: 72, desc: 'Research Assistant in LLM explainability (TeIAS) and robust/interpretable ML (RIML Lab, Dr. Rohban & Dr. Jafari).' },
-  { id: 'neural',   label: 'NeuralOps',      type: 'system',   x: 50, y: 16, desc: 'Correctness-gated platform for in-place attention surgery, compression, and hardware benchmarking (PyPI).' },
-  { id: 'sub',      label: 'Substack (20)',  type: 'research', x: 50, y: 84, desc: '20 technical deep-dives covering linear attention, GRPO variants, Helion GPU kernels, and causal verification.' },
-  { id: 'quera',    label: 'Quera (Intern)', type: 'startup',  x: 12, y: 50, desc: 'Django REST Framework, Celery/Redis async processing, and Docker/Nginx deployment (2023).' },
+  { id: 'core',     label: 'Taha Majlesi',    type: 'core',     x: 50, y: 50, desc: 'B.Sc. Computer Engineering @ University of Tehran · Founder, Hoosha AI' },
+  { id: 'neural',   label: 'NeuralOps',       type: 'system',   x: 50, y: 12, desc: 'Correctness-gated PyTorch library for in-place attention surgery, compression, and hardware benchmarking (PyPI).' },
+  { id: 'hoosha',   label: 'Hoosha AI',       type: 'system',   x: 16, y: 26, desc: 'Open research portal hosting the 629-run Attention Zoo leaderboard, interactive 3D paper labs, and HF weights.' },
+  { id: 'ut',       label: 'Univ. of Tehran', type: 'academic', x: 84, y: 26, desc: 'B.Sc. Computer Engineering (Sep 2022–Present, GPA 18.0/20) & multi-course TA since Sep 2023.' },
+  { id: 'quera',    label: 'Quera (Intern)',  type: 'startup',  x: 16, y: 74, desc: 'Django REST Framework, Celery/Redis async processing, and Docker/Nginx deployment (2023).' },
+  { id: 'teias',    label: 'TeIAS & RIML',    type: 'science',  x: 84, y: 74, desc: 'Research Assistant in LLM explainability (TeIAS) and robust/interpretable ML (RIML Lab, Dr. Rohban & Dr. Jafari).' },
+  { id: 'sub',      label: 'Writing & Labs',  type: 'research', x: 50, y: 88, desc: 'Interactive 3D paper reviews on hoosha.page and 20+ technical deep-dives on Substack covering linear attention, GRPO, and GPU kernels.' },
 ];
 
 export const CMD_ITEMS = [
@@ -83,7 +83,6 @@ export const CMD_ITEMS = [
   { text: 'Read Reports & Technical Writing',     icon: 'fas fa-scroll',       id: 'papers' },
   { text: 'Contact & Collaboration',              icon: 'fas fa-paper-plane',  id: 'contact' },
   { text: 'Open Interactive CLI Shell (⌘J)',      icon: 'fas fa-terminal',     id: 'cli' },
-  { text: 'AI Usage Policy (TM-AIP v1.2)',        icon: 'fas fa-shield-alt',   id: 'aiPolicy' },
   { text: 'Download Resume PDF',                  icon: 'fas fa-file-pdf',     id: 'resume' },
   { text: 'Open Hoosha AI (hoosha.page)',         icon: 'fas fa-flask',        id: 'hoosha' },
   { text: 'Open GitHub (@tahamajs)',              icon: 'fab fa-github',       id: 'github' },

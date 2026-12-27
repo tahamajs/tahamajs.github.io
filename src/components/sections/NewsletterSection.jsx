@@ -33,15 +33,10 @@ export default function NewsletterSection() {
           </div>
           <div className="follow-channels">
             <a href="https://hoosha.page/" target="_blank" rel="noreferrer">Hoosha AI</a>
-            <span aria-hidden="true">&middot;</span>
             <a href="https://github.com/tahamajs" target="_blank" rel="noreferrer">GitHub</a>
-            <span aria-hidden="true">&middot;</span>
             <a href="https://pypi.org/user/tahamajs/" target="_blank" rel="noreferrer">PyPI</a>
-            <span aria-hidden="true">&middot;</span>
             <a href="https://huggingface.co/Hooshaai" target="_blank" rel="noreferrer">Hugging Face</a>
-            <span aria-hidden="true">&middot;</span>
             <a href="https://x.com/TahaMajlesi" target="_blank" rel="noreferrer">X / @TahaMajlesi</a>
-            <span aria-hidden="true">&middot;</span>
             <a href="https://t.me/tahamajlesii" target="_blank" rel="noreferrer">Telegram</a>
           </div>
         </div>

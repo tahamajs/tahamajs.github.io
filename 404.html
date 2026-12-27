@@ -116,6 +116,10 @@
       color: var(--olive);
       text-decoration-color: var(--olive);
     }
+    @media (max-width: 520px) {
+      .sheet { padding: 1.75rem 1.35rem; }
+      h1 { font-size: 1.75rem; }
+    }
   </style>
 </head>
 <body>
@@ -123,14 +127,21 @@
     <div class="kicker"><span class="dot"></span> HTTP 404 · route not found</div>
     <h1>This page wandered off the attention map.</h1>
     <p>The URL you requested doesn&rsquo;t exist or may have moved. Head back to the main index to continue exploring projects, essays, and simulations.</p>
-    <div class="term"><span>$</span> lookup --path &lt;missing&gt; → softmax returned 0.000</div>
+    <div class="term"><span>$</span> lookup --path <span id="missing-path" style="color:var(--text)">&lt;missing&gt;</span> → softmax returned 0.000</div>
     <nav class="links" aria-label="Quick navigation">
       <a href="/">← home</a>
       <a href="/#projects">projects</a>
       <a href="/#papers">essays</a>
-      <a href="/ai-policy/">ai policy</a>
       <a href="https://hoosha.page/">hoosha.page ↗</a>
     </nav>
   </main>
+  <script>
+    (function () {
+      var el = document.getElementById('missing-path');
+      if (el && window.location && window.location.pathname) {
+        el.textContent = window.location.pathname.slice(0, 64);
+      }
+    })();
+  </script>
 </body>
 </html>

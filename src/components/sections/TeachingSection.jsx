@@ -101,7 +101,7 @@ export default function TeachingSection() {
                   rel="noopener noreferrer"
                   className="inline-proof-link"
                 >
-                  [{item.hrefLabel || 'Link'} ↗]
+                  {`[${item.hrefLabel || 'Link'} ↗]`}
                 </a>
               )}
             </h3>

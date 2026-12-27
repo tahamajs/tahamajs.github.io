@@ -1730,3 +1730,549 @@ html:not([data-theme="dark"]) .constellation-panel {
 html:not([data-theme="dark"]) .constellation-panel-desc {
   color: #3f3a34;
 }
+
+/* ============================================================
+   V166 FULL EDITORIAL POLISH — MODALS, NAV DRAWER, CONTRAST & RESPONSIVE
+   ============================================================ */
+
+/* Accessible skip-to-content link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.55rem 0.95rem;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: top 0.16s ease;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Hero byline & Footer shortcut wrapping */
+.hero-byline {
+  gap: 0.35rem 0.45rem;
+}
+.hero-byline-group,
+.shortcut-pair {
+  white-space: nowrap;
+}
+.follow-channels {
+  gap: 0.45rem 1.05rem;
+}
+
+/* Selected Work: eliminate awkward vertical gap between description and evidence callout */
+.bento-featured .bento-desc {
+  flex: 0 0 auto;
+}
+.bento-featured .bento-evidence {
+  margin-top: 0.35rem;
+}
+.bento-featured .bento-meta-row {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+/* Light-mode dotted borders & underlines (previously invisible rgba(255,255,255,0.14)) */
+html:not([data-theme="dark"]) .now-header,
+html:not([data-theme="dark"]) .editorial-footer,
+html:not([data-theme="dark"]) .case-study-block,
+html:not([data-theme="dark"]) .essay-dots {
+  border-color: rgba(28, 26, 23, 0.18);
+}
+html:not([data-theme="dark"]) .essay-link {
+  text-decoration-color: rgba(28, 26, 23, 0.24);
+}
+html:not([data-theme="dark"]) .pub-title a {
+  text-decoration-color: rgba(28, 26, 23, 0.22);
+}
+@media (max-width: 640px) {
+  html:not([data-theme="dark"]) .essay-row {
+    border-bottom-color: rgba(28, 26, 23, 0.12);
+  }
+}
+
+/* Mobile Nav Drawer — fully opaque, crisp contrast in both Warm Paper & Dark Ink */
+.mobile-nav-action {
+  display: none;
+}
+@media (max-width: 900px) {
+  .nav-links {
+    top: 58px;
+    height: calc(100dvh - 58px);
+    background: #0f0e0c;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 1.35rem 1.25rem 2rem;
+    gap: 0.35rem;
+    border-top: 1px solid var(--border);
+    border-bottom: none;
+  }
+  html:not([data-theme="dark"]) .nav-links {
+    background: #f7f4ee;
+  }
+  .nav-links a {
+    width: 100%;
+    font-size: 1.05rem;
+    font-family: 'Newsreader', Georgia, serif;
+    padding: 0.72rem 0.9rem;
+    border-radius: 8px;
+    color: var(--muted);
+  }
+  .nav-links a.active {
+    color: var(--text);
+    background: rgba(239, 236, 228, 0.09);
+    font-weight: 500;
+  }
+  html:not([data-theme="dark"]) .nav-links a {
+    color: #524c44;
+  }
+  html:not([data-theme="dark"]) .nav-links a:hover,
+  html:not([data-theme="dark"]) .nav-links a.active {
+    color: #1c1a17;
+    background: rgba(28, 26, 23, 0.07);
+  }
+  .mobile-nav-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 0.85rem;
+    padding: 0.68rem 0.9rem;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-align: left;
+    cursor: pointer;
+  }
+}
+
+/* Modal container & Case Study Modal polish (fixes invisible light-mode h2 + viewport fit) */
+.modal-overlay {
+  padding: 1.25rem;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.modal-box {
+  padding: 1.65rem 1.75rem;
+  max-height: min(86vh, 760px);
+  border-radius: 12px;
+}
+.case-study-modal {
+  gap: 0.82rem;
+}
+.case-study-kicker {
+  flex-wrap: wrap;
+  padding-right: 2.25rem;
+}
+.case-study-title {
+  color: var(--text);
+  font-size: clamp(1.35rem, 2.5vw, 1.6rem);
+  line-height: 1.2;
+}
+.case-study-sub {
+  margin-top: -0.35rem;
+  line-height: 1.45;
+}
+.case-study-block {
+  border-top: 1px dotted var(--border);
+  padding-top: 0.7rem;
+}
+.case-study-block p,
+.case-study-block li {
+  font-size: 0.855rem;
+  line-height: 1.56;
+}
+.case-study-actions {
+  justify-content: flex-start;
+  padding-top: 0.75rem;
+  margin-top: 0.15rem;
+}
+.case-study-actions .btn-primary {
+  margin-left: auto;
+}
+@media (max-width: 600px) {
+  .modal-overlay {
+    padding: 0.75rem;
+  }
+  .modal-box {
+    padding: 1.3rem 1.15rem;
+    max-height: 88dvh;
+  }
+  .case-study-actions .btn-primary {
+    margin-left: 0;
+  }
+}
+
+/* Paper Reader Modal — flush editorial layout & warm obsidian dark theme */
+.paper-reader-box {
+  padding: 0;
+  background: #151411;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: min(86vh, 720px);
+}
+.paper-reader-header {
+  padding: 1.45rem 3.2rem 1.25rem 1.65rem;
+}
+.paper-reader-tabs {
+  padding: 0.45rem 1.65rem;
+  background: rgba(255, 255, 255, 0.025);
+}
+.paper-tab.active {
+  color: var(--ed-olive);
+  background: var(--glass2);
+}
+html:not([data-theme="dark"]) .paper-tab.active {
+  background: #fdfbf7;
+  color: #3f5a2b;
+  box-shadow: 0 1px 2px rgba(28, 26, 23, 0.06);
+}
+.paper-reader-body {
+  padding: 1.45rem 1.65rem;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.paper-reader-footer {
+  padding: 1rem 1.65rem;
+}
+@media (max-width: 600px) {
+  .paper-reader-header {
+    padding: 1.2rem 2.9rem 1rem 1.2rem;
+  }
+  .paper-reader-tabs,
+  .paper-reader-body,
+  .paper-reader-footer {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+}
+
+/* Command Palette — grouped results, active highlight, empty state & footer */
+.cmd-box {
+  max-width: 600px;
+  border-radius: 14px;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.42);
+}
+html:not([data-theme="dark"]) .cmd-box {
+  box-shadow: 0 24px 72px rgba(28, 26, 23, 0.22);
+}
+.cmd-search {
+  padding: 0.85rem 1.1rem;
+}
+.cmd-clear-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  cursor: pointer;
+  padding: 0.15rem 0.35rem;
+}
+.cmd-clear-btn:hover {
+  color: var(--text);
+}
+.cmd-esc-btn {
+  background: var(--glass2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.cmd-esc-btn:hover {
+  color: var(--text);
+  border-color: var(--ed-olive);
+}
+.cmd-results {
+  max-height: min(56vh, 380px);
+  overflow-y: auto;
+  padding: 0.35rem 0;
+}
+.cmd-group-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.6rem 1.15rem 0.3rem;
+}
+.cmd-item {
+  border-bottom: none;
+  padding: 0.62rem 1.15rem;
+  margin: 0.08rem 0.45rem;
+  border-radius: 8px;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.cmd-item.active,
+.cmd-item:hover {
+  background: rgba(239, 236, 228, 0.08);
+  color: var(--text);
+}
+html:not([data-theme="dark"]) .cmd-item.active,
+html:not([data-theme="dark"]) .cmd-item:hover {
+  background: rgba(74, 103, 52, 0.1);
+  color: #1c1a17;
+}
+.cmd-item.active i:first-child,
+.cmd-item:hover i:first-child {
+  color: var(--ed-olive);
+}
+.cmd-item-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.cmd-item-text {
+  font-size: 0.87rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cmd-item-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0.06rem;
+}
+.cmd-item-arrow {
+  margin-left: auto;
+  opacity: 0.2;
+  font-size: 0.68rem !important;
+  transition: opacity 0.12s, transform 0.12s;
+}
+.cmd-item.active .cmd-item-arrow,
+.cmd-item:hover .cmd-item-arrow {
+  opacity: 0.75;
+  transform: translateX(2px);
+}
+.cmd-empty {
+  padding: 2.4rem 1.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+.cmd-empty i {
+  font-size: 1.35rem;
+  color: var(--ed-olive);
+  opacity: 0.7;
+  margin-bottom: 0.65rem;
+  display: block;
+}
+.cmd-empty p {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+.cmd-empty span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.cmd-footer {
+  padding: 0.55rem 1.15rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+  background: var(--glass2);
+}
+.cmd-footer-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+.cmd-footer kbd {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 0.08rem 0.36rem;
+  border-radius: 4px;
+  color: var(--text);
+  font-family: inherit;
+}
+.cmd-footer-count {
+  white-space: nowrap;
+}
+
+/* Interactive CLI Terminal Modal — warm obsidian harmony */
+.cli-modal {
+  background: #12110f;
+  border-color: rgba(239, 236, 228, 0.16);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.55);
+}
+.cli-header {
+  background: rgba(239, 236, 228, 0.04);
+  border-bottom-color: rgba(239, 236, 228, 0.1);
+}
+.cli-title {
+  color: #b4c79c;
+}
+.cli-close {
+  border-color: rgba(239, 236, 228, 0.18);
+  color: #a69f95;
+}
+.cli-close:hover {
+  color: #efece4;
+  border-color: #b4c79c;
+}
+.t-dots button.t-dot {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Hugging Face Code Snippet & Copy Button — crisp high contrast in light & dark */
+.hf-code {
+  background: #161512;
+  border-color: rgba(239, 236, 228, 0.14);
+  color: #c5d8ae;
+  padding-right: 2.5rem;
+}
+.hf-copy-btn {
+  background: rgba(239, 236, 228, 0.11);
+  border: 1px solid rgba(239, 236, 228, 0.22);
+  color: #e6dfd2;
+  width: 26px;
+  height: 26px;
+}
+.hf-copy-btn:hover {
+  background: rgba(180, 199, 156, 0.2);
+  color: #ffffff;
+  border-color: #b4c79c;
+}
+.hf-copy-btn.copied {
+  background: rgba(180, 199, 156, 0.24);
+  border-color: #b4c79c;
+  color: #b4c79c;
+}
+
+/* Constellation Knowledge Graph — responsive viewBox & docked non-overlapping inspector */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.constellation-wrap {
+  height: auto;
+  aspect-ratio: auto;
+  min-height: 0;
+  max-height: none;
+  border-radius: 12px;
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+}
+.constellation-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 760 / 440;
+  max-height: 440px;
+}
+.constellation-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.constellation-hint {
+  position: absolute;
+  top: 0.8rem;
+  left: 1rem;
+  z-index: 2;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+.constellation-node {
+  cursor: pointer;
+  outline: none;
+}
+.constellation-node:focus-visible circle:nth-of-type(2) {
+  stroke-width: 3;
+}
+.constellation-node-label.active {
+  fill: var(--text);
+}
+.constellation-dock {
+  border-top: 1px solid var(--border);
+  padding: 0.9rem 1.25rem;
+  background: var(--glass2);
+}
+.constellation-dock-placeholder {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+}
+.constellation-dock-card {
+  position: relative;
+  border-left: 3px solid var(--ed-olive);
+  padding: 0.15rem 2.2rem 0.15rem 0.9rem;
+}
+.constellation-panel-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.2rem;
+}
+.constellation-dock-card h4 {
+  color: var(--text);
+  font-size: 0.96rem;
+  margin-bottom: 0.22rem;
+}
+.constellation-panel-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.constellation-panel-close:hover {
+  color: var(--text);
+  border-color: var(--ed-olive);
+}
+@media (max-width: 600px) {
+  .constellation-hint {
+    font-size: 0.62rem;
+    top: 0.55rem;
+    left: 0.75rem;
+  }
+  .constellation-dock {
+    padding: 0.8rem 0.95rem;
+  }
+}

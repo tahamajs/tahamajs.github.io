@@ -33,15 +33,10 @@ jobs:
           import json
           with open('data.json', 'r') as f:
               data = json.load(f)
-          with open('ai-policy/policy.json', 'r') as f:
-              policy = json.load(f)
-          assert len(policy.get('levels', [])) == 4
-          assert policy.get('syntheticModifier', {}).get('code') == '+S'
-          print(f'Validated data.json: {len(data.get(\"repos\", []))} repos, {len(data.get(\"articles\", []))} articles, {len(data.get(\"hf\", []))} HF assets; policy {policy.get(\"standard\")} v{policy.get(\"version\")}.')
+          print(f'Validated data.json: {len(data.get(\"repos\", []))} repos, {len(data.get(\"articles\", []))} articles, {len(data.get(\"hf\", []))} HF assets.')
           "
           test -f index.html
-          test -f ai-policy/index.html
-          echo "index.html and ai-policy/index.html validation passed!"
+          echo "index.html validation passed!"
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -59,8 +54,8 @@ jobs:
       - name: Stage public site files
         run: |
           rm -rf dist && mkdir -p dist
-          cp index.html 404.html app.js style.css style.min.css data.json ai-policy.json CNAME robots.txt sitemap.xml .nojekyll dist/
-          cp -r assets ai-policy dist/
+          cp index.html 404.html favicon.ico app.js style.css style.min.css data.json CNAME robots.txt sitemap.xml .nojekyll dist/
+          cp -r assets NeuralOps hf_space_blog dist/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

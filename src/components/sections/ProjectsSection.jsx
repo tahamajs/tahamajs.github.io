@@ -3,19 +3,6 @@ import { useState, useMemo } from 'react';
 import SectionHead from '../ui/SectionHead.jsx';
 import Modal from '../ui/Modal.jsx';
 
-const POLICY_COLORS = {
-  'AIP-0': '#10b981',
-  'AIP-1': '#60a5fa',
-  'AIP-2': '#00f0ff',
-  'AIP-3': '#8a2be2',
-  'AIP-4': '#f59e0b',
-};
-
-function buildVerifyUrl(payload) {
-  const encoded = btoa(encodeURIComponent(JSON.stringify(payload)));
-  return `ai-policy/#verify=${encoded}`;
-}
-
 const FEATURED_SYSTEMS = [
   {
     name: 'NeuralOps',
@@ -30,7 +17,6 @@ const FEATURED_SYSTEMS = [
       { label: 'GitHub', href: 'https://github.com/tahamajs/NeuralOps', icon: 'fab fa-github' },
       { label: 'PyPI', href: 'https://pypi.org/project/neuralops/', icon: 'fas fa-cube' },
     ],
-    aiPolicy: 'AIP-3',
     caseStudy: {
       subtitle: 'Correctness-Gated Attention Surgery Package (PyPI: neuralops v2.1.0)',
       problem: 'Standard transformer self-attention scales quadratically O(N²) in memory and compute. Naive drop-in replacements can silently degrade accuracy or break autograd correctness.',
@@ -42,15 +28,6 @@ const FEATURED_SYSTEMS = [
       ],
       limitations: 'Reported test counts are from the project suite; independent end-to-end reproduction and PyPI trusted publishing/provenance attestation are still pending.',
     },
-    verifyUrl: buildVerifyUrl({
-      project: 'NeuralOps (Attention Surgery Engine)',
-      tier: 'AIP-3',
-      core: 'Attention-surgery architecture, correctness gates, and hardware-aware benchmarking specification',
-      scope: 'Refactoring, CLI scaffolding, pytest suite, and documentation',
-      tools: 'Claude, Gemini',
-      verify: ['Line-by-line diff', 'Unit tests (pytest)', 'Benchmark validation'],
-      oral: true,
-    }),
   },
   {
     name: 'SVD & Attention Compression',
@@ -65,7 +42,6 @@ const FEATURED_SYSTEMS = [
       { label: 'LLaVA Checkpoint', href: 'https://huggingface.co/Hooshaai/llava-qwen-0.5b-full-attention-scienceqa', icon: 'fas fa-robot' },
       { label: 'RoBERTa SVD', href: 'https://huggingface.co/Hooshaai/svd-linear-attention-roberta-adaptive-ranks', icon: 'fas fa-robot' },
     ],
-    aiPolicy: 'AIP-3',
     caseStudy: {
       subtitle: 'Rank-Adaptive SVD & PADRe Attention Surgery Checkpoints (RTX 3090)',
       problem: 'Compressing vision-language and encoder models on a single 24GB GPU requires preserving high-energy attention subspaces without full-scale pretraining.',
@@ -77,15 +53,6 @@ const FEATURED_SYSTEMS = [
       ],
       limitations: 'Validation runs were performed on a single RTX 3090 (24GB). Multi-seed variance bars and full FLOPs/wall-clock Pareto curves across larger models are planned next.',
     },
-    verifyUrl: buildVerifyUrl({
-      project: 'SVD Linear Attention',
-      tier: 'AIP-3',
-      core: 'Rank-adaptive SVD factorization formulation and activation-aware weighting design',
-      scope: 'Evaluation harness scripts, checkpoint export boilerplate, and README formatting',
-      tools: 'Claude, Gemini',
-      verify: ['Line-by-line diff', 'Independent math recomputation', 'Checkpoint evaluation'],
-      oral: true,
-    }),
   },
   {
     name: 'Shortcut Learning via Task Arithmetic',
@@ -99,7 +66,6 @@ const FEATURED_SYSTEMS = [
       { label: 'GitHub & Draft', href: 'https://github.com/tahamajs/Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic', icon: 'fab fa-github' },
       { label: 'Large-Scale Study', href: 'https://github.com/tahamajs/Shortcut_Learning_in_Large-Scale_Models', icon: 'fab fa-github' },
     ],
-    aiPolicy: 'AIP-2',
     caseStudy: {
       subtitle: 'Exploratory Draft & Reproducible Patching Suite (shortcut_patcher)',
       problem: 'Fine-tuned classifiers often latch onto spurious correlations (shortcuts) that hurt worst-group accuracy under distribution shift.',
@@ -111,15 +77,6 @@ const FEATURED_SYSTEMS = [
       ],
       limitations: 'Currently a preprint draft / experimental suite — not peer-reviewed. Further ablations are needed to isolate when editing preserves in-distribution accuracy.',
     },
-    verifyUrl: buildVerifyUrl({
-      project: 'Shortcut Learning via Task Arithmetic',
-      tier: 'AIP-2',
-      core: 'Task-vector negation hypothesis, PCA/CCA probing methodology, and worst-group evaluation analysis',
-      scope: 'Boilerplate CLI wrappers, plotting scripts, and LaTeX formatting',
-      tools: 'Gemini, Claude',
-      verify: ['Line-by-line diff', 'Reproducible experiment scripts', 'Primary-source citation check'],
-      oral: true,
-    }),
   },
   {
     name: 'BlockDiffuse',
@@ -131,7 +88,6 @@ const FEATURED_SYSTEMS = [
     links: [
       { label: 'BlockDiffuse (HF)', href: 'https://huggingface.co/Hooshaai/BlockDiffuse', icon: 'fas fa-robot' },
     ],
-    aiPolicy: 'AIP-2',
     caseStudy: {
       subtitle: 'Parallel Block Diffusion Prototype (10 Layers, 14 Heads)',
       problem: 'Autoregressive decoding generates tokens sequentially, creating memory-bandwidth bottlenecks at inference time.',
@@ -142,15 +98,6 @@ const FEATURED_SYSTEMS = [
       ],
       limitations: 'Small-scale research prototype focused on feasibility rather than frontier generation quality; not directly comparable to large-scale AR models.',
     },
-    verifyUrl: buildVerifyUrl({
-      project: 'BlockDiffuse',
-      tier: 'AIP-2',
-      core: 'Diffusion training configuration and block-length architecture choices',
-      scope: 'Training utilities and model-card formatting',
-      tools: 'Claude, Gemini',
-      verify: ['Line-by-line diff', 'Model-card & evaluation review'],
-      oral: true,
-    }),
   },
   {
     name: 'GSM8K Reasoning — GRPO vs. SFT',
@@ -162,7 +109,6 @@ const FEATURED_SYSTEMS = [
     links: [
       { label: 'GitHub Pipeline', href: 'https://github.com/tahamajs/FineTuning-4B-LLM-GSM8k-GRPO-SFT', icon: 'fab fa-github' },
     ],
-    aiPolicy: 'AIP-2',
     caseStudy: {
       subtitle: 'Two-Stage Reasoning Alignment Pipeline on GSM8K',
       problem: 'Comparing supervised fine-tuning (SFT) against group-normalized policy optimization (GRPO) on verifiable math reasoning with limited compute.',
@@ -173,15 +119,6 @@ const FEATURED_SYSTEMS = [
       ],
       limitations: 'Scoped to a single 4B model family and GSM8K dataset; generalization to broader reasoning benchmarks is not claimed.',
     },
-    verifyUrl: buildVerifyUrl({
-      project: 'GSM8K GRPO vs. SFT Pipeline',
-      tier: 'AIP-2',
-      core: 'Reward shaping and GRPO vs. SFT comparison design',
-      scope: 'Data formatting scripts and training loop boilerplate',
-      tools: 'Claude, Gemini',
-      verify: ['Line-by-line diff', 'Evaluation script review'],
-      oral: true,
-    }),
   },
 ];
 
@@ -206,28 +143,6 @@ function RepoCard({ r }) {
         <span className="bento-pill" style={{ color: 'var(--text)', borderColor: 'var(--border)' }}>{r.lang}</span>
         {r.uni && <span className="bento-pill" style={{ color: 'var(--ed-rose)', borderColor: 'rgba(216,155,176,0.22)' }}>{r.uni}</span>}
         {r.lib?.split(',').map(l => <span key={l} className="bento-pill">{l.trim()}</span>)}
-        {r.aiPolicy && (
-          <span
-            role="link"
-            tabIndex={0}
-            className="bento-pill bento-policy-pill"
-            title={`View ${r.aiPolicy} disclosure`}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              window.open(`ai-policy/#${r.aiPolicy.toLowerCase()}`, '_blank', 'noopener');
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                e.stopPropagation();
-                window.open(`ai-policy/#${r.aiPolicy.toLowerCase()}`, '_blank', 'noopener');
-              }
-            }}
-          >
-            {r.aiPolicy}
-          </span>
-        )}
       </div>
     </a>
   );
@@ -259,9 +174,15 @@ function HfCard({ h }) {
       )}
       {h.code && (
         <div className="hf-code-wrap">
-          <div className="hf-code">{h.code}</div>
-          <button type="button" className="hf-copy-btn" onClick={copyCode} aria-label="Copy snippet" title="Copy code">
-            <i className={copied ? 'fas fa-check' : 'fas fa-copy'} />
+          <div className="hf-code" title={h.code}>{h.code}</div>
+          <button
+            type="button"
+            className={`hf-copy-btn${copied ? ' copied' : ''}`}
+            onClick={copyCode}
+            aria-label={copied ? 'Copied code snippet' : 'Copy code snippet'}
+            title={copied ? 'Copied!' : 'Copy full snippet'}
+          >
+            <i className={copied ? 'fas fa-check' : 'fas fa-copy'} aria-hidden="true" />
           </button>
         </div>
       )}
@@ -331,14 +252,6 @@ export default function ProjectsSection({
                 {p.evidence && <p className="bento-evidence">{p.evidence}</p>}
                 <div className="bento-meta-row">
                   <span className="bento-meta-lang">{p.lang}</span>
-                  <span className="bento-meta-dot" aria-hidden="true">&middot;</span>
-                  <a
-                    href={p.verifyUrl || `ai-policy/#${p.aiPolicy.toLowerCase()}`}
-                    className="bento-meta-policy"
-                    title={`Verified disclosure (${p.aiPolicy})`}
-                  >
-                    {p.aiPolicy}
-                  </a>
                 </div>
                 <div className="bento-actions">
                   {p.links.map(l => (
@@ -451,7 +364,7 @@ export default function ProjectsSection({
       )}
 
       {caseStudy && (
-        <Modal open={!!caseStudy} onClose={() => setCaseStudy(null)}>
+        <Modal open={!!caseStudy} onClose={() => setCaseStudy(null)} ariaLabel={`${caseStudy.name} Case Study`}>
           <div className="case-study-modal">
             <div className="case-study-kicker">
               <span style={{ color: 'var(--ed-rose)' }}>{caseStudy.tag}</span>

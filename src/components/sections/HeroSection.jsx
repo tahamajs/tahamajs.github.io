@@ -33,15 +33,20 @@ export default function HeroSection({ onHire, onOpenProjects, onOpenPapers }) {
           <div className="hero-identity">
             <h1 className="hero-title">Mohammad Taha Majlesi</h1>
             <p className="hero-byline">
-              Computer Engineering &middot; University of Tehran &middot; Founder,{' '}
-              <a
-                href="https://hoosha.page/"
-                target="_blank"
-                rel="noreferrer"
-                style={{ color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
-              >
-                Hoosha AI &#8599;
-              </a>
+              <span>Computer Engineering</span>
+              <span className="byline-sep" aria-hidden="true">&middot;</span>
+              <span>University of Tehran</span>
+              <span className="byline-sep" aria-hidden="true">&middot;</span>
+              <span className="hero-byline-group">
+                Founder,{' '}
+                <a
+                  href="https://hoosha.page/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Hoosha AI &#8599;
+                </a>
+              </span>
             </p>
           </div>
         </div>
