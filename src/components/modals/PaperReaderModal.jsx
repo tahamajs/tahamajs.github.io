@@ -36,7 +36,7 @@ export default function PaperReaderModal({ paper, onClose, onCopyBib, onNotify }
 
   if (!paper) return null;
 
-  const paperUrl = paper.link || paper.url || 'https://hooshaai.substack.com';
+  const paperUrl = paper.link || paper.url || 'https://hoosha.page/blog/';
   const bibText = paper.bib || `@article{majlesi${paper.year || '2026'},
   title   = {${paper.title}},
   author  = {Majlesi, Mohammad Taha},

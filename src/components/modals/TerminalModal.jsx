@@ -150,7 +150,7 @@ export default function TerminalModal({ open, onClose, onToggleTheme, beep }) {
         newHist.push({ type: 'res', text: 'Featured Repos: NeuralOps, Shortcut_Learning_Through_the_Lens_of_Task_Arithmetic, FineTuning-4B-LLM-GSM8k-GRPO-SFT -> https://github.com/tahamajs?tab=repositories' });
         break;
       case 'papers':
-        newHist.push({ type: 'res', text: 'Reports & Essays: NeuralOps Technical Report, Shortcut Learning via Task Arithmetic, GRPO vs SFT, Grounded Causal Verification.' });
+        newHist.push({ type: 'res', text: 'Reports & Labs: NeuralOps Technical Report, GSM8K GRPO vs. SFT, Shortcut Learning via Task Arithmetic, and Interactive 3D Paper Labs -> https://hoosha.page/blog/' });
         break;
       case 'hire':
       case 'contact':

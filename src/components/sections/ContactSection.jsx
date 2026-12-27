@@ -7,7 +7,6 @@ const LINKS = [
   { label: 'GitHub',      handle: '@tahamajs',             href: 'https://github.com/tahamajs' },
   { label: 'PyPI',        handle: '@tahamajs',             href: 'https://pypi.org/user/tahamajs/' },
   { label: 'Hugging Face',handle: '@Hooshaai / @tahamajs', href: 'https://huggingface.co/Hooshaai' },
-  { label: 'Substack',    handle: 'hooshaai.substack.com', href: 'https://hooshaai.substack.com' },
   { label: 'LinkedIn',    handle: 'in/tahamajlesi',        href: 'https://linkedin.com/in/tahamajlesi' },
   { label: 'Telegram',    handle: '@tahamajlesii',         href: 'https://t.me/tahamajlesii' },
   { label: 'X',           handle: '@TahaMajlesi',          href: 'https://x.com/TahaMajlesi' },

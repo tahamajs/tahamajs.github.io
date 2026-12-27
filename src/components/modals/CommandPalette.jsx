@@ -11,13 +11,18 @@ const FEATURED_SHORTCUTS = [
   { id: 'proj:grpo', text: 'GSM8K Reasoning — GRPO vs. SFT (Qwen3-4B)', sub: 'Project · PyTorch / TRL', icon: 'fas fa-brain', href: 'https://github.com/tahamajs/FineTuning-4B-LLM-GSM8k-GRPO-SFT', group: 'Projects' },
 ];
 
+const INTERACTIVE_LAB_SHORTCUTS = [
+  { id: 'lab:recfm', text: 'Recursive Flow Matching: 1-Step Physics Forecasting (3D Wave Lab)', sub: 'Interactive Lab · hoosha.page', icon: 'fas fa-cube', href: 'https://hoosha.page/blog/recursive-flow-matching-1-step-physics/', group: 'Interactive Labs' },
+  { id: 'lab:pedrl', text: 'Pedagogical RL: Teaching Models to Teach Themselves (4 Labs)', sub: 'Interactive Lab · hoosha.page', icon: 'fas fa-flask', href: 'https://hoosha.page/blog/pedagogical-rl-models-teach-themselves/', group: 'Interactive Labs' },
+  { id: 'lab:mose3', text: 'MoSE3: World-Space 3D Position & Rotation at Every Pixel', sub: 'Interactive Lab · hoosha.page', icon: 'fas fa-cubes', href: 'https://hoosha.page/blog/mose3-world-space-se3-at-every-pixel/', group: 'Interactive Labs' },
+];
+
 export default function CommandPalette({
   open,
   onClose,
   onCmd,
   theme = 'paper',
   onToggleTheme,
-  articles = [],
   repos = [],
   onSelectPaper,
 }) {
@@ -65,15 +70,6 @@ export default function CommandPalette({
       paper: p,
     }));
 
-    const articleItems = (articles || []).slice(0, 20).map((a, idx) => ({
-      id: `art:${idx}`,
-      text: a.title,
-      sub: `Substack Essay${a.date ? ` · ${a.date.slice(0, 7)}` : ''}`,
-      icon: 'fas fa-feather-alt',
-      group: 'Essays',
-      paper: { ...a, badge: 'Substack Essay' },
-    }));
-
     const repoItems = (repos || []).map((r, idx) => ({
       id: `repo:${idx}`,
       text: r.title || r.name,
@@ -85,8 +81,8 @@ export default function CommandPalette({
 
     const profileItems = CMD_ITEMS.slice(5).map(i => ({ ...i, group: 'Profiles & Links' }));
 
-    return [...navItems, ...FEATURED_SHORTCUTS, ...pubItems, ...articleItems, ...repoItems, ...profileItems];
-  }, [theme, articles, repos]);
+    return [...navItems, ...FEATURED_SHORTCUTS, ...INTERACTIVE_LAB_SHORTCUTS, ...pubItems, ...repoItems, ...profileItems];
+  }, [theme, repos]);
 
   const filtered = useMemo(() => {
     const query = q.trim().toLowerCase();

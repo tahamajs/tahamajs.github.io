@@ -13,7 +13,7 @@ import TimelineSection from './components/sections/TimelineSection.jsx';
 import ConstellationSection from './components/sections/ConstellationSection.jsx';
 import ProjectsSection from './components/sections/ProjectsSection.jsx';
 import PublicationsSection from './components/sections/PublicationsSection.jsx';
-import SubstackSection from './components/sections/SubstackSection.jsx';
+import InteractiveLabsSection from './components/sections/InteractiveLabsSection.jsx';
 import ContactSection from './components/sections/ContactSection.jsx';
 import NewsletterSection from './components/sections/NewsletterSection.jsx';
 
@@ -33,16 +33,15 @@ function resolveInitialView() {
   const hash = (window.location.hash || '').replace('#', '').toLowerCase();
   if (VALID_VIEWS.includes(hash)) return hash;
   if (hash === 'about' || hash === 'teaching' || hash === 'experience') return 'overview';
-  if (hash === 'publications' || hash === 'substack') return 'papers';
+  if (hash === 'publications' || hash === 'labs') return 'papers';
   return 'overview';
 }
 
 export default function App({ initialData }) {
-  const [data, setData] = useState(() => initialData || { repos: [], articles: [], hf: [] });
+  const [data, setData] = useState(() => initialData || { repos: [], hf: [] });
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('all');
   const [hfFilter, setHfFilter] = useState('all');
-  const [subSearch, setSubSearch] = useState('');
 
   const [pageView, setPageViewState] = useState(resolveInitialView);
   const [mobileNav, setMobileNav] = useState(false);
@@ -112,7 +111,7 @@ export default function App({ initialData }) {
       loaded = true;
       fetch('data.json')
         .then(r => r.json())
-        .then(d => setData({ repos: [], articles: [], hf: [], ...d }))
+        .then(d => setData({ repos: [], hf: [], ...d }))
         .catch(() => {});
     };
 
@@ -182,14 +181,6 @@ export default function App({ initialData }) {
     return all.sort((a, b) => (b.stars || 0) - (a.stars || 0));
   }, [data.repos]);
 
-  const articles = useMemo(() => {
-    const q = subSearch.trim().toLowerCase();
-    if (!q) return data.articles || [];
-    return (data.articles || []).filter(a =>
-      [a.title, a.desc].filter(Boolean).join(' ').toLowerCase().includes(q)
-    );
-  }, [data.articles, subSearch]);
-
   const hfAssets = useMemo(
     () => (data.hf || []).filter(h =>
       hfFilter === 'all' || (h.type || '').toLowerCase() === hfFilter.toLowerCase()
@@ -236,7 +227,6 @@ export default function App({ initialData }) {
       hf: () => window.open('https://huggingface.co/Hooshaai', '_blank', 'noopener'),
       hoosha: () => window.open('https://hoosha.page/', '_blank', 'noopener'),
       linkedin: () => window.open('https://linkedin.com/in/tahamajlesi', '_blank', 'noopener'),
-      substack: () => window.open('https://hooshaai.substack.com', '_blank', 'noopener'),
       email: () => { window.location.href = `mailto:${EMAIL}`; },
     };
     (map[id] || (() => {}))();
@@ -325,12 +315,7 @@ export default function App({ initialData }) {
               onCopyBib={setBibtexPub}
               onSelectPaper={setSelectedPaper}
             />
-            <SubstackSection
-              articles={articles}
-              subSearch={subSearch}
-              setSubSearch={setSubSearch}
-              onSelectPaper={setSelectedPaper}
-            />
+            <InteractiveLabsSection />
             <NewsletterSection />
           </>
         )}
@@ -359,7 +344,6 @@ export default function App({ initialData }) {
         onCmd={handleCmd}
         theme={theme}
         onToggleTheme={toggleTheme}
-        articles={data.articles || []}
         repos={data.repos || []}
         onSelectPaper={setSelectedPaper}
       />

@@ -23,12 +23,12 @@ export default function NewsletterSection() {
               Interactive Labs on Hoosha AI <span aria-hidden="true">↗</span>
             </a>
             <a
-              href="https://hooshaai.substack.com"
+              href="https://hoosha.page/leaderboard/"
               target="_blank"
               rel="noreferrer"
               className="btn-secondary"
             >
-              Read on Substack <span aria-hidden="true">↗</span>
+              Attention Zoo Leaderboard <span aria-hidden="true">↗</span>
             </a>
           </div>
           <div className="follow-channels">

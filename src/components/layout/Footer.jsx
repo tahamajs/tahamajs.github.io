@@ -40,9 +40,6 @@ export default function Footer({ onCli }) {
           <a href="https://huggingface.co/Hooshaai" target="_blank" rel="noreferrer">
             <i className="fas fa-robot" /> Hugging Face
           </a>
-          <a href="https://hooshaai.substack.com" target="_blank" rel="noreferrer">
-            <i className="fas fa-newspaper" /> Substack
-          </a>
           <a href="https://t.me/tahamajlesii" target="_blank" rel="noreferrer">
             <i className="fab fa-telegram-plane" /> Telegram
           </a>

@@ -5,7 +5,6 @@ const PRESENCE_LINKS = [
   { icon: 'fab fa-github',         href: 'https://github.com/tahamajs',          label: 'GitHub' },
   { icon: 'fas fa-cube',           href: 'https://pypi.org/user/tahamajs/',      label: 'PyPI' },
   { icon: 'fas fa-robot',          href: 'https://huggingface.co/Hooshaai',      label: 'Hugging Face' },
-  { icon: 'fas fa-newspaper',      href: 'https://hooshaai.substack.com',        label: 'Substack' },
   { icon: 'fab fa-x-twitter',      href: 'https://x.com/TahaMajlesi',            label: 'X' },
   { icon: 'fab fa-telegram-plane', href: 'https://t.me/tahamajlesii',            label: 'Telegram' },
   { icon: 'fab fa-linkedin-in',    href: 'https://linkedin.com/in/tahamajlesi',  label: 'LinkedIn' },
