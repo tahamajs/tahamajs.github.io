@@ -32,6 +32,7 @@ export default function NewsletterSection() {
             </a>
           </div>
           <div className="follow-channels">
+            <a href="assets/resume.pdf" target="_blank" rel="noreferrer">Resume (PDF)</a>
             <a href="https://hoosha.page/" target="_blank" rel="noreferrer">Hoosha AI</a>
             <a href="https://github.com/tahamajs" target="_blank" rel="noreferrer">GitHub</a>
             <a href="https://pypi.org/user/tahamajs/" target="_blank" rel="noreferrer">PyPI</a>

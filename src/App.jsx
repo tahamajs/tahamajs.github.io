@@ -7,9 +7,6 @@ import Footer from './components/layout/Footer.jsx';
 
 import HeroSection from './components/sections/HeroSection.jsx';
 import NowSection from './components/sections/NowSection.jsx';
-import ShelfSection from './components/sections/ShelfSection.jsx';
-import TeachingSection from './components/sections/TeachingSection.jsx';
-import TimelineSection from './components/sections/TimelineSection.jsx';
 import ConstellationSection from './components/sections/ConstellationSection.jsx';
 import ProjectsSection from './components/sections/ProjectsSection.jsx';
 import PublicationsSection from './components/sections/PublicationsSection.jsx';
@@ -281,13 +278,6 @@ export default function App({ initialData }) {
               onCopyBib={setBibtexPub}
               onSelectPaper={setSelectedPaper}
             />
-            <ShelfSection
-              onOpenPapers={() => {
-                setPageView('papers');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
-            <TeachingSection />
             <NewsletterSection />
           </>
         )}
