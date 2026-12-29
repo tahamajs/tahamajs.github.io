@@ -5,7 +5,9 @@ import Modal from '../ui/Modal.jsx';
 
 const FEATURED_SYSTEMS = [
   {
+    index: '01',
     name: 'NeuralOps',
+    installCmd: 'pip install neuralops',
     tag: 'Systems & Compression',
     status: 'Released Package',
     desc: 'A PyTorch library for swapping standard softmax attention with linear and state-space alternatives behind automated numerical verification gates.',
@@ -28,6 +30,7 @@ const FEATURED_SYSTEMS = [
     },
   },
   {
+    index: '02',
     name: 'SVD & Attention Compression',
     tag: 'Efficiency / VLM',
     status: 'Empirical Study',
@@ -50,6 +53,7 @@ const FEATURED_SYSTEMS = [
     },
   },
   {
+    index: '03',
     name: 'Shortcut Learning via Task Arithmetic',
     tag: 'Interpretability / Robustness',
     status: 'Preprint Draft',
@@ -73,6 +77,7 @@ const FEATURED_SYSTEMS = [
     },
   },
   {
+    index: '04',
     name: 'GSM8K Reasoning — GRPO vs. SFT',
     tag: 'Post-Training / RL',
     status: 'Completed Experiment',
@@ -134,6 +139,13 @@ export default function ProjectsSection({
   const [sortBy, setSortBy] = useState('stars');
   const [langFilter, setLangFilter] = useState('all');
   const [caseStudy, setCaseStudy] = useState(null);
+  const [copiedCmd, setCopiedCmd] = useState(null);
+
+  const handleCopyCmd = (cmd) => {
+    navigator.clipboard?.writeText(cmd);
+    setCopiedCmd(cmd);
+    window.setTimeout(() => setCopiedCmd(prev => (prev === cmd ? null : prev)), 1800);
+  };
 
   const languages = useMemo(() => {
     const set = new Set((repos || []).map(r => r.lang).filter(Boolean));
@@ -167,14 +179,32 @@ export default function ProjectsSection({
         <>
           <div className="bento bento-featured">
             {FEATURED_SYSTEMS.map((p, idx) => (
-              <div key={p.name} className={`bento-card${idx === 0 ? ' bento-lead' : ''}`} style={{ cursor: 'default' }}>
+              <article key={p.name} className={`bento-card${idx === 0 ? ' bento-lead' : ''}`} style={{ cursor: 'default' }}>
                 <div className="bento-tag-row">
-                  <div className="bento-tag">{p.tag}</div>
+                  <div className="bento-tag-group">
+                    {p.index && <span className="bento-index">{p.index}</span>}
+                    <div className="bento-tag">{p.tag}</div>
+                  </div>
                   {p.status && (
                     <span className="bento-status">{p.status}</span>
                   )}
                 </div>
-                <h3 className="bento-title">{p.name}</h3>
+                <div className={idx === 0 ? 'bento-lead-head' : ''}>
+                  <h3 className="bento-title">{p.name}</h3>
+                  {p.installCmd && (
+                    <button
+                      type="button"
+                      className={`install-pill${copiedCmd === p.installCmd ? ' copied' : ''}`}
+                      onClick={() => handleCopyCmd(p.installCmd)}
+                      aria-label={`Copy command: ${p.installCmd}`}
+                      title={copiedCmd === p.installCmd ? 'Copied!' : 'Copy install command'}
+                    >
+                      <span className="install-prompt" aria-hidden="true">$</span>
+                      <code>{p.installCmd}</code>
+                      <i className={`fas ${copiedCmd === p.installCmd ? 'fa-check' : 'fa-copy'}`} aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
                 <p className="bento-desc">{p.desc}</p>
                 {p.evidence && <p className="bento-evidence">{p.evidence}</p>}
                 <div className="bento-meta-row">
@@ -196,16 +226,18 @@ export default function ProjectsSection({
                     </button>
                   )}
                 </div>
-              </div>
+              </article>
             ))}
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '.75rem', flexWrap: 'wrap', marginTop: '2rem' }}>
-            <button className="btn-secondary" onClick={onViewAllProjects}>
-              Browse All Projects &amp; Releases <i className="fas fa-arrow-right" />
+          <div className="featured-more-row">
+            <button className="btn-secondary btn-arrow" onClick={onViewAllProjects}>
+              <span>Browse All Projects &amp; Releases</span>
+              <i className="fas fa-arrow-right" aria-hidden="true" />
             </button>
             <a href="https://github.com/tahamajs?tab=repositories" target="_blank" rel="noreferrer" className="btn-secondary">
-              <i className="fab fa-github" /> View All {counts.all || 45} Public Repositories
+              <i className="fab fa-github" aria-hidden="true" />
+              <span>View All {counts.all || 45} Repositories</span>
             </a>
           </div>
         </>

@@ -11,9 +11,17 @@ const NOW_ITEMS = [
   },
 ];
 
+const FOCUS_TAGS = [
+  'Subquadratic Attention',
+  'SVD Compression',
+  'GRPO Post-Training',
+  'CUDA / Triton',
+  'Interpretability',
+];
+
 export default function NowSection() {
   return (
-    <section className="now-strip" aria-label="Now">
+    <section className="now-strip fade-up" aria-label="Now">
       <div className="now-inner">
         <div className="now-header">
           <span className="now-status">
@@ -35,7 +43,7 @@ export default function NowSection() {
                       href={link.href}
                       target="_blank"
                       rel="noreferrer"
-                      style={{ textDecoration: 'underline', textUnderlineOffset: '3px', color: 'var(--text)' }}
+                      className="now-link"
                     >
                       {link.label}
                     </a>
@@ -45,6 +53,14 @@ export default function NowSection() {
             </li>
           ))}
         </ul>
+        <div className="now-focus-row" aria-label="Current research interests">
+          <span className="now-label">focus</span>
+          <div className="now-focus-tags">
+            {FOCUS_TAGS.map(tag => (
+              <span key={tag} className="now-focus-chip">{tag}</span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
